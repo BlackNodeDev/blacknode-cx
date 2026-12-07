@@ -826,7 +826,7 @@ body.motion-reduced .preview-line .pw{animation-duration:30s}
 .ring-wrap img,.fb-img img,.about-brand img,.chat-top img,.brand-avatar img{animation:none !important}
 .wrap{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
 .top-in{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 img{-webkit-user-drag:none}
 /* Live-dot: compositor-only ping instead of an animated box-shadow */
 .live-dot{animation:none;position:relative}
@@ -856,6 +856,156 @@ body.motion-off .page-head h1 .pink-w,body.motion-off .page-head h1 .cyan-w,body
 }
 </style>
 
+<style id="chat-v6">
+/* Chat page fills the visible viewport under the top bar so messages, chips and the input stay on screen. */
+:root{--vvh:100dvh;--topbar-h:61px}
+#view-chat.on{
+  display:flex;
+  flex-direction:column;
+  height:calc(var(--vvh) - var(--topbar-h));
+  min-height:0;
+  overflow:hidden;
+}
+#view-chat .page-head{flex:none}
+#view-chat .page-head .wrap{padding-top:18px;padding-bottom:12px}
+#view-chat .chat-shell{
+  flex:1 1 auto;
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+  width:100%;
+  max-width:820px;
+  padding:8px 14px 10px;
+}
+#view-chat .chat-card{
+  flex:1 1 auto;
+  min-height:0;
+  height:auto;
+}
+#view-chat .chat-msgs{
+  flex:1 1 auto;
+  min-height:0;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+}
+#view-chat .chips{
+  display:flex;
+  flex-wrap:nowrap;
+  flex:none;
+  gap:8px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  padding:8px 14px 4px;
+  scroll-snap-type:x proximity;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+#view-chat .chips::-webkit-scrollbar{display:none;width:0;height:0}
+#view-chat .chips button{
+  flex:0 0 auto;
+  white-space:nowrap;
+  scroll-snap-align:start;
+}
+#view-chat .chips.is-away{display:none}
+#view-chat .chat-form{flex:none}
+#view-chat .chat-note{flex:none;margin:8px auto 0}
+.chat-form button:disabled{opacity:.38;cursor:not-allowed}
+.msg.bf-reply .bubble{animation:chatFade .35s ease both}
+@keyframes chatFade{from{opacity:0}to{opacity:1}}
+body.motion-reduced .msg.bf-reply .bubble,
+body.motion-off .msg.bf-reply .bubble{animation:none}
+/* Short screens: keep the chat itself, drop the extra intro copy */
+/* Portrait phones: the intro block was pushing the chat down and clipping the welcome message. */
+@media (max-width:700px){
+  #view-chat .page-head .wrap > p:not(.kicker),
+  #view-chat .head-chips{display:none}
+  #view-chat .page-head .wrap{padding-top:14px;padding-bottom:10px}
+  #view-chat .page-head h1{font-size:clamp(26px,7vw,36px)}
+}
+@media (max-height:620px){
+  #view-chat .page-head .wrap > p:not(.kicker),
+  #view-chat .head-chips{display:none}
+  #view-chat .page-head .wrap{padding-top:8px;padding-bottom:6px}
+  #view-chat .page-head h1{font-size:clamp(22px,4.6vw,32px)}
+  #view-chat .chat-note{display:none}
+  #view-chat .chat-top{padding:8px 12px}
+  #view-chat .chat-top img{width:34px;height:34px}
+  #view-chat .chips{padding:4px 12px 2px}
+  #view-chat .chips button{min-height:34px;font-size:13px}
+  #view-chat .chat-form{padding:8px 10px}
+  #view-chat .chat-form input,
+  #view-chat .chat-form button{min-height:42px}
+  #view-chat .chat-msgs{padding-top:12px;padding-bottom:10px}
+}
+@media (max-height:460px){
+  #view-chat .page-head{display:none}
+  #view-chat .chat-top{padding:8px 12px}
+  #view-chat .chat-shell{padding-top:6px;padding-bottom:6px}
+}
+
+/* v7: phone chat is full-screen under the top bar; card header stays one row. */
+@media (max-width:600px), (max-height:560px){
+  #view-chat .page-head{display:none !important}
+  #view-chat .chat-shell{padding:6px 8px 6px}
+  #view-chat .chat-note{display:none}
+  #view-chat .chat-top{
+    height:56px;
+    min-height:56px;
+    max-height:56px;
+    padding:6px 10px;
+    gap:8px;
+    flex-wrap:nowrap;
+    align-items:center;
+  }
+  #view-chat .chat-top img{width:36px;height:36px}
+  #view-chat .chat-top > div{min-width:0;flex:1 1 auto}
+  #view-chat .chat-top b{
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    font-size:15px;
+    line-height:1.15;
+  }
+  #view-chat .chat-status{
+    display:flex;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    font-size:9px;
+    letter-spacing:.08em;
+    line-height:1.2;
+  }
+  #view-chat .demo-badge{
+    font-size:9px;
+    letter-spacing:.08em;
+    padding:3px 7px;
+  }
+  #view-chat .chat-restart{
+    width:34px;
+    height:34px;
+    margin-left:2px;
+    border-radius:10px;
+  }
+  #view-chat .chat-restart svg{width:16px;height:16px}
+  #view-chat .chips{padding:6px 10px 2px}
+  #view-chat .chips button{min-height:34px;font-size:13px;padding:0 12px}
+  #view-chat .chat-form{padding:8px 10px}
+  #view-chat .chat-form input,
+  #view-chat .chat-form button{min-height:44px}
+  #view-chat .chat-msgs{padding:12px 12px 8px}
+}
+@media (max-width:380px){
+  #view-chat .chat-status{display:none}
+}
+
+@media (max-width:600px){
+  #view-chat .msg .bubble{line-height:1.38;padding:8px 12px;font-size:15px}
+  #view-chat .chat-msgs{padding-top:10px;padding-bottom:6px}
+}
+</style>
+
+
 <!-- ==================== CHAT ==================== -->
 <section class="view" id="view-chat">
   <div class="page-head">
@@ -863,7 +1013,7 @@ body.motion-off .page-head h1 .pink-w,body.motion-off .page-head h1 .cyan-w,body
       <p class="kicker">AI Chat</p>
       <h1 aria-label="Chat with Black Feather"><span class="word" style="--i:0">Chat</span> <span class="word" style="--i:1">with</span> <span class="word pink-w" style="--i:2">Black</span> <span class="word cyan-w" style="--i:3">Feather</span></h1>
       <p>Your guide to everything Blacknode. Ask about the products, find a doc page, or check what's in the Game Vault.</p>
-      <div class="head-chips"><span><i>◆</i>Demo chat</span><span class="c"><i>◆</i>Replies in your browser</span><span class="u"><i>◆</i>Nothing sent or saved</span></div>
+      <div class="head-chips"><span><i>◆</i>Demo chat</span><span class="c"><i>◆</i>AI replies</span><span class="u"><i>◆</i>May be wrong</span></div>
     </div>
   </div>
   <div class="chat-shell">
@@ -887,10 +1037,10 @@ body.motion-off .page-head h1 .pink-w,body.motion-off .page-head h1 .cyan-w,body
       </div>
       <form class="chat-form" id="chatForm">
         <input id="chatInput" type="text" placeholder="Ask Black Feather anything…" autocomplete="off" maxlength="300" aria-label="Message Black Feather" />
-        <button type="submit">Send</button>
+        <button type="submit" id="chatSend" disabled>Send</button>
       </form>
     </div>
-    <p class="chat-note">This is a demo chat — replies are simulated right here in your browser to show how the Blacknode guide works. Nothing you type is sent anywhere or saved.</p>
+    <p class="chat-note">Replies are AI-generated and may be wrong. Don't share personal info.</p>
   </div>
 </section>
 
@@ -1384,15 +1534,48 @@ docsArticle.addEventListener("click", function(e){
 var chatMsgs = document.getElementById("chatMsgs");
 var chatForm = document.getElementById("chatForm");
 var chatInput = document.getElementById("chatInput");
+var chatSend = document.getElementById("chatSend");
+var chatChips = document.getElementById("chatChips");
 var chatStarted = false;
+var chatBusy = false;
+var chatHistory = [];
+var chatAbort = null;
+var chatSeq = 0;
+var BF_AVATAR = "data:image/webp;base64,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";
+var BF_SYSTEM = "You are Black Feather, the Blacknode guide: a friendly, concise assistant on blacknode.cx.\n\nUse ONLY the facts below. If something is not covered, say \"I'm not sure\" and point to the Docs or the company inbox at hello@blacknode.cx. Never invent products, prices, release dates, or people. Never mention, guess, or invent any owner's name, location, or personal details.\n\nFacts:\n- Blacknode builds universal device software: build once, and it runs on any device — phone, tablet, desktop and web. One platform, every device.\n- blacknode.cx is the public home of the company and its products.\n- Black Feather is the guide found in this chat, in Our AI App, in Blacknode Computer and throughout the Game Vault.\n- Our AI App: the chat is the whole app — one conversation with Black Feather to write, plan, build, organise and create. It has saved chats, voice and photos, and export.\n- Blacknode Computer: a complete personal computer environment (desktop, dock, windows, launcher) that is the same on a tablet, phone or desktop. It includes chat with Black Feather, a 3D studio, an asset lab, files, notes, games and a terminal.\n- Game Vault: where approved Blacknode games are published. Each title is reviewed and approved first. No games have been approved yet, so the vault is empty. When games arrive they play in the browser, with no downloads.\n- Distribution: because builds are universal, one release reaches phones, tablets, desktops and the web together.\n- Licensing: Blacknode software is licensed per product, with plain terms. One licence follows you across phone, tablet, desktop and web. It includes use on your own devices, product updates during the licence term, and documentation. To license Blacknode software for your own project, email hello@blacknode.cx. This is a plain-language overview, not a legal document.\n- Contact: the company inbox is hello@blacknode.cx.\n- Our AI Studio is where Blacknode products are designed and built.\n\nKeep replies short: two to four sentences. Plain text.";
 
-function scrollChat(){ chatMsgs.scrollTop = chatMsgs.scrollHeight; }
+function scrollChat(toTop){
+  if (toTop) { chatMsgs.scrollTop = 0; return; }
+  chatMsgs.scrollTop = chatMsgs.scrollHeight;
+}
+function syncSendState(){
+  var empty = !chatInput.value.trim();
+  chatSend.disabled = empty || chatBusy;
+}
+function setChipsAway(away){
+  chatChips.classList.toggle("is-away", !!away);
+}
+function escapeHtml(str){
+  return String(str).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];
+  });
+}
+function textToHtml(str){
+  var parts = String(str).replace(/\r/g,"").split(/\n{2,}/);
+  var out = [];
+  for (var i = 0; i < parts.length; i++) {
+    var p = parts[i].trim();
+    if (!p) continue;
+    out.push("<p>" + escapeHtml(p).replace(/\n/g, "<br>") + "</p>");
+  }
+  return out.join("") || "<p></p>";
+}
 function addMsg(who, html){
   var row = document.createElement("div");
   row.className = "msg" + (who === "me" ? " me" : "");
   if (who === "bf") {
     var img = document.createElement("img");
-    img.src = 'data:image/webp;base64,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'; img.width = 34; img.height = 34;
+    img.src = BF_AVATAR; img.width = 34; img.height = 34;
     img.alt = "Black Feather";
     row.appendChild(img);
   }
@@ -1403,13 +1586,6 @@ function addMsg(who, html){
   chatMsgs.appendChild(row);
   scrollChat();
   return row;
-}
-function bfReply(text){
-  var typing = addMsg("bf", "<span class='typing'><i></i><i></i><i></i></span>");
-  setTimeout(function(){
-    typing.querySelector(".bubble").innerHTML = replyFor(text);
-    scrollChat();
-  }, 750 + Math.random() * 500);
 }
 function replyFor(raw){
   var t = raw.toLowerCase();
@@ -1428,39 +1604,162 @@ function replyFor(raw){
   if (has("thank")) return "<p>You're welcome. If there's anything else — a product, a doc page, the vault — just ask.</p>";
   return "<p>Good question. In this demo I know Blacknode best: the platform, Our AI App, Blacknode Computer, the Game Vault, distribution and licensing. Try asking about one of those — or browse the Docs and I'll meet you there.</p><div class='msg-actions'><a href='#/docs'>Browse the Docs</a><a href='#/games'>Check the Game Vault</a></div>";
 }
+function remember(role, content){
+  chatHistory.push({ role: role, content: content });
+  if (chatHistory.length > 16) chatHistory = chatHistory.slice(-16);
+}
+function historyPayload(){
+  var msgs = [{ role: "system", content: BF_SYSTEM }];
+  for (var i = 0; i < chatHistory.length; i++) msgs.push(chatHistory[i]);
+  return msgs;
+}
+async function readStream(res, onText){
+  var reader = res.body.getReader();
+  var dec = new TextDecoder();
+  var buf = "";
+  var full = "";
+  while (true) {
+    var chunk = await reader.read();
+    if (chunk.done) break;
+    buf += dec.decode(chunk.value, { stream: true });
+    var lines = buf.split("\n");
+    buf = lines.pop();
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i].trim();
+      if (line.indexOf("data:") !== 0) continue;
+      var data = line.slice(5).trim();
+      if (!data || data === "[DONE]") continue;
+      try {
+        var j = JSON.parse(data);
+        var delta = j.choices && j.choices[0] && j.choices[0].delta && j.choices[0].delta.content;
+        if (typeof delta === "string" && delta) {
+          full += delta;
+          onText(full);
+        }
+      } catch (e) {}
+    }
+  }
+  return full;
+}
+async function askBlackFeather(userText, typingRow, seq){
+  var ctrl = new AbortController();
+  chatAbort = ctrl;
+  var timer = setTimeout(function(){ ctrl.abort(); }, 12000);
+  var started = Date.now();
+  var gotText = false;
+  var bubble = typingRow.querySelector(".bubble");
+  try {
+    var res = await fetch("https://text.pollinations.ai/openai/chat/completions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ model: "openai-fast", stream: true, messages: historyPayload() }),
+      signal: ctrl.signal
+    });
+    if (!res.ok) throw new Error("status " + res.status);
+    var ctype = res.headers.get("content-type") || "";
+    var full = "";
+    if (ctype.indexOf("text/event-stream") !== -1 && res.body) {
+      full = await readStream(res, function(text){
+        if (seq !== chatSeq) return;
+        gotText = true;
+        bubble.innerHTML = textToHtml(text);
+        scrollChat();
+      });
+    } else {
+      var data = await res.json();
+      full = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content || "";
+      if (full) {
+        gotText = true;
+        bubble.innerHTML = textToHtml(full);
+        scrollChat();
+      }
+    }
+    if (seq !== chatSeq) return;
+    if (!gotText || !String(full).trim()) throw new Error("empty");
+    typingRow.classList.add("bf-reply");
+    remember("assistant", String(full).trim());
+  } catch (err) {
+    if (seq !== chatSeq) return;
+    if (gotText) return;
+    var wait = Math.max(0, 650 - (Date.now() - started));
+    await new Promise(function(r){ setTimeout(r, wait); });
+    if (seq !== chatSeq) return;
+    bubble.innerHTML = replyFor(userText);
+    typingRow.classList.add("bf-reply");
+    remember("assistant", bubble.textContent.trim());
+    scrollChat();
+  } finally {
+    clearTimeout(timer);
+    if (chatAbort === ctrl) chatAbort = null;
+  }
+}
+function bfReply(text){
+  var seq = chatSeq;
+  var typing = addMsg("bf", "<span class='typing'><i></i><i></i><i></i></span>");
+  chatBusy = true;
+  syncSendState();
+  askBlackFeather(text, typing, seq).then(function(){
+    if (seq !== chatSeq) return;
+    chatBusy = false;
+    syncSendState();
+  });
+}
 function startChat(){
   if (chatStarted) return;
   chatStarted = true;
   addMsg("bf", "<p>Welcome to Blacknode.cx — I'm <strong>Black Feather</strong>, your guide to everything Blacknode. I can help you find games, point you to the right doc page, or answer questions about the platform and the products.</p><p>What would you like to explore?</p>");
-  /* addMsg scrolls to the bottom, which clips the top of the welcome
-     bubble when it is taller than the message area — start at the top. */
   chatMsgs.scrollTop = 0;
   if (window.requestAnimationFrame) requestAnimationFrame(function(){ chatMsgs.scrollTop = 0; });
 }
-chatForm.addEventListener("submit", function(e){
-  e.preventDefault();
-  var v = chatInput.value.trim();
-  if (!v) return;
+function submitChat(text){
+  var v = (text || "").trim();
+  if (!v || chatBusy) return;
+  setChipsAway(true);
   addMsg("me", "<p></p>");
   chatMsgs.lastChild.querySelector("p").textContent = v;
   chatInput.value = "";
+  remember("user", v);
+  syncSendState();
   if (window.matchMedia("(pointer: fine)").matches) chatInput.focus();
   bfReply(v);
+}
+chatForm.addEventListener("submit", function(e){
+  e.preventDefault();
+  submitChat(chatInput.value);
 });
-document.getElementById("chatChips").addEventListener("click", function(e){
+chatInput.addEventListener("input", syncSendState);
+chatChips.addEventListener("click", function(e){
   var b = e.target.closest("button[data-q]");
   if (!b) return;
-  var v = b.getAttribute("data-q");
-  addMsg("me", "<p></p>");
-  chatMsgs.lastChild.querySelector("p").textContent = v;
-  bfReply(v);
+  submitChat(b.getAttribute("data-q"));
 });
 document.getElementById("chatRestart").addEventListener("click", function(){
+  chatSeq++;
+  if (chatAbort) { try { chatAbort.abort(); } catch (e) {} chatAbort = null; }
+  chatBusy = false;
+  chatHistory = [];
   chatMsgs.innerHTML = "";
   chatStarted = false;
+  setChipsAway(false);
   startChat();
+  syncSendState();
   if (window.matchMedia("(pointer: fine)").matches) chatInput.focus();
 });
+function syncChatViewport(){
+  var vv = window.visualViewport;
+  var h = vv ? vv.height : window.innerHeight;
+  var topbar = document.querySelector(".topbar");
+  var tb = topbar ? topbar.getBoundingClientRect().height : 61;
+  document.documentElement.style.setProperty("--vvh", Math.round(h) + "px");
+  document.documentElement.style.setProperty("--topbar-h", Math.round(tb) + "px");
+}
+syncChatViewport();
+if (window.visualViewport) {
+  window.visualViewport.addEventListener("resize", syncChatViewport);
+  window.visualViewport.addEventListener("scroll", syncChatViewport);
+}
+window.addEventListener("resize", syncChatViewport);
+syncSendState();
 
 /* ================= settings (this visit only — nothing is saved) ================= */
 var DEFAULT_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "reduced" : "full";
