@@ -15,11 +15,11 @@
 :root{
   --bg:#000000; --bg-2:#0a0a0c; --panel:#101013; --panel-2:#16161a;
   --line:#26262c; --line-soft:#1a1a1f;
-  --ink:#f4efe6; --ink-2:#e6dfd2; --ink-3:#c9c0b1;
-  --pink:#9fd4bc; --purple:#7fbfa8; --cyan:#8fd4b0; --blue:#6eae98;
+  --ink:#ffffff; --ink-2:#ececf0; --ink-3:#c9c9cf;
+  --pink:#ff2e9a; --purple:#b26bff; --cyan:#00e5ff; --blue:#0066ff;
+  --laser:linear-gradient(92deg,var(--pink) 0%,var(--purple) 52%,var(--cyan) 100%);
+  --harlequin:linear-gradient(100deg,#ff2e9a 0%,#e6008a 12%,#b26bff 30%,#7c3aed 44%,#00e5ff 60%,#0091ff 76%,#0047ff 88%,#ff2e9a 100%);
   --live:#3ddc84;
-  --laser:linear-gradient(92deg,rgba(244,239,230,.15) 0%,#8fd4b0 50%,rgba(244,239,230,.15) 100%);
-  --harlequin:linear-gradient(100deg,#f4efe6 0%,#d7efe3 24%,#9fd4bc 48%,#6eb89c 68%,#e7f4ec 84%,#f4efe6 100%);
   --radius:20px;
   --font-d:"Sora",system-ui,sans-serif;
   --font-b:"Manrope",system-ui,sans-serif;
@@ -125,8 +125,8 @@ h1,h2,h3{font-family:var(--font-d);line-height:1.12;margin:0}
 .hero-glow{display:none}
 .hero-in{position:relative;z-index:2;display:grid;grid-template-columns:1.12fr .88fr;gap:40px;align-items:center;padding:54px 48px}
 .hero-badge{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);background:rgba(10,10,12,.72);padding:8px 14px;font-family:var(--font-m);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-bottom:26px;border-radius:var(--radius-pill)}
-.hero-badge .dot{width:7px;height:7px;border-radius:50%;background:var(--live);flex:none;animation:pulse 1.6s ease-in-out infinite}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(61,220,132,.55)}55%{box-shadow:0 0 0 7px rgba(61,220,132,0)}}
+.hero-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--pink);flex:none;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,46,154,.55)}55%{box-shadow:0 0 0 7px rgba(255,46,154,0)}}
 .hero-card h1{font-size:clamp(40px,5.6vw,68px);font-weight:800;letter-spacing:-.02em;line-height:1.04}
 .hero-card h1 .word{display:inline-block;opacity:0;transform:translateY(.55em) rotate(2deg);animation:wordIn .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i) * 90ms + 150ms)}
 @keyframes wordIn{to{opacity:1;transform:none}}
@@ -181,9 +181,9 @@ h1,h2,h3{font-family:var(--font-d);line-height:1.12;margin:0}
 .card h3{font-size:20px;font-weight:700;margin-bottom:10px}
 .card p{color:var(--ink-2);margin:0;font-size:15.5px}
 .card .tag{font-family:var(--font-m);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;display:inline-block;margin-bottom:16px;padding:5px 10px;border:1px solid var(--line);border-radius:var(--radius-pill)}
-.tag.pink{color:var(--pink);border-color:rgba(143,212,176,.4)}
-.tag.cyan{color:var(--cyan);border-color:rgba(143,212,176,.35)}
-.tag.purple{color:var(--purple);border-color:rgba(127,191,168,.4)}
+.tag.pink{color:var(--pink);border-color:rgba(255,46,154,.45)}
+.tag.cyan{color:var(--cyan);border-color:rgba(0,229,255,.4)}
+.tag.purple{color:var(--purple);border-color:rgba(178,107,255,.45)}
 .tag.white{color:var(--ink)}
 .card-link{display:inline-flex;align-items:center;gap:7px;margin-top:18px;font-weight:700;font-size:15px;text-decoration:none;min-height:40px}
 .card-link:hover{text-decoration:underline}
@@ -233,7 +233,7 @@ footer h4{font-family:var(--font-m);font-size:11px;letter-spacing:.22em;text-tra
 .foot-base{border-top:1px solid var(--line-soft);padding:20px;text-align:center;font-family:var(--font-m);font-size:11.5px;letter-spacing:.14em;color:var(--ink-3)}
 
 /* ---------- harlequin paint (gradient words only) ----------
-   Chameleon shift: warm off-white -> soft green -> teal, moving slowly
+   Chameleon shift: deep pink -> purple -> cyan -> blue, moving slowly
    like light changing angle on glossy paint. No white or pale stops —
    the colour stays rich and saturated at every point of the shift.
    Applies only to "platform.", "device.", "play." and the ".cx";
@@ -435,31 +435,31 @@ body.motion-off .brand-name .cx{animation:none}
     </div>
     <div class="prod-grid">
       <div class="card prod wide">
-        <div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="#9fd4bc" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7a8.5 8.5 0 1 1 16.1-3.8z"/></svg></div>
+        <div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="#ff2e9a" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7a8.5 8.5 0 1 1 16.1-3.8z"/></svg></div>
         <h3>Our AI App</h3>
         <p>The chat is the whole app. One conversation that can help you write, plan, build and organise — clean, focused, and the same on every device you pick up.</p>
         <a class="card-link" style="color:var(--pink)" href="#/docs/our-ai-app">Explore Our AI App →</a>
       </div>
       <div class="card prod wide">
-        <div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="#7fbfa8" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="1"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="#b26bff" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="1"/><path d="M8 21h8M12 17v4"/></svg></div>
         <h3>Blacknode Computer</h3>
         <p>A whole computer that lives in one place — a desktop, a dock and a set of programs that turn any screen into your own personal machine, wherever you open it.</p>
         <a class="card-link" style="color:var(--purple)" href="#/docs/blacknode-computer">Explore Blacknode Computer →</a>
       </div>
       <div class="card prod">
-        <div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="#8fd4b0" stroke-width="1.8"><path d="M6 12h4M8 10v4M15 13h.01M18 11h.01M17.3 5H6.7a4.7 4.7 0 0 0-4.6 5.6l1 6A3 3 0 0 0 6 19c.8 0 1.6-.3 2.1-.9L9.4 16h5.2l1.3 2.1c.5.6 1.3.9 2.1.9a3 3 0 0 0 2.9-2.4l1-6A4.7 4.7 0 0 0 17.3 5z"/></svg></div>
+        <div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="1.8"><path d="M6 12h4M8 10v4M15 13h.01M18 11h.01M17.3 5H6.7a4.7 4.7 0 0 0-4.6 5.6l1 6A3 3 0 0 0 6 19c.8 0 1.6-.3 2.1-.9L9.4 16h5.2l1.3 2.1c.5.6 1.3.9 2.1.9a3 3 0 0 0 2.9-2.4l1-6A4.7 4.7 0 0 0 17.3 5z"/></svg></div>
         <h3>Game Vault</h3>
         <p>The home for games made with Blacknode. No games approved yet — approved titles will appear here, ready to play.</p>
         <a class="card-link" style="color:var(--cyan)" href="#/games">Open the Vault →</a>
       </div>
       <div class="card prod">
-        <div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="#9fd4bc" stroke-width="1.8"><path d="M12 19l7-7a4.95 4.95 0 1 0-7-7l-7 7v7h7z"/><path d="M18 13l-7-7M5 21l3.5-1.5L10 16 5 21z"/></svg></div>
+        <div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="#ff2e9a" stroke-width="1.8"><path d="M12 19l7-7a4.95 4.95 0 1 0-7-7l-7 7v7h7z"/><path d="M18 13l-7-7M5 21l3.5-1.5L10 16 5 21z"/></svg></div>
         <h3>Our AI Studio</h3>
         <p>Where Blacknode products are designed and built — development, distribution and licensing under one roof.</p>
         <a class="card-link" style="color:var(--pink)" href="#/docs/platform">About the Studio →</a>
       </div>
       <div class="card prod">
-        <div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="#7fbfa8" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a1 1 0 0 0-1-1H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div>
+        <div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="#b26bff" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a1 1 0 0 0-1-1H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div>
         <h3>Docs</h3>
         <p>Guides and references for everything Blacknode makes — searchable, and written to get you going fast.</p>
         <a class="card-link" style="color:var(--purple)" href="#/docs">Read the Docs →</a>
@@ -757,7 +757,7 @@ body.motion-off .btn:active,body.motion-off .chips button:active,body.motion-off
 .chat-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--laser);z-index:3}
 .chat-status{display:inline-flex;align-items:center;gap:7px}
 .live-dot{width:7px;height:7px;border-radius:50%;background:var(--live);flex:none;animation:pulseCyan 1.8s ease-in-out infinite}
-@keyframes pulseCyan{0%,100%{box-shadow:0 0 0 0 rgba(0,229,255,.5)}55%{box-shadow:0 0 0 6px rgba(244,239,230,0)}}
+@keyframes pulseCyan{0%,100%{box-shadow:0 0 0 0 rgba(0,229,255,.5)}55%{box-shadow:0 0 0 6px rgba(0,229,255,0)}}
 .chat-restart{margin-left:auto;width:42px;height:42px;flex:none;display:inline-flex;align-items:center;justify-content:center;background:var(--panel);border:1px solid var(--line);color:var(--ink-2);border-radius:12px;transition:border-color .2s ease,color .2s ease,transform .12s ease}
 .chat-restart:hover{color:var(--ink);border-color:var(--pink)}
 .chat-restart:active{transform:translateY(1px)}
@@ -1023,6 +1023,14 @@ body.motion-reduced .think-orb, body.motion-off .think-orb{animation:none}
 @media (max-width:600px), (max-height:560px){
   #view-chat .chat-note{display:block !important;font-size:11px;margin:4px auto 0;line-height:1.3}
 }
+
+/* v9: chat-only palette; rest of site keeps v7 colours */
+#view-chat .chat-shell{--pink:#9fd4bc;--purple:#7fbfa8;--cyan:#8fd4b0;--blue:#6eae98;--ink:#f4efe6;--ink-2:#e6dfd2;--ink-3:#c9c0b1;--laser:linear-gradient(92deg,rgba(244,239,230,.15) 0%,#8fd4b0 50%,rgba(244,239,230,.15) 100%);color:var(--ink)}
+#view-chat .bf-ring-wrap{position:relative;display:block;flex:none;align-self:flex-start;border-radius:50%;line-height:0}
+#view-chat .bf-ring-wrap::before{content:"";position:absolute;inset:-4px;border-radius:50%;background:conic-gradient(from 0deg,#ff2e9a,#b26bff,#00e5ff,#ff2e9a);opacity:.95;-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));animation:spin 14s linear infinite;filter:drop-shadow(0 0 4px rgba(255,46,154,.55)) drop-shadow(0 0 6px rgba(0,229,255,.35))}
+#view-chat .bf-ring-wrap img{position:relative;display:block;border:2px solid #000 !important;background:#000 !important}
+body.motion-reduced #view-chat .bf-ring-wrap::before,body.motion-off #view-chat .bf-ring-wrap::before{animation:none}
+@media (prefers-reduced-motion:reduce){#view-chat .bf-ring-wrap::before{animation:none}}
 </style>
 
 <!-- ==================== CHAT ==================== -->
@@ -1038,7 +1046,7 @@ body.motion-reduced .think-orb, body.motion-off .think-orb{animation:none}
   <div class="chat-shell">
     <div class="chat-card">
       <div class="chat-top">
-        <img src="data:image/webp;base64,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" width="44" height="44" alt="Black Feather" />
+        <span class="bf-ring-wrap"><img src="data:image/webp;base64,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" width="44" height="44" alt="Black Feather" /></span>
         <div>
           <b>Black Feather</b>
           <span class="chat-status"><i class="live-dot" aria-hidden="true"></i>Blacknode Guide</span>
@@ -1074,7 +1082,7 @@ body.motion-reduced .think-orb, body.motion-off .think-orb{animation:none}
   </div>
   <div class="wrap" style="padding-top:44px;padding-bottom:84px">
     <div class="vault-empty">
-      <div class="vault-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#8fd4b0" stroke-width="1.8"><path d="M6 12h4M8 10v4M15 13h.01M18 11h.01M17.3 5H6.7a4.7 4.7 0 0 0-4.6 5.6l1 6A3 3 0 0 0 6 19c.8 0 1.6-.3 2.1-.9L9.4 16h5.2l1.3 2.1c.5.6 1.3.9 2.1.9a3 3 0 0 0 2.9-2.4l1-6A4.7 4.7 0 0 0 17.3 5z"/></svg></div>
+      <div class="vault-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="1.8"><path d="M6 12h4M8 10v4M15 13h.01M18 11h.01M17.3 5H6.7a4.7 4.7 0 0 0-4.6 5.6l1 6A3 3 0 0 0 6 19c.8 0 1.6-.3 2.1-.9L9.4 16h5.2l1.3 2.1c.5.6 1.3.9 2.1.9a3 3 0 0 0 2.9-2.4l1-6A4.7 4.7 0 0 0 17.3 5z"/></svg></div>
       <p class="vault-status">Vault status — 0 titles</p>
       <h2>No games approved yet</h2>
       <p>The Game Vault only lists games that have been reviewed and approved for release. The first titles are in development now — as soon as a game is approved, it will appear right here on this page, ready to play.</p>
@@ -1202,7 +1210,7 @@ body.motion-reduced .think-orb, body.motion-off .think-orb{animation:none}
           <button type="button" data-shimmer-set="on">On — default</button>
           <button type="button" data-shimmer-set="off">Off</button>
         </div>
-        <p class="set-note">The slow harlequin colour shift that moves across “platform.”, “device.” and “play.” in the headline and the .cx in the top bar — warm off-white, soft green and teal, like light changing angle on paint. Off keeps the colours, frozen, without the shift.</p>
+        <p class="set-note">The slow harlequin colour shift that moves across “platform.”, “device.” and “play.” in the headline and the .cx in the top bar — deep pink, purple, cyan and blue, like light changing angle on paint. Off keeps the colours, frozen, without the shift.</p>
         <p class="set-label">Preview</p>
         <p class="preview-line" aria-hidden="true">One <span class="pw pw-a">platform.</span> Every <span class="pw pw-b">device.</span> Ready to <span class="pw pw-c">play.</span></p>
         <p class="set-note">This line uses the same harlequin shift as the headline — toggle Shimmer or Animation above and watch it respond.</p>
@@ -1310,7 +1318,7 @@ body.motion-reduced .think-orb, body.motion-off .think-orb{animation:none}
         r: Math.random() * 1.3 + 0.4,
         s: Math.random() * 0.35 + 0.08,
         drift: (Math.random() - 0.5) * 0.25,
-        c: ["#f4efe6", "#9fd4bc", "#7fbfa8"][Math.floor(Math.random() * 3)],
+        c: ["#ff2e9a", "#b26bff", "#00e5ff"][Math.floor(Math.random() * 3)],
         a: Math.random() * 0.22 + 0.08
       });
     }
@@ -1324,8 +1332,8 @@ body.motion-reduced .think-orb, body.motion-off .think-orb{animation:none}
     for (var i = -10; i <= 10; i++) {
       var bx = cx + (i / 10) * spread;
       var grad = ctx.createLinearGradient(0, horizon, 0, H);
-      grad.addColorStop(0, "rgba(127,191,168,0)");
-      grad.addColorStop(1, i % 3 === 0 ? "rgba(143,212,176,0.12)" : "rgba(127,191,168,0.10)");
+      grad.addColorStop(0, "rgba(178,107,255,0)");
+      grad.addColorStop(1, i % 3 === 0 ? "rgba(0,229,255,0.14)" : "rgba(178,107,255,0.11)");
       ctx.strokeStyle = grad;
       ctx.beginPath(); ctx.moveTo(cx + i * 14, horizon); ctx.lineTo(bx, H); ctx.stroke();
     }
@@ -1334,13 +1342,13 @@ body.motion-reduced .think-orb, body.motion-off .think-orb{animation:none}
       var p = ((j + gridOff) / rows);
       var y = horizon + Math.pow(p, 2.4) * (H - horizon);
       var alpha = Math.pow(p, 1.6) * 0.28;
-      ctx.strokeStyle = j % 4 === 0 ? "rgba(159,212,188," + alpha + ")" : "rgba(244,239,230," + (alpha * 0.55) + ")";
+      ctx.strokeStyle = j % 4 === 0 ? "rgba(255,46,154," + alpha + ")" : "rgba(0,229,255," + alpha * 0.8 + ")";
       ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
     }
     var hg = ctx.createLinearGradient(0, 0, W, 0);
-    hg.addColorStop(0, "rgba(61,220,132,0)");
-    hg.addColorStop(0.5, "rgba(143,212,176,0.28)");
-    hg.addColorStop(1, "rgba(244,239,230,0)");
+    hg.addColorStop(0, "rgba(255,46,154,0)");
+    hg.addColorStop(0.5, "rgba(255,46,154,0.35)");
+    hg.addColorStop(1, "rgba(0,229,255,0)");
     ctx.fillStyle = hg;
     ctx.fillRect(0, horizon - 1, W, 2);
     for (var k = 0; k < sparks.length; k++) {
@@ -1422,7 +1430,7 @@ var DOCS = [
   "<h2>Build once, run anywhere</h2>" +
   "<p>The Blacknode Platform is built around a single rule: software is written once and runs the same everywhere. A Blacknode build targets phones, tablets, desktops and the web at the same time, with the same features on every screen.</p>" +
   "<h2>What the platform provides</h2>" +
-  "<ul><li><strong>Universal builds</strong> — one codebase, one release, every platform.</li><li><strong>A shared look and feel</strong> — the Blacknode style: pure black, warm off-white, thin borders and small green live dots, so every product feels like family.</li><li><strong>Black Feather</strong> — the guide woven through every product.</li><li><strong>Our AI Studio</strong> — the studio where Blacknode products are designed and built, and where development, distribution and licensing are managed.</li></ul>" +
+  "<ul><li><strong>Universal builds</strong> — one codebase, one release, every platform.</li><li><strong>A shared look and feel</strong> — the Blacknode style: black and white, flat, with laser pink, purple and cyan accents, so every product feels like family.</li><li><strong>Black Feather</strong> — the guide woven through every product.</li><li><strong>Our AI Studio</strong> — the studio where Blacknode products are designed and built, and where development, distribution and licensing are managed.</li></ul>" +
   "<h2>Why universal matters</h2>" +
   "<p>People move between devices all day. Universal software moves with them — start something on your phone, finish it on your desktop, with nothing lost and nothing to re-learn. That is the standard every Blacknode product is built to.</p>" },
 
@@ -1595,7 +1603,10 @@ function addMsg(who, html){
     var img = document.createElement("img");
     img.src = BF_AVATAR; img.width = 34; img.height = 34;
     img.alt = "Black Feather";
-    row.appendChild(img);
+    var wrap = document.createElement("span");
+    wrap.className = "bf-ring-wrap";
+    wrap.appendChild(img);
+    row.appendChild(wrap);
   }
   var bubble = document.createElement("div");
   bubble.className = "bubble";
