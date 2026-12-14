@@ -7700,11 +7700,21 @@ return {RoomEnvironment};
 
 
 
-const MODELS = [{ name: 'Featherfoot', urls: ['models/featherfoot.part1.bin', 'models/featherfoot.part2.bin', 'models/featherfoot.part3.bin'], view: [1, 0.2, 0.5] }];
+const MODELS = [{ id: 'featherfoot', name: 'Featherfoot', urls: ['models/featherfoot.part1.bin', 'models/featherfoot.part2.bin', 'models/featherfoot.part3.bin'], view: [1, 0.2, 0.5] }, { id: 'vanta', name: 'Vanta', urls: ['assets/vanta-rigged.part1.bin.b64', 'assets/vanta-rigged.part2.bin.b64', 'assets/vanta-rigged.part3.bin.b64'], view: [1, 0.18, 0.35] }, { id: 'philip', name: 'Philip', urls: ['assets/philip-rigged.glb.b64'], view: [0.35, 0.15, 1], zoom: 0.95 }, { id: 'base', name: 'Modular Base', urls: ['assets/base-rigged.part1.bin.b64', 'assets/base-rigged.part2.bin.b64', 'assets/base-rigged.part3.bin.b64'], view: [1, 0.2, 0.45] }];
+/* Shared animation library: every rigged character plays the same clip names.
+   Vanta carries the full set; a rigged model missing a clip gets it retargeted
+   from Vanta by joint name (bind-relative), so all animations are available to all. */
+const CLIPS = ['idle', 'walk', 'run', 'jump', 'fall', 'attack', 'ground_impact'];
+/* Vanta/Base ship in parts like Featherfoot: one 3.5MB .glb failed to load on phones. */
+const LIBRARY_URLS = ['assets/vanta-rigged.part1.bin.b64', 'assets/vanta-rigged.part2.bin.b64', 'assets/vanta-rigged.part3.bin.b64'];
 
 function fetchBuffer(urls, onProgress) {
   const got = new Array(urls.length); let loaded = 0;
-  return Promise.all(urls.map((u, i) => fetch(u).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); }).then(b => { got[i] = b; loaded++; onProgress(loaded / urls.length); })))
+  const fetchPart = (u, tries) => fetch(u).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return u.endsWith('.b64') ? r.text().then(t => { const bin = atob(t.replace(/\s/g, '')), buf = new ArrayBuffer(bin.length), a = new Uint8Array(buf); for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i); return buf; }) : r.arrayBuffer(); }).catch(err => {
+    if (tries <= 0) throw err;
+    return new Promise(res => setTimeout(res, 600)).then(() => fetchPart(u, tries - 1));
+  });
+  return Promise.all(urls.map((u, i) => fetchPart(u, 3).then(b => { got[i] = b; loaded++; onProgress(loaded / urls.length); })))
     .then(() => { const total = got.reduce((n, b) => n + b.byteLength, 0), out = new Uint8Array(total); let o = 0; got.forEach(b => { out.set(new Uint8Array(b), o); o += b.byteLength; }); return out.buffer; });
 }
 
@@ -7726,14 +7736,16 @@ function createViewer(host, ui) {
   const controls = new OrbitControls(camera, renderer.domElement);
   Object.assign(controls, { enableDamping: true, dampingFactor: 0.07, rotateSpeed: 0.9, zoomSpeed: 0.9, screenSpacePanning: true, autoRotateSpeed: 1.6 });
   controls.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_ROTATE };
-  let needs = true, current = null, mixer = null, raf = 0, alive = true; const home = { pos: new THREE.Vector3(), target: new THREE.Vector3() };
+  let needs = true, current = null, currentView = null, currentZoom = 0.7, mixer = null, raf = 0, alive = true, nativeClips = {}, action = null, library = null;
+  /* Animation controller state: one transport for every rigged character. */
+  let clipName = null, playing = true, speed = 1, loop = true; const home = { pos: new THREE.Vector3(), target: new THREE.Vector3() };
   controls.addEventListener('change', () => { needs = true; });
   function resize() { const w = host.clientWidth || 300, h = host.clientHeight || 300; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); if (current) frame(current, true); needs = true; }
   const ro = new ResizeObserver(resize); ro.observe(host); resize();
   function frame(obj, keep, view) {
     const box = new THREE.Box3().setFromObject(obj), size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
     const radius = Math.max(size.length() / 2, 0.001), vf = THREE.MathUtils.degToRad(camera.fov), hf = 2 * Math.atan(Math.tan(vf / 2) * camera.aspect);
-    const dist = (radius / Math.sin(Math.min(vf, hf) / 2)) * 0.7;
+    const dist = (radius / Math.sin(Math.min(vf, hf) / 2)) * (currentZoom || 0.7);
     const dir = keep ? camera.position.clone().sub(controls.target).normalize() : new THREE.Vector3().fromArray(view || [0.45, 0.22, 1]).normalize();
     controls.target.copy(c); camera.position.copy(c).addScaledVector(dir, dist);
     camera.near = Math.max(dist / 200, 0.001); camera.far = dist * 40; camera.updateProjectionMatrix();
@@ -7741,27 +7753,73 @@ function createViewer(host, ui) {
     if (!keep) { home.pos.copy(camera.position); home.target.copy(controls.target); }
     needs = true;
   }
+  function bindOf(root, name) { const o = root.getObjectByName(name); return o ? { pos: o.position.clone(), quat: o.quaternion.clone() } : null; }
+  function retarget(clip, srcRoot) {
+    const tracks = [];
+    clip.tracks.forEach(t => {
+      const dot = t.name.lastIndexOf('.'), node = t.name.slice(0, dot), prop = t.name.slice(dot + 1);
+      const dst = bindOf(current, node), src = bindOf(srcRoot, node);
+      if (!dst || !src) return;
+      const nt = t.clone();
+      if (prop === 'quaternion') {
+        const inv = src.quat.clone().invert(), q = new THREE.Quaternion();
+        for (let i = 0; i < nt.values.length; i += 4) { q.fromArray(nt.values, i); q.premultiply(inv).premultiply(dst.quat); q.toArray(nt.values, i); }
+      } else if (prop === 'position') {
+        for (let i = 0; i < nt.values.length; i += 3) for (let k = 0; k < 3; k++) nt.values[i + k] += dst.pos.getComponent(k) - src.pos.getComponent(k);
+      } else return;
+      tracks.push(nt);
+    });
+    return tracks.length ? new THREE.AnimationClip(clip.name, clip.duration, tracks) : null;
+  }
+  function ensureLibrary() {
+    if (!library) library = fetchBuffer(LIBRARY_URLS, () => {}).then(buf => new Promise((res, rej) => new GLTFLoader().parse(buf, '', res, rej)));
+    return library;
+  }
+  function play(name) {
+    if (!mixer || !current) return Promise.resolve(false);
+    const start = clip => {
+      if (!clip || !alive) return false;
+      const next = mixer.clipAction(clip); next.reset();
+      next.setLoop(loop ? THREE.LoopRepeat : THREE.LoopOnce, loop ? Infinity : 1);
+      next.clampWhenFinished = !loop; next.timeScale = speed; next.paused = false;
+      if (action && action !== next) next.crossFadeFrom(action, 0.25, false);
+      next.play(); action = next; clipName = clip.name; playing = true; needs = true; return true;
+    };
+    if (nativeClips[name]) return Promise.resolve(start(nativeClips[name]));
+    return ensureLibrary().then(gltf => {
+      const src = (gltf.animations || []).filter(c => c.name === name)[0];
+      return src ? start(retarget(src, gltf.scene)) : false;
+    }).catch(() => false);
+  }
   function load(item) {
     ui.status('Loading ' + item.name + '…');
     return fetchBuffer(item.urls, f => ui.status('Loading ' + item.name + '… ' + Math.round(f * 100) + '%')).then(buf => new Promise((res, rej) => new GLTFLoader().parse(buf, '', res, rej))).then(gltf => {
       if (!alive) return;
-      const root = gltf.scene; let tris = 0;
-      root.traverse(o => { if (o.isMesh) { o.frustumCulled = false; const g = o.geometry; tris += (g.index ? g.index.count : g.attributes.position.count) / 3; } });
-      scene.add(root); current = root; frame(root, false, item.view);
-      if (gltf.animations && gltf.animations.length) { mixer = new THREE.AnimationMixer(root); mixer.clipAction(gltf.animations[0]).play(); }
-      ui.loaded(item.name, Math.round(tris).toLocaleString() + ' triangles' + (gltf.animations && gltf.animations.length ? ' · animated' : ' · static pose'));
+      const root = gltf.scene; let tris = 0, rigged = false;
+      root.traverse(o => { if (o.isSkinnedMesh) rigged = true; if (o.isMesh) { o.frustumCulled = false; const g = o.geometry; tris += (g.index ? g.index.count : g.attributes.position.count) / 3; } });
+      scene.add(root); current = root; currentView = item.view; currentZoom = item.zoom || 0.7; frame(root, false, item.view);
+      nativeClips = {}; (gltf.animations || []).forEach(c => { nativeClips[c.name] = c; });
+      if (rigged) { mixer = new THREE.AnimationMixer(root); mixer.addEventListener('finished', () => { if (!loop) { playing = false; needs = true; } }); play(nativeClips.idle ? 'idle' : CLIPS.filter(c => nativeClips[c])[0]); }
+      ui.loaded(item.name, Math.round(tris).toLocaleString() + ' triangles' + (rigged ? ' · rigged · ' + CLIPS.length + ' shared animations' : ' · static pose'), rigged ? CLIPS.slice() : []);
       ui.status('');
     }).catch(() => ui.status('Could not load the model.'));
   }
-  function tick() { if (!alive) return; raf = requestAnimationFrame(tick); const dt = clock.getDelta(); if (mixer) { mixer.update(dt); needs = true; } if (controls.update()) needs = true; if (needs) { renderer.render(scene, camera); needs = false; } }
+  function tick() { if (!alive) return; raf = requestAnimationFrame(tick); const dt = clock.getDelta(); if (mixer && playing) { mixer.update(dt); needs = true; } if (controls.update()) needs = true; if (needs) { renderer.render(scene, camera); needs = false; } }
   tick();
   return {
-    load,
+    load, play,
+    /* Animation controller: transport shared by Vanta, Philip, Modular Base. */
+    setPlaying(on) { playing = !!on; if (action) action.paused = !playing; if (mixer) mixer.update(0); needs = true; return playing; },
+    restart() { if (!action) return; action.reset(); action.paused = false; playing = true; if (mixer) mixer.update(0); needs = true; },
+    seek(t) { if (!action) return; const d = action.getClip().duration || 0; action.time = Math.max(0, Math.min(d, t)); if (mixer) mixer.update(0); needs = true; },
+    setSpeed(v) { speed = v; if (action) action.timeScale = v; needs = true; return speed; },
+    setLoop(on) { loop = !!on; if (action) { action.setLoop(loop ? THREE.LoopRepeat : THREE.LoopOnce, loop ? Infinity : 1); action.clampWhenFinished = !loop; } needs = true; return loop; },
+    animState() { const d = action ? (action.getClip().duration || 0) : 0; let t = action ? action.time : 0; if (d && loop) t = ((t % d) + d) % d; return { clip: clipName, time: t, duration: d, playing: playing, speed: speed, loop: loop }; },
     spin(on) { controls.autoRotate = on; needs = true; },
-    reset() { controls.autoRotate = false; if (current) frame(current, false, MODELS[0].view); },
+    reset() { controls.autoRotate = false; if (current) frame(current, false, currentView || MODELS[0].view); },
     dispose() { alive = false; cancelAnimationFrame(raf); ro.disconnect(); controls.dispose(); renderer.dispose(); renderer.forceContextLoss && renderer.forceContextLoss(); }
   };
 }
 
-window.BNViewer = { MODELS: MODELS, createViewer: createViewer };
+window.BNViewer = { MODELS: MODELS, CLIPS: CLIPS, createViewer: createViewer };
 })();
