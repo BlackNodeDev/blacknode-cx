@@ -1,0 +1,110 @@
+{
+  "_lineage": "Eve Black (Grok Bot) · 14 Dec 2026",
+  "_note": "Router manifest. Only modules with enabled:true are loaded and mounted. Flip a module to false to keep it off the live site.",
+  "modules": [
+    {
+      "id": "topbar",
+      "file": "topbar.js",
+      "kind": "chrome",
+      "enabled": true
+    },
+    {
+      "id": "drawer",
+      "file": "drawer.js",
+      "kind": "chrome",
+      "enabled": true
+    },
+    {
+      "id": "tabs",
+      "file": "tabs.js",
+      "kind": "chrome",
+      "enabled": true
+    },
+    {
+      "id": "console",
+      "file": "console.js",
+      "kind": "service",
+      "enabled": true
+    },
+    {
+      "id": "home",
+      "file": "home.js",
+      "kind": "space",
+      "route": "home",
+      "enabled": true
+    },
+    {
+      "id": "account",
+      "file": "account.js",
+      "kind": "space",
+      "route": "signin",
+      "enabled": true
+    },
+    {
+      "id": "chat",
+      "file": "chat.js",
+      "kind": "space",
+      "route": "chat",
+      "enabled": true
+    },
+    {
+      "id": "build",
+      "file": "build.js",
+      "kind": "space",
+      "route": "build",
+      "enabled": true
+    },
+    {
+      "id": "play",
+      "file": "play.js",
+      "kind": "space",
+      "route": "play",
+      "enabled": true
+    },
+    {
+      "id": "make",
+      "file": "make.js",
+      "kind": "space",
+      "route": "make",
+      "enabled": true,
+      "needs": [
+        "ecs/core.js"
+      ]
+    },
+    {
+      "id": "host",
+      "file": "host.js",
+      "kind": "space",
+      "route": "host",
+      "enabled": true
+    },
+    {
+      "id": "catalog",
+      "file": "catalog.js",
+      "kind": "space",
+      "route": "catalog",
+      "enabled": true
+    },
+    {
+      "id": "profiles",
+      "file": "profiles.js",
+      "kind": "space",
+      "route": "profiles",
+      "enabled": true
+    },
+    {
+      "id": "news",
+      "file": "news.js",
+      "kind": "space",
+      "route": "news",
+      "enabled": true
+    },
+    {
+      "id": "pages",
+      "file": "pages.js",
+      "kind": "space",
+      "route": "docs",
+      "enabled": true
+    }
+  ]
+}
