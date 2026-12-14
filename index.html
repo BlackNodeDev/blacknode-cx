@@ -2,7 +2,7 @@
 <!-- Blacknode · lineage: Eve Black (Grok Bot), Philip Black - Blackfeather · 14-15 Dec 2026 -->
 <!-- Put in this Space as-is from bncx-next-site.zip: css/app.css, js/core.js, js/ecs/core.js,
      js/modules/*.js (modules.json order) and js/router.js are inlined below unchanged except
-     asset paths (img/ -> assets/, games/starter -> games/starter/index.html), the router boot
+     asset paths (img/ -> assets/, games/starter -> assets/starter.html), the router boot
      (manifest inlined, no file fetching) and the Catalog 3D loader (assets/viewer3d.js,
      a classic-script repack of vendor three.js + js/viewer3d.js). Images and the split
      Featherfoot model parts sit in assets/ byte-identical. -->
@@ -12,14 +12,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#000000">
-<title>Blacknode — Make, play and host games </title>
+<title>Blacknode — Make, play and host games</title>
 <link rel="icon" href="img/black-feather.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:ital,wght@0,600;0,700;0,800;1,800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 /* ===== css/app.css ===== */
-/* Blacknode · lineage: Eve Black (Grok Bot), Philip Black - Blackfeather · 14-15 Dec 2026
+/* Blacknode preview (bncx-next) · lineage: Eve Black (Grok Bot) · 14 Dec 2026
    Look and feel carried over from Avatar Codex: black stage, pink/purple/cyan gradient, Sora italic headings, Manrope body, JetBrains Mono labels. */
 :root{
   --black:#000;--panel:#0a0a12;--panel2:#10101c;--line:#262640;--line2:#34345a;
@@ -409,16 +409,16 @@ footer.site{color:var(--muted2);font-size:12.5px;line-height:1.6;padding:16px 0 
   var INDEX = [
     { t: "Orb Run — starter template", k: "Game", h: "#/play", w: "game demo starter template orbs 3d play" },
     { t: "Black Feather — Laser Dash", k: "Game", h: "#/play", w: "game laser dash black feather shards arena 3d play new" },
-    { t: "Avatar Codex — your avatar", k: "Codex", h: "#/codex", w: "avatar codex onboarding select avatar blue robot philip make store edit player" },
-    { t: "Hub — Town Square", k: "Hub", h: "#/hub", w: "hub town square portals enter active avatar" },
+    { t: "Codex — Your Character", k: "Codex", h: "#/codex", w: "codex your character create edit my characters blue robot make own player avatar" },
+    { t: "Enter Hub — Town Square", k: "Play", h: "#/hub", w: "play hub town square portals enter your character games" },
     { t: "Featherfoot (3D)", k: "Catalogue", h: "#/catalog?mode=3d", w: "featherfoot 3d model catalogue asset paid" },
-    { t: "Catalogue — all other assets", k: "Catalogue", h: "#/catalog", w: "catalogue catalog assets free paid feather texture sam feather orb run philip t-poses no tail laser dash starter pack sets" },
+    { t: "Catalogue — stuff & story characters", k: "Catalogue", h: "#/catalog", w: "catalogue catalog stuff assets story characters philip featherfoot free paid texture sam feather orb run laser dash starter pack sets" },
     { t: "Black Feather", k: "Profile", h: "#/profiles/ai-black-feather", w: "black feather guide assistant ai profile chat" },
     { t: "Getting started", k: "Docs", h: "#/docs/start", w: "docs start guide help how" },
     { t: "Playing games", k: "Docs", h: "#/docs/play", w: "docs play games vault" },
     { t: "Making games: entities and parts", k: "Docs", h: "#/docs/make", w: "docs make ecs entity component part system scene editor" },
     { t: "Hosting and sharing", k: "Docs", h: "#/docs/host", w: "docs host share friends link code" },
-    { t: "Codex, Catalogue and Hub", k: "Docs", h: "#/docs/catalog", w: "docs codex catalogue catalog hub avatar asset 3d" },
+    { t: "Play, Codex and Catalogue", k: "Docs", h: "#/docs/catalog", w: "docs play hub codex your character catalogue story philip featherfoot" },
     { t: "Accounts and guest mode", k: "Docs", h: "#/docs/accounts", w: "docs account sign in guest profile" },
     { t: "Make space", k: "Space", h: "#/make", w: "make editor build create" },
     { t: "Host space", k: "Space", h: "#/host", w: "host share publish" },
@@ -480,8 +480,8 @@ footer.site{color:var(--muted2);font-size:12.5px;line-height:1.6;padding:16px 0 
 (function(){
   var BN = window.BN;
   var SECTIONS = [
-    { label: "Start here", items: [["Home", "#/home", "⌂"], ["Chat", "#/chat", "✦"], ["Hub — Town Square", "#/hub", "◎"]] },
-    { label: "Play and learn", items: [["Play", "#/play", "▶"], ["Avatar Codex", "#/codex", "◉"], ["Catalogue", "#/catalog", "▦"], ["Make", "#/make", "✎"], ["Host", "#/host", "⇪"], ["Docs", "#/docs", "≡"]] },
+    { label: "Start here", items: [["Home", "#/home", "⌂"], ["Chat", "#/chat", "✦"]] },
+    { label: "Play and learn", items: [["Play — Games + Hub", "#/play", "▶"], ["Codex — Your Character", "#/codex", "◉"], ["Catalogue — Stuff", "#/catalog", "▦"], ["Make", "#/make", "✎"], ["Host", "#/host", "⇪"], ["Docs", "#/docs", "≡"]] },
     { label: "Company", items: [["Profile", "#/profiles/me", "◉"], ["About / Contact", "#/about", "i"], ["Settings", "#/settings", "⚙"]] }
   ];
   function open(on){
@@ -550,7 +550,7 @@ footer.site{color:var(--muted2);font-size:12.5px;line-height:1.6;padding:16px 0 
     var w = Math.round(screen.width * (devicePixelRatio || 1)), h = Math.round(screen.height * (devicePixelRatio || 1));
     var hex = function(){ return Math.floor(Math.random() * 65535).toString(16).toUpperCase().padStart(4, "0"); };
     return [
-      "BN-CONSOLE v0.1    build " + hex() + "-" + hex(),
+      "BN-CONSOLE v0.1 (preview)   build " + hex() + "-" + hex(),
       "cpu ........ " + cores + " threads            [ OK ]",
       "memory ..... " + mem + " MB                [ OK ]",
       "display .... " + w + "x" + h + "            [ OK ]",
@@ -626,7 +626,7 @@ footer.site{color:var(--muted2);font-size:12.5px;line-height:1.6;padding:16px 0 
     ".hm-access{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.hm-access .btn{flex:1;min-width:150px}" +
     ".hm-spaces{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}" +
     ".hm-space{display:block;text-decoration:none;border:1px solid var(--line2);background:#0d0d18;border-radius:16px;padding:14px;min-height:96px;position:relative;overflow:hidden}" +
-    ".hm-space b{font-family:Sora,sans-serif;font-style:italic;text-transform:uppercase;display:block;font-size:17px}" +
+    ".hm-space b{font-family:Sora,sans-serif;font-style:italic;text-transform:uppercase;display:block;font-size:17px;padding-right:56px}" +
     ".hm-space span{color:var(--muted);font-size:12.5px;line-height:1.4;display:block;margin-top:4px}" +
     ".hm-space .r{position:absolute;top:10px;right:10px;font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;padding:4px 7px;border-radius:6px;border:1px solid var(--rar);color:var(--rar)}" +
     ".hm-game{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center}" +
@@ -641,7 +641,7 @@ footer.site{color:var(--muted2);font-size:12.5px;line-height:1.6;padding:16px 0 
       LOGO_ROWS[0], LOGO_ROWS[1], "",
       "BLACKNODE CONSOLE OS 0.1 · preview · rev " + seed,
       "checking device ............ phone/tablet ready",
-      "loading spaces ............. play · codex · catalogue · hub",
+      "loading spaces ............. play (games + hub) · codex · catalogue",
       "loading games .............. orb run · laser dash",
       "starting guide ............. black feather online",
       "entering home_"
@@ -668,7 +668,7 @@ footer.site{color:var(--muted2);font-size:12.5px;line-height:1.6;padding:16px 0 
     return "<div class='hm-access' id='hmAccess'><a class='btn primary' href='#/signin'>Sign in / Create account</a><button class='btn ghosty' type='button' id='hmGuest'>Continue as guest</button></div>";
   }
   function homeHtml(){
-    var items = "PLAY ✦ MAKE ✦ HOST ✦ AVATAR CODEX — ENTER AS YOU ✦ CATALOGUE — ALL OTHER ASSETS ✦ HUB TOWN SQUARE ✦ ORB RUN + LASER DASH ✦ PREVIEW BUILD ✦ ";
+    var items = "PLAY — GAMES + HUB ✦ CODEX — YOUR CHARACTER ✦ CATALOGUE — STUFF ✦ ORB RUN + LASER DASH ✦ PREVIEW BUILD ✦ ";
     return "<style>" + CSS + "</style>" +
       "<section class='hm-hero'><div class='hm-bg'><img src='img/set-magic.webp' alt='A black feathered plush avatar in the Midnight Iridescent look, inside a pink, purple and cyan laser ring'></div><div class='hm-smoke'></div><canvas class='hm-spark' id='hmSpark' aria-hidden='true'></canvas>" +
       "<div class='hm-in'><span class='live-pill'><span class='live-dot'></span>Preview • Season 01</span>" +
@@ -676,30 +676,30 @@ footer.site{color:var(--muted2);font-size:12.5px;line-height:1.6;padding:16px 0 
       "<p class='hm-lede'>Make your own games, play them in the browser and host them for your friends. No downloads, phone first, and it starts with one tap.</p>" +
       "<div class='hm-ctas'><button class='btn primary skew' type='button' id='hmPlay'><span>▶ Play the demo</span></button><a class='btn ghosty skew' href='#/make'><span>Open Make</span></a></div>" +
       accessBlock() +
-      "<div class='hm-feats'><span class='hm-feat'>Console boot</span><span class='hm-feat'>Avatar Codex</span><span class='hm-feat'>Catalogue assets</span><span class='hm-feat'>Hub Town Square</span></div></div></section>" +
+      "<div class='hm-feats'><span class='hm-feat'>Console boot</span><span class='hm-feat'>Play — Games + Hub</span><span class='hm-feat'>Codex — Your Character</span><span class='hm-feat'>Catalogue — Stuff</span></div></div></section>" +
       "<div class='ticker' aria-hidden='true'><div class='ticker-track'><b>" + items + "</b>" + items + "</div></div>" +
       "<div class='wrap'>" +
       "<div class='stats'><div class='stat'><b>" + Object.keys(BN.games).length + "</b><span>Games</span></div><div class='stat'><b>" + (BN.catalogueAssets ? BN.catalogueAssets.length : BN.avatars.length) + "</b><span>Catalogue assets</span></div><div class='stat'><b>" + (2 + BN.auth.accounts().length) + "</b><span>Profiles</span></div></div>" +
-      "<section class='card'><div class='card-head'><div><span class='chip pv'>Avatar Codex</span><h2 style='margin-top:8px'>Entering as " + BN.esc(BN.codex ? BN.codex.label() : "Base Avatar") + "</h2><p>Create an account, select your avatar — blue robot base + colour, make your own, or Philip. No avatar means the forced blue robot in the Hub and games.</p></div></div><div class='row'><a class='btn primary' href='#/codex'>Create Account → Select Avatar</a><a class='btn' href='#/hub'>Enter Hub — Town Square</a></div></section>" +
+      "<section class='card'><div class='card-head'><div><span class='chip pv'>Codex · Your Character</span><h2 style='margin-top:8px'>Entering as " + BN.esc(BN.codex ? BN.codex.label() : "Blue Robot (default)") + "</h2><p>One character, yours: the blue robot by default, or make your own in the Codex. Story characters like Philip and Featherfoot live in the Catalogue — they are not yours to pick.</p></div></div><div class='row'><a class='btn primary' href='#/codex'>Your Character — Codex</a><a class='btn' href='#/play'>Play — Games + Hub</a></div></section>" +
       "<div class='grid2'><div>" +
       "<section class='card'><div class='card-head'><div><h2>Game Vault</h2><p>Featured game. It boots like a console, then plays full screen.</p></div><span class='chip pv'>Preview</span></div>" +
       "<div class='hm-game'><div class='hm-cart'>Orb<br>Run</div><div><b style='font-family:Sora,sans-serif;font-size:17px'>Orb Run</b><p style='margin:4px 0'>Run, jump and grab all 8 orbs. It's also the starter template in Make.</p><div class='row' style='margin-top:8px'><button class='btn primary small' type='button' id='hmPlay2'>▶ Play</button><a class='btn small' href='#/make?scene=starter'>Open in Make</a></div></div></div></section>" +
       "<section class='card'><h2>Spaces</h2><div class='hm-spaces'>" +
-      "<a class='hm-space' href='#/play' style='--rar:var(--cyan)'><span class='r'>Open</span><b>Play</b><span>The game library</span></a>" +
+      "<a class='hm-space' href='#/play' style='--rar:var(--cyan)'><span class='r'>Open</span><b>Play</b><span>Games + Enter Hub</span></a>" +
       "<a class='hm-space' href='#/make' style='--rar:var(--purple)'><span class='r'>Members</span><b>Make</b><span>Build from the starter</span></a>" +
       "<a class='hm-space' href='#/host' style='--rar:var(--pink)'><span class='r'>Members</span><b>Host</b><span>Share with friends</span></a>" +
-      "<a class='hm-space' href='#/codex' style='--rar:var(--cyan)'><span class='r'>Avatars</span><b>Codex</b><span>Make / store / edit yours</span></a>" +
-      "<a class='hm-space' href='#/catalog' style='--rar:var(--purple)'><span class='r'>Assets</span><b>Catalogue</b><span>All other assets</span></a>" +
-      "<a class='hm-space' href='#/hub' style='--rar:var(--pink)'><span class='r'>Town Sq</span><b>Hub</b><span>Enter as your avatar</span></a>" +
+      "<a class='hm-space' href='#/codex' style='--rar:var(--cyan)'><span class='r'>Yours</span><b>Codex</b><span>Your character only</span></a>" +
+      "<a class='hm-space' href='#/catalog' style='--rar:var(--purple)'><span class='r'>Stuff</span><b>Catalogue</b><span>Assets + story characters</span></a>" +
+      "<a class='hm-space' href='#/hub' style='--rar:var(--pink)'><span class='r'>In Play</span><b>Hub</b><span>Enter from Play</span></a>" +
       "<a class='hm-space' href='#/profiles' style='--rar:#4da3ff'><span class='r'>Open</span><b>Profiles</b><span>People and AIs</span></a>" +
       "<a class='hm-space' href='#/news' style='--rar:var(--cyan)'><span class='r'>New</span><b>News</b><span>What's changed</span></a>" +
       "</div></section></div><div>" +
-      "<section class='card'><div class='card-head'><div><h2>Catalogue</h2><p>All other assets — games, 3D models, textures and sets, free and paid. No user avatars in here.</p></div><a class='btn small' href='#/catalog'>Open</a></div>" +
+      "<section class='card'><div class='card-head'><div><h2>Catalogue — Stuff</h2><p>Assets and story characters — games, 3D models, textures and sets, free and paid. Your character is in the Codex, not here.</p></div><a class='btn small' href='#/catalog'>Open</a></div>" +
       "<a class='fan' href='#/catalog' aria-label='Open the Catalogue' style='display:block'>" +
       [["set-idle", -14, -70], ["set-magic", 0, 0], ["set-wave", 14, 70]].map(function(f, i){ var a = BN.avatar(f[0]); return "<span class='fc' style='transform:translateX(" + f[2] + "px) rotate(" + f[1] + "deg);z-index:" + (i === 1 ? 3 : 1) + "'><img src='" + a.src + "' alt=''><span class='cap'>" + BN.esc(a.name.split("— ")[1] || a.name) + "</span></span>"; }).join("") +
-      "</a><div class='row'><a class='btn primary' href='#/catalog?mode=3d'>See Featherfoot in 3D</a><a class='btn ghost' href='#/codex'>Your avatar — Codex</a></div></section>" +
+      "</a><div class='row'><a class='btn primary' href='#/catalog?mode=3d'>See Featherfoot in 3D</a><a class='btn ghost' href='#/codex'>Your character — Codex</a></div></section>" +
       "<section class='card hm-news'><div class='card-head'><h2>News</h2><a class='btn small ghost' href='#/news'>All</a></div><div>" +
-      "<a href='#/codex'><small>New</small><div>Avatar Codex, Catalogue and Hub join the main site</div></a><a href='#/play'><small>Games</small><div>Orb Run and Laser Dash in the vault</div></a></div></section>" +
+      "<a href='#/play'><small>Simpler</small><div>Play = Games + Hub · Codex = Your Character · Catalogue = Stuff</div></a><a href='#/play'><small>Games</small><div>Orb Run and Laser Dash in the vault</div></a></div></section>" +
       "</div></div>" +
       "<footer class='site'>Blacknode · BlackNodeDev · preview build — accounts and hosted games are saved on this device only.</footer></div>";
   }
@@ -737,7 +737,7 @@ footer.site{color:var(--muted2);font-size:12.5px;line-height:1.6;padding:16px 0 
   function render(el, r){
     var u = BN.auth.current(), guest = BN.auth.isGuest();
     if (u) {
-      el.innerHTML = "<div class='wrap page'><p class='mono'>Account</p><h1 class='page-h'>Signed <span class='l2'>in</span></h1><section class='card'><h2>" + BN.esc(u.name) + "</h2><p>Preview account on this device. You get the members chat, and you can make and host games. Next: select your avatar in the Codex.</p><div class='row'><a class='btn primary' href='#/codex'>Select Avatar — Codex</a><a class='btn' href='#/hub'>Enter Hub</a><a class='btn' href='#/profiles/me'>Your profile</a><a class='btn' href='#/chat'>Members chat</a><button class='btn ghost' id='acOut' type='button'>Sign out</button></div></section></div>";
+      el.innerHTML = "<div class='wrap page'><p class='mono'>Account</p><h1 class='page-h'>Signed <span class='l2'>in</span></h1><section class='card'><h2>" + BN.esc(u.name) + "</h2><p>Preview account on this device. You get the members chat, and you can make and host games. Next: set up your character in the Codex.</p><div class='row'><a class='btn primary' href='#/codex'>Your Character — Codex</a><a class='btn' href='#/play'>Play — Games + Hub</a><a class='btn' href='#/profiles/me'>Your profile</a><a class='btn' href='#/chat'>Members chat</a><button class='btn ghost' id='acOut' type='button'>Sign out</button></div></section></div>";
       BN.$("#acOut", el).addEventListener("click", function(){ BN.auth.signOut(); BN.go("#/home"); });
       return;
     }
@@ -746,11 +746,11 @@ footer.site{color:var(--muted2);font-size:12.5px;line-height:1.6;padding:16px 0 
       "<p class='lede'>" + (guest ? "You're browsing as a guest. " : "") + "Accounts in this preview are saved only on this device, with no password. Real sign-in comes later.</p>" +
       "<section class='card'><div class='modebar' role='tablist' style='margin-top:0'><button type='button' class='sel' data-t='in' role='tab'>Sign in</button><button type='button' data-t='up' role='tab'>Create account</button></div>" +
       "<form id='acIn'><label class='field'><span>Display name</span><input type='text' id='acInName' autocomplete='nickname' placeholder='Your display name' required></label><div class='row'><button class='btn primary' type='submit'>Sign in</button></div></form>" +
-      "<form id='acUp' class='hidden'><label class='field'><span>Display name</span><input type='text' id='acUpName' autocomplete='nickname' placeholder='Pick a display name' required></label><label class='field'><span>Email (optional)</span><input type='email' id='acUpEmail' autocomplete='email' placeholder='Not sent anywhere'></label><div class='row'><button class='btn primary' type='submit'>Create account → Select avatar</button></div></form>" +
+      "<form id='acUp' class='hidden'><label class='field'><span>Display name</span><input type='text' id='acUpName' autocomplete='nickname' placeholder='Pick a display name' required></label><label class='field'><span>Email (optional)</span><input type='email' id='acUpEmail' autocomplete='email' placeholder='Not sent anywhere'></label><div class='row'><button class='btn primary' type='submit'>Create account → Your character</button></div></form>" +
       "<div class='hint' id='acErr' role='alert'></div>" +
       (saved.length ? "<h3>On this device</h3><div class='row' id='acSaved' style='margin-top:6px'>" + saved.map(function(a){ return "<button class='btn small' type='button' data-id='" + BN.esc(a.id) + "'>" + BN.esc(a.name) + "</button>"; }).join("") + "</div>" : "") +
       "<div class='row'><button class='btn' type='button' id='acDemo'>Use the demo account</button>" + (guest ? "" : "<button class='btn ghost' type='button' id='acGuest'>Continue as guest</button>") + "</div>" +
-      "<p class='note' style='margin-top:12px'>Guests can play, browse the Catalogue, enter the Hub as the blue robot, read the Docs and News, and use the guest chat. Members also get the members chat, Make, Host and a created avatar in the Codex.</p></section></div>";
+      "<p class='note' style='margin-top:12px'>Guests can play, browse the Catalogue, enter the Hub from Play as the blue robot, read the Docs and News, and use the guest chat. Members also get the members chat, Make, Host and their own character in the Codex.</p></section></div>";
     var err = BN.$("#acErr", el);
     function ok(){ BN.go(next(r)); }
     function attempt(fn){ try { fn(); ok(); } catch (e) { err.textContent = e.message; } }
@@ -773,15 +773,15 @@ footer.site{color:var(--muted2);font-size:12.5px;line-height:1.6;padding:16px 0 
    from a few built-in facts instead. */
 (function(){
   var BN = window.BN;
-  var BF_SYSTEM = "You are Black Feather, the Blacknode guide: a friendly, concise assistant on blacknode.cx.\n\nUse ONLY the facts below. If something is not covered, say \"I'm not sure\" and point to the Docs or the company inbox at hello@blacknode.cx. Never invent products, prices, release dates, or people. Never mention, guess, or invent any owner's name, location, or personal details.\n\nFacts:\n- Blacknode (blacknode.cx) is a simple game-maker platform: make games, play them in the browser, host them and share them with friends. This site is a preview.\n- Play: the game library, with 2 games: Orb Run (collect 8 orbs) and Black Feather — Laser Dash (collect 12 shards). Games start with a short console boot screen, then play full screen. Anyone can play, including guests.\n- Avatar Codex: user/player avatars. Create an account, then onboarding select avatar: blue robot base plus colour, make your own, or the created Philip avatar. No avatar created means the forced blue robot base in the Hub and games. Featherfoot is not a player avatar.\n- Hub: Town Square entry in the site; you enter as your active Codex avatar, with portals to Orb Run and Laser Dash. The full walkable Hub world is in the Blacknode Hub Space preview.\n- Make: the game maker. Games are built from entities (things in the game, like a player, an orb or a platform) and parts you attach to them (Place, Look, Body, Pickup, Behaviour). Orb Run is the starter template you can open in Make. Scenes save on your device. Making needs a preview account.\n- Host: share a game you made with a share code and link. In the preview, hosted games and codes are saved on your device only. Hosting needs a preview account.\n- Catalogue: all other assets, free and paid — feather texture, SAM feather, Orb Run, Laser Dash (free to play in this preview) and Philip T-poses are free; Philip no-tail, Featherfoot and the starter pack are paid. No user avatars in the Catalogue.\n- Profiles: pages for people and for AIs. The AI profiles are Black Feather (the built-in guide) and Featherfoot.\n- Accounts: in the preview, accounts are demo accounts saved only on this device, with no password. Guests can play, browse the Catalogue, read Docs and News and use this chat.\n- Docs are in the menu. Contact: hello@blacknode.cx.\n\nKeep replies short: two to four sentences. Plain text.";
+  var BF_SYSTEM = "You are Black Feather, the Blacknode guide: a friendly, concise assistant on blacknode.cx.\n\nUse ONLY the facts below. If something is not covered, say \"I'm not sure\" and point to the Docs or the company inbox at hello@blacknode.cx. Never invent products, prices, release dates, or people. Never mention, guess, or invent any owner's name, location, or personal details.\n\nFacts:\n- Blacknode (blacknode.cx) is a simple game-maker platform: make games, play them in the browser, host them and share them with friends. This site is a preview.\n- Play: games plus the Hub — Enter Hub is at the top of Play, then 2 games: Orb Run (collect 8 orbs) and Black Feather — Laser Dash (collect 12 shards). Games start with a short console boot screen, then play full screen. Anyone can play, including guests.\n- Codex: Your Character only. Blue robot by default (pick a colour), or make your own character and set it active. My Characters holds only characters you made.\n- Hub: Town Square, entered from Play (or the Hub tab); you enter as your active character, with portals to Orb Run and Laser Dash.\n- Make: the game maker. Games are built from entities (things in the game, like a player, an orb or a platform) and parts you attach to them (Place, Look, Body, Pickup, Behaviour). Orb Run is the starter template you can open in Make. Scenes save on your device. Making needs a preview account.\n- Host: share a game you made with a share code and link. In the preview, hosted games and codes are saved on your device only. Hosting needs a preview account.\n- Catalogue: stuff only — assets plus story characters labelled Story. Philip and Featherfoot are story characters there; they are not selectable as your character. Feather texture, SAM feather, Orb Run, Laser Dash and Philip T-poses are free; Philip no-tail, Featherfoot and the starter pack are paid.\n- Profiles: pages for people and for AIs. The AI profiles are Black Feather (the built-in guide) and Featherfoot.\n- Accounts: in the preview, accounts are demo accounts saved only on this device, with no password. Guests can play, browse the Catalogue, read Docs and News and use this chat.\n- Docs are in the menu. Contact: hello@blacknode.cx.\n\nKeep replies short: two to four sentences. Plain text.";
   var LOCAL = [
     [/what is|about blacknode|blacknode\?/i, "Blacknode is a simple game maker: make games, play them in the browser, host them and share them with friends. This site is an early preview."],
-    [/hub|town square/i, "The Hub is Town Square: you enter as your active Codex avatar, with portals to Orb Run and Laser Dash. No created avatar means the forced blue robot."],
+    [/hub|town square/i, "Enter Hub is at the top of Play. You walk into Town Square as your active character — the blue robot by default, or one you made in the Codex."],
     [/play|game/i, "Two games are in Play: Orb Run (grab all 8 orbs) and Laser Dash (collect all 12 shards). Both boot like a console, then play full screen."],
     [/make|build|editor|entity|ecs/i, "Make is where you build games from entities and the parts you attach to them, like Place, Look, Body, Pickup and Behaviour. Open Orb Run as your starter. You'll need a free preview account."],
     [/host|share|friend/i, "Host gives your game a share code and link for friends. In the preview it's saved on your device only."],
-    [/codex|avatar|onboard/i, "The Avatar Codex is where player avatars live: create an account, select your avatar — blue robot base plus colour, make your own, or Philip. Skip it and the blue robot is forced. Featherfoot is not a player avatar."],
-    [/catalog|catalogue|asset|featherfoot|3d/i, "The Catalogue holds all other assets, free and paid — games, models, textures and sets. No user avatars in there; Featherfoot is a paid asset you can see in 3D."],
+    [/codex|avatar|character/i, "Codex is Your Character only: blue robot by default, or make your own. My Characters holds only ones you made — Philip and Featherfoot are story characters in the Catalogue, not picks."],
+    [/catalog|catalogue|asset|featherfoot|philip|3d/i, "Catalogue is stuff: assets plus story characters labelled Story, including Philip and Featherfoot. Your own character lives in the Codex."],
     [/doc/i, "The Docs are in the menu under Play and learn, or type in the >_ search at the top."],
     [/account|sign|guest|profile/i, "Accounts in this preview are demo accounts saved on this device. Guests can play and browse; members also get Make, Host and the members chat."]
   ];
@@ -966,13 +966,17 @@ footer.site{color:var(--muted2);font-size:12.5px;line-height:1.6;padding:16px 0 
 </script>
 <script>
 /* ===== js/modules/play.js ===== */
-/* play.js — Play space: the game library. Games launch through the console boot screen · lineage: Eve Black (Grok Bot) · 14 Dec 2026 */
+/* play.js — Play space: Enter Hub at the top, then the games. Games launch through the console boot screen · lineage: Eve Black (Grok Bot) · 14 Dec 2026 */
 (function(){
   var BN = window.BN;
   BN.register({ id: "play", route: "play", alias: ["games", "vault"], mount: function(el, r){
     var g = BN.games.starter, ld = BN.games.laserDash, hosted = BN.store.get("hosted", []);
     var code = r.query.code, hit = code ? hosted.filter(function(h){ return h.code === code; })[0] : null;
-    el.innerHTML = "<div class='wrap page'><p class='mono'>Play · Game Vault</p><h1 class='page-h'>Play <span class='l2'>games</span></h1><p class='lede'>Tap Play: the console boots, then the game runs full screen. No downloads.</p>" +
+    var who = BN.codex ? BN.codex.label() : "Blue Robot (default)";
+    el.innerHTML = "<div class='wrap page'><p class='mono'>Play · Games + Hub</p><h1 class='page-h'>Play <span class='l2'>games + Hub</span></h1><p class='lede'>Enter the Hub, or pick a game below. Games boot like a console, then run full screen. No downloads.</p>" +
+      "<section class='card'><div class='card-head'><div><span class='chip pv'>Hub · Town Square</span><h2 style='margin-top:8px'>Enter Hub</h2><p>Walk into Town Square as <b>" + BN.esc(who) + "</b>, with portals to Orb Run and Laser Dash.</p></div><span class='chip'>Your character</span></div>" +
+      "<div class='row'><a class='btn primary' href='#/hub'>◎ Enter Hub</a><a class='btn ghost' href='#/codex'>Change character</a></div></section>" +
+      "<p class='mono' style='margin:20px 0 2px'>Games</p>" +
       (code ? "<section class='card'><h2>Share code " + BN.esc(code) + "</h2><p>" + (hit ? "“" + BN.esc(hit.title) + "” was hosted on this device. In the preview, shared games open the starter player." : "That code isn't on this device. In the preview, share codes only work on the device that made them.") + "</p>" + (hit ? "<div class='row'><button class='btn primary' type='button' data-play='starter'>▶ Play</button></div>" : "") + "</section>" : "") +
       "<section class='card'><div class='card-head'><div><span class='chip pv'>Starter template</span><h2 style='margin-top:8px'>" + BN.esc(g.title) + "</h2></div><span class='chip'>3D · touch + keys</span></div>" +
       "<div class='hm-game' style='display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:center;margin-top:8px'><div style='aspect-ratio:3/4;border-radius:14px;border:1px solid var(--line2);background:radial-gradient(60% 50% at 30% 70%,rgba(255,46,154,.5),transparent 70%),radial-gradient(60% 50% at 75% 30%,rgba(0,229,255,.45),transparent 70%),#06060e;display:grid;place-items:center;font-family:Sora,sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;font-size:19px;text-align:center;line-height:.95'>Orb<br>Run</div>" +
@@ -1187,33 +1191,40 @@ footer.site{color:var(--muted2);font-size:12.5px;line-height:1.6;padding:16px 0 
 </script>
 <script>
 /* ===== js/modules/codex.js ===== */
-/* codex.js — Avatar Codex in the main site: user/player avatars only (make / store / edit, onboarding
-   select-avatar, blue robot forced base, created Philip). Catalogue holds all other assets.
-   Real 3D: blue bot geometry from the starter game, rigged Philip GLB, SAM feather GLB parented
-   to the head bone, Philip Midnight Iridescent tint. No SVG characters. Featherfoot is not a player avatar. */
+/* codex.js — Codex = Your Character only: one active character up front (blue robot by default),
+   Create/Edit, and My Characters holding only characters the user made. Story characters
+   (Philip, Featherfoot) live in the Catalogue labelled Story — never stored or selectable here.
+   Real 3D: blue bot geometry from the starter game + SAM feather. No SVG characters. */
 (function(){
   var BN = window.BN;
   var COLOURS = [["Blue","#38bdf8"],["Cyan","#00e5ff"],["Pink","#ff2e9a"],["Purple","#b26bff"],["Green","#2ee6a8"],["Amber","#ffb020"],["Red","#ff4d4d"],["White","#f2f2f8"]];
   function colourName(hex){ for (var i=0;i<COLOURS.length;i++) if (COLOURS[i][1].toLowerCase()===String(hex).toLowerCase()) return COLOURS[i][0]; return hex; }
   var S = BN.store.get("codex", null) || {};
-  S = { activeId: S.activeId || null, baseColour: S.baseColour || "#38bdf8",
-        philipColour: S.philipColour || "#b26bff", philipFeather: S.philipFeather !== false,
-        customs: Array.isArray(S.customs) ? S.customs : [], account: S.account || { username:"", email:"" } };
+  /* Migration: Philip was once a selectable stored avatar — he is a story character now,
+     so any saved Philip selection falls back to the blue robot default, and any character
+     made on the Philip model is kept (name/colour/feather) on the robot base. */
+  var savedCustoms = (Array.isArray(S.customs) ? S.customs : []).map(function(c){
+    if (c && c.base === "feathered") { c.base = "robot";
+      c.blurb = "Your character. Robot base in " + (c.colour || "#38bdf8") + (c.feather ? ", single head feather" : "") + ".";
+      c.chips = ["My character", "Blue robot", "3D model"].concat(c.feather ? ["Head feather"] : []); }
+    return c;
+  }).filter(function(c){ return c && c.id && c.id !== "philip"; });
+  S = { activeId: (S.activeId && S.activeId !== "philip") ? S.activeId : null,
+        baseColour: S.baseColour || "#38bdf8", customs: savedCustoms,
+        account: S.account || { username:"", email:"" } };
   function save(){ BN.store.set("codex", S); }
-  function avatars(){
-    return [
-      { id:"base", name:"Base Avatar", kind:"base", base:"robot", colour:S.baseColour, feather:false,
-        blurb:"The blue robot from the first game — real 3D, drag to rotate. Forced default when no avatar is created; basic customisation is colour only.",
-        chips:["Forced default","First game","Colour only"] },
-      { id:"philip", name:"Philip", kind:"created", base:"feathered", colour:S.philipColour, feather:S.philipFeather,
-        blurb:"Created avatar — the real rigged 3D Philip, run animation playing. Midnight Iridescent feathers, cream face, single Midnight feather parented to his head. Set him active and you enter the Hub and games as Philip.",
-        chips:["Created avatar","Midnight Iridescent","Cream face","Midnight feather","3D model"] }
-    ].concat(S.customs);
+  function baseAvatar(){
+    return { id:"base", name:"Blue Robot", kind:"base", base:"robot", colour:S.baseColour, feather:false,
+      blurb:"The blue robot from the first game — real 3D, drag to rotate. This is your default character until you make your own; basic customisation is colour only.",
+      chips:["Default character","First game","Colour only"] };
   }
+  /* My Characters = user-made only. The blue robot default is not a stored character. */
+  function myCharacters(){ return S.customs; }
+  function avatars(){ return [baseAvatar()].concat(S.customs); }
   function find(id){ var l=avatars(); for (var i=0;i<l.length;i++) if (l[i].id===id) return l[i]; return null; }
   function active(){ return (S.activeId && find(S.activeId)) || find("base"); }
-  BN.codex = { state:S, save:save, avatars:avatars, find:find, active:active, colourName:colourName, COLOURS:COLOURS,
-    label:function(){ var a=active(); return a.kind==="base" ? "Base Avatar — "+colourName(a.colour)+" robot (forced)" : a.name; } };
+  BN.codex = { state:S, save:save, avatars:avatars, myCharacters:myCharacters, find:find, active:active, colourName:colourName, COLOURS:COLOURS,
+    label:function(){ var a=active(); return a.kind==="base" ? "Blue Robot ("+colourName(a.colour)+", default)" : a.name; } };
 
   /* ---------- real 3D viewers (lazy-loaded three.js) ---------- */
   var VIEWERS=[], GLB_CACHE={}, REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches, loading3d=null;
@@ -1296,8 +1307,8 @@ footer.site{color:var(--muted2);font-size:12.5px;line-height:1.6;padding:16px 0 
     return "<div class='cx-viewer' data-viewer='"+JSON.stringify(spec)+"' data-sync='"+BN.esc(spec.sync||"")+"' role='img' aria-label='"+BN.esc(label||"3D avatar")+" — 3D model, drag to rotate'><span class='cx-vload'>Loading 3D…</span><span class='cx-vdrag'>Drag to rotate</span></div>";
   };
   BN.avatarStage=function(a,sync,anim){
-    return BN.viewerHTML({type:a.base==="feathered"?"philip":"bot",colour:a.colour,feather:!!a.feather,sync:sync||("av-"+a.id),anim:anim||"idle"},
-      a.base==="feathered" ? a.name+" 3D model" : a.name+" 3D model");
+    return BN.viewerHTML({type:"bot",colour:a.colour,feather:!!a.feather,sync:sync||("av-"+a.id),anim:anim||"idle"},
+      a.name+" 3D model");
   };
   function createViewer(el,spec){
     var renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
@@ -1525,207 +1536,128 @@ footer.site{color:var(--muted2);font-size:12.5px;line-height:1.6;padding:16px 0 
   BN.cxSwatches=swatchesHTML; BN.cxWireSwatches=wireSwatches;
 
   /* ---------- Codex page ---------- */
-  var ob={step:1,choice:"base",customName:"",customColour:"#ff2e9a",customFeather:true,customId:null,done:false};
-  var make={base:"robot",colour:"#38bdf8",feather:false};
-  var editId="philip", edit={colour:S.philipColour,feather:S.philipFeather};
+  var make={colour:"#38bdf8",feather:false};
+  var editId=S.customs.length ? S.customs[0].id : "base";
+  var edit={colour:S.customs.length ? S.customs[0].colour : S.baseColour,
+            feather:S.customs.length ? !!S.customs[0].feather : false};
   var msg="";
 
-  function accountName(){ var u=BN.auth.current(); return u?u.name:(S.account.username||""); }
-  function onboardingHTML(){
-    var u=BN.auth.current(), name=accountName();
-    var steps=[[1,"Create Account"],[2,"Select Avatar"],[3,"Enter As You"]].map(function(s){
-      return "<button type='button' class='cx-stepdot"+(ob.step===s[0]?" on":"")+((s[0]<ob.step||(ob.done&&s[0]===3))?" done":"")+"' data-ob-step='"+s[0]+"'>Step "+s[0]+"<b>"+s[1]+"</b></button>";
-    }).join("");
-    var panel="";
-    if(ob.step===1){
-      panel="<div class='grid2'><div>" +
-        "<label class='field'><span>Username *</span><input type='text' id='obUsername' placeholder='e.g. josh, nova, starling' autocomplete='username' value='"+BN.esc(name)+"'></label>" +
-        "<label class='field'><span>Email</span><input type='email' id='obEmail' placeholder='you@blacknode.cx' autocomplete='email' value='"+BN.esc(S.account.email||"")+"'></label>" +
-        "<p style='margin-top:12px'><span class='mono'>Your Blacknode handle&nbsp;</span><span class='cx-acct' id='obHandle'>"+BN.esc((name||"username").toLowerCase().replace(/[^a-z0-9._-]/g,"")||"username")+"@blacknode.cx</span></p>" +
-        "<div class='hint' id='obHint' role='status'></div></div>" +
-        "<div class='cx-proto'><b>Prototype account — no real backend yet.</b><br>"+(u?"You're signed in with a preview account on this device. Continue to select your avatar.":"This creates a preview account saved only on this device. Nothing is sent and no password is asked for. When accounts go live, this same flow plugs into username@blacknode.cx.")+"</div></div>" +
-        "<div class='row'><button class='btn primary' type='button' id='obNext1'>"+(u?"Continue — Select Avatar →":"Create Account &amp; Continue →")+"</button></div>";
-    } else if(ob.step===2){
-      var opts=[
-        {id:"base",stage:BN.avatarStage(find("base"),"av-base"),title:"Blue Robot Base",text:"The blue robot from the first game, real 3D — drag to rotate. Basic customisation: pick a colour, that's it."},
-        {id:"custom",stage:BN.viewerHTML({type:"bot",colour:ob.customColour,feather:ob.customFeather,sync:"ob-custom",anim:"idle"},"Your avatar 3D model"),title:"Make Your Own",text:"Name it, pick a colour, Midnight feather on or off. Saved to the Codex as your created avatar."},
-        {id:"philip",stage:BN.avatarStage(find("philip"),"av-philip"),title:"Philip — Created",text:"A created avatar: the real rigged 3D Philip. Midnight Iridescent, cream face, single Midnight feather. Enter as Philip."}
-      ];
-      panel="<p style='margin-top:0'>Pick who walks into the Hub and games. Skip this and you're forced into the blue robot base — colour only. Featherfoot is Blacknode's, not a player avatar.</p>" +
-        "<div class='cx-options'>"+opts.map(function(o){
-          return "<button type='button' class='cx-option"+(ob.choice===o.id?" sel":"")+"' data-ob-choice='"+o.id+"' aria-pressed='"+(ob.choice===o.id)+"'><span class='cx-stage' style='display:block'>"+o.stage+"</span><b>"+o.title+"</b><span class='d'>"+o.text+"</span></button>";
-        }).join("")+"</div><div class='cx-detail' id='obDetail'>"+obDetailHTML()+"</div>" +
-        "<div class='hint' id='obHint' role='status'></div>" +
-        "<div class='row'><button class='btn ghost' type='button' id='obBack'>← Back</button><button class='btn' type='button' id='obSkip'>Skip — Forced Blue Robot</button><button class='btn primary' type='button' id='obNext2'>Continue →</button></div>";
-    } else {
-      var a=active();
-      panel="<div class='grid2'><div class='cx-stage' style='aspect-ratio:16/10'>"+BN.avatarStage(a,"av-"+a.id)+"</div><div>" +
-        "<span class='mono'>You're set</span><h3 style='font-size:24px;font-style:italic;text-transform:uppercase;margin:6px 0'>Entering as "+BN.esc(BN.codex.label())+"</h3>" +
-        "<p>"+(a.kind==="base"?"No created avatar selected, so the forced base avatar applies in the Hub and every game. Create one below and you'll enter as you instead.":BN.esc(a.name)+" is your active avatar — you enter the Hub and games as "+BN.esc(a.name)+", not the forced blue robot.")+"</p>" +
-        "<p>"+(name?"<span class='cx-acct'>@"+BN.esc(name.toLowerCase().replace(/[^a-z0-9._-]/g,""))+" · "+BN.esc(name.toLowerCase().replace(/[^a-z0-9._-]/g,""))+"@blacknode.cx</span> ":"")+"<span class='cx-acct'>Active: "+BN.esc(BN.codex.label())+"</span></p>" +
-        "<div class='ok' id='obDoneMsg' role='status'></div></div></div>" +
-        "<div class='row'><button class='btn ghost' type='button' id='obBack'>← Back</button><button class='btn' type='button' id='obRestart'>Start Again</button><a class='btn primary' href='#/hub'>Enter the Hub As This Avatar →</a></div>";
-    }
-    return "<section class='card' id='onboarding'><div class='card-head'><div><span class='mono'>Onboarding</span><h2>Create Account → Select Avatar</h2><p>The front door: make an account, pick who you are, then enter the Hub and games as that avatar.</p></div>" +
-      (name?"<span class='cx-acct'>@"+BN.esc(name)+"</span>":"")+"</div>" +
-      "<div class='cx-steps' role='tablist' aria-label='Onboarding progress'>"+steps+"</div>" +
-      "<div class='cx-progress' aria-hidden='true'><i style='width:"+(ob.step/3*100)+"%'></i></div>" +
-      "<div style='margin-top:14px'>"+panel+"</div></section>";
-  }
-  function obDetailHTML(){
-    if(ob.choice==="base") return "<h3 style='margin-top:0'>Base robot colour</h3><p>That's the whole customisation until you create an avatar. The colour recolours the robot live.</p>"+swatchesHTML(S.baseColour,"data-ob-sw");
-    if(ob.choice==="custom") return "<h3 style='margin-top:0'>Make your own</h3><label class='field'><span>Avatar name *</span><input type='text' id='obCustomName' placeholder='e.g. Nova, Robo Josh, Starling' value='"+BN.esc(ob.customName)+"'></label><h3>Colour</h3>"+swatchesHTML(ob.customColour,"data-ob-sw")+
-      "<div class='cx-toggle'><div><b>Head feather</b><p>The single Midnight Iridescent feather on top, like Philip's — black with blue and purple shine.</p></div><button type='button' class='cx-switch' id='obFeather' role='switch' aria-checked='"+ob.customFeather+"' aria-label='Head feather'></button></div>";
-    return "<h3 style='margin-top:0'>Philip — created avatar</h3><p>Midnight Iridescent feathers, cream face, single Midnight feather parented to his head. Pick a colour and it tints Philip's body and feather — not just the floor ring. Featherfoot himself stays Blacknode's; players don't get him.</p><h3>Philip tint</h3>"+swatchesHTML(S.philipColour,"data-ob-sw");
-  }
-  function applyOnboard(){
-    if(ob.choice==="base"){ S.activeId=null; }
-    else if(ob.choice==="philip"){ S.activeId="philip"; }
-    else{
-      var name=ob.customName.trim(), a=null;
-      S.customs.forEach(function(c){ if(c.id===ob.customId) a=c; });
-      if(!a){ a={id:"av-"+Date.now().toString(36),name:name,kind:"created",base:"robot",colour:ob.customColour,feather:ob.customFeather,blurb:"",chips:[],versions:[]}; S.customs.push(a); ob.customId=a.id; }
-      a.name=name; a.colour=ob.customColour; a.feather=ob.customFeather;
-      a.blurb="Created avatar from onboarding. Robot base in "+colourName(ob.customColour)+(ob.customFeather?", single head feather":"")+". Set active — you enter the Hub and games as "+name+".";
-      a.chips=["Created avatar","Onboarding",colourName(ob.customColour)].concat(ob.customFeather?["Head feather"]:[]);
-      if(!a.versions.length) a.versions.push({label:"Version 1 — Created in onboarding",colour:ob.customColour,feather:ob.customFeather,created:new Date().toLocaleString()});
-      S.activeId=a.id;
-    }
-    ob.done=true; save();
-  }
-  function storedHTML(){
-    return avatars().map(function(a){
-      var isBase=a.kind==="base", isActive=isBase?!S.activeId:S.activeId===a.id;
-      var badge=isActive?"<span class='cx-badge'>Active — entering as this</span>":(isBase?"<span class='cx-badge pink'>Forced default</span>":"<span class='cx-badge purple'>Created avatar</span>");
-      return "<article class='cx-av"+(isActive?" is-active":"")+"'><div class='cx-stage'>"+badge+BN.avatarStage(a,"av-"+a.id,a.id==="philip"?"run":"idle")+"</div>" +
-        "<div class='cx-av-body'><h3>"+BN.esc(a.name)+"</h3><p style='font-size:14px'>"+BN.esc(a.blurb)+"</p>" +
-        "<div class='chips'>"+(a.chips||[]).map(function(c){ return "<span class='chip'>"+BN.esc(c)+"</span>"; }).join("")+"</div>" +
-        (isBase?"<h3 style='margin:12px 0 2px;font-size:13px'>Basic customisation — colour only</h3>"+swatchesHTML(S.baseColour,"data-base-sw"):"") +
-        "<div class='cx-actions'>"+(isBase
-          ?"<button class='btn small primary' type='button' data-use-base "+(isActive?"disabled":"")+">"+(isActive?"In Use — Forced Base":"Use Base Avatar")+"</button>"
-          :"<button class='btn small primary' type='button' data-activate='"+a.id+"' "+(isActive?"disabled":"")+">"+(isActive?"Active Avatar":"Set Active Avatar")+"</button>")+
-        "<button class='btn small' type='button' data-edit='"+a.id+"'>Edit</button></div></div></article>";
-    }).join("");
+  function myCharactersHTML(){
+    if (!S.customs.length) return "<div class='cx-proto' style='margin-top:14px'><b>No characters yet.</b><br>You're using the blue robot default above. Make your own below and it will be stored here — only characters you made ever appear in My Characters.</div>";
+    return "<div class='cx-grid'>" + S.customs.map(function(a){
+      var isActive = S.activeId === a.id;
+      var badge = isActive ? "<span class='cx-badge'>Active — entering as this</span>" : "<span class='cx-badge purple'>My character</span>";
+      return "<article class='cx-av" + (isActive ? " is-active" : "") + "'><div class='cx-stage'>" + badge + BN.avatarStage(a, "av-" + a.id) + "</div>" +
+        "<div class='cx-av-body'><h3>" + BN.esc(a.name) + "</h3><p style='font-size:14px'>" + BN.esc(a.blurb || "Your character.") + "</p>" +
+        "<div class='chips'>" + (a.chips || []).map(function(c){ return "<span class='chip'>" + BN.esc(c) + "</span>"; }).join("") + "</div>" +
+        "<div class='cx-actions'><button class='btn small primary' type='button' data-activate='" + a.id + "' " + (isActive ? "disabled" : "") + ">" + (isActive ? "Active Character" : "Set Active") + "</button>" +
+        "<button class='btn small' type='button' data-edit='" + a.id + "'>Edit</button></div></div></article>";
+    }).join("") + "</div>";
   }
   function render(el){
-    var a=active(), name=accountName();
-    var ea=find(editId)||find("philip");
-    el.innerHTML="<style>"+BN.codexCSS+"</style><div class='wrap page'>" +
-      "<p class='mono'>Avatar Codex · Player avatars · Make / Store / Edit</p><h1 class='page-h'>Avatar <span class='l2'>Codex</span></h1>" +
-      "<p class='lede'>Who you are in the Hub and in games. No avatar created means the forced base avatar — the blue robot, pick a colour. A created avatar set active means you enter as you. Everything else — games, models, textures — lives in the <a href='#/catalog' style='color:var(--cyan)'>Catalogue</a>.</p>" +
-      onboardingHTML() +
-      "<div class='cx-activebar'><div class='cx-activebar-in'><div style='flex:1;min-width:220px'><span class='mono'>"+(a.kind==="base"?"No created avatar active — forced default":"Active created avatar")+"</span>" +
-      "<h2>Entering as "+BN.esc(BN.codex.label())+"</h2><p style='color:var(--muted);margin:0'>"+(a.kind==="base"?"The Hub and games force the blue robot base in your picked colour. Create an avatar and set it active to enter as you.":BN.esc(a.name)+" walks into the Hub and games — not the base robot.")+"</p></div>" +
-      "<div class='row' style='margin:0'><a class='btn primary' href='#/hub'>Enter Hub</a><button class='btn ghost' type='button' id='cxUseBase' "+(a.kind==="base"?"disabled":"")+">Use Base Avatar</button></div></div></div>" +
-      "<div class='stats'><div class='stat'><b>"+avatars().length+"</b><span>Stored avatars</span></div><div class='stat'><b>"+(1+S.customs.length)+"</b><span>Created avatars</span></div><div class='stat'><b style='font-size:20px;padding-top:6px'>"+BN.esc(a.kind==="base"?"Base":a.name)+"</b><span>Entering as</span></div></div>" +
-      "<section class='card' id='stored'><div class='card-head'><div><h2>Stored Avatars</h2><p>Every player avatar lives here. Set one active and that's who walks into the Hub and games.</p></div><button class='btn small' type='button' id='cxExport'>Export JSON</button></div>" +
-      "<div class='cx-grid'>"+storedHTML()+"</div><p class='ok' id='cxMsg' role='status'>"+BN.esc(msg)+"</p></section>" +
-      "<div class='grid2'><section class='card' id='make'><h2>Make an Avatar</h2><p>Name it, pick a base, pick a colour, feather on or off. The preview is the real 3D model — drag to rotate. Saving adds a brand-new avatar; nothing stored gets overwritten.</p>" +
-      "<label class='field'><span>Avatar name *</span><input type='text' id='mkName' placeholder='e.g. Nova, Robo Josh, Starling'></label><h3>Base type</h3>" +
-      "<div class='cx-choice' id='mkBase'><button type='button' data-mk-base='robot' class='"+(make.base==="robot"?"sel":"")+"'><b>Blue Robot</b><span>The base avatar from the first game, in your colour.</span></button>" +
-      "<button type='button' data-mk-base='feathered' class='"+(make.base==="feathered"?"sel":"")+"'><b>Philip Model</b><span>The real rigged 3D Philip — Midnight Iridescent, cream face, single Midnight feather.</span></button></div>" +
-      "<h3>Colour</h3>"+swatchesHTML(make.colour,"data-mk-sw") +
-      "<div class='cx-toggle'><div><b>Head feather</b><p>Single Midnight Iridescent feather on top of the head.</p></div><button type='button' class='cx-switch' id='mkFeather' role='switch' aria-checked='"+make.feather+"' aria-label='Head feather'></button></div>" +
-      "<div class='cx-stage cx-preview'>"+BN.viewerHTML({type:make.base==="feathered"?"philip":"bot",colour:make.colour,feather:make.feather,sync:"make",anim:"idle"},"Make avatar 3D preview")+"</div>" +
-      "<div class='hint' id='mkHint' role='status'></div><div class='row'><button class='btn primary' type='button' id='mkSave'>Save Avatar</button><button class='btn' type='button' id='mkSaveActive'>Save &amp; Set Active</button></div></section>" +
-      "<section class='card' id='edit'><h2>Edit Avatar</h2><p>Rename it, change the colour, feather on or off. Every save is a new version — earlier versions stay untouched.</p>" +
-      "<label class='field'><span>Avatar to edit</span><select id='edSelect'>"+avatars().map(function(x){ return "<option value='"+x.id+"'"+(x.id===editId?" selected":"")+">"+BN.esc(x.name)+(x.kind==="base"?" (forced base)":"")+"</option>"; }).join("")+"</select></label>" +
-      "<label class='field'><span>Name</span><input type='text' id='edName' value='"+BN.esc(ea.name)+"'></label><h3>Colour</h3>"+swatchesHTML(edit.colour,"data-ed-sw") +
-      "<div class='cx-toggle'><div><b>Head feather</b><p>Single Midnight Iridescent feather on top of the head.</p></div><button type='button' class='cx-switch' id='edFeather' role='switch' aria-checked='"+edit.feather+"' aria-label='Head feather' "+(ea.kind==="base"?"disabled":"")+"></button></div>" +
-      "<div class='cx-stage cx-preview'>"+BN.viewerHTML({type:ea.base==="feathered"?"philip":"bot",colour:edit.colour,feather:ea.kind==="base"?false:edit.feather,sync:"edit",anim:"idle"},"Edit avatar 3D preview")+"</div>" +
+    var a = active();
+    var ea = find(editId) || find("base");
+    if (ea.id !== editId) { editId = ea.id; edit = { colour: ea.colour, feather: !!ea.feather }; }
+    el.innerHTML = "<style>" + BN.codexCSS + "</style><div class='wrap page'>" +
+      "<p class='mono'>Codex · Your Character</p><h1 class='page-h'>Your <span class='l2'>Character</span></h1>" +
+      "<p class='lede'>One character, yours — this is who walks into the Hub and games. Blue robot by default, or make your own. Story characters like Philip and Featherfoot live in the <a href='#/catalog' style='color:var(--cyan)'>Catalogue</a> labelled Story; they are never stored here.</p>" +
+      /* active character, front and centre */
+      "<section class='card' id='active-character'><div class='grid2'><div class='cx-stage' style='aspect-ratio:4/3'>" +
+        "<span class='cx-badge'>" + (a.kind === "base" ? "Default character" : "Active character") + "</span>" + BN.avatarStage(a, "av-" + a.id) + "</div>" +
+      "<div><span class='mono'>" + (a.kind === "base" ? "You are entering as the default" : "You are entering as") + "</span>" +
+      "<h2 style='font-size:clamp(26px,5vw,38px);margin:6px 0'>" + BN.esc(BN.codex.label()) + "</h2>" +
+      "<p>" + (a.kind === "base"
+        ? "No character of your own is active, so you enter the Hub and games as the blue robot. Pick a colour, or make your own character below."
+        : BN.esc(a.name) + " is your active character — that's who enters the Hub and games.") + "</p>" +
+      (a.kind === "base" ? "<h3 style='margin:12px 0 2px;font-size:13px'>Robot colour</h3>" + swatchesHTML(S.baseColour, "data-active-sw") : "") +
+      "<div class='row'><a class='btn primary' href='#/play'>Play — Enter Hub / Games</a>" +
+      "<button class='btn' type='button' data-scroll='create'>Create character</button>" +
+      "<button class='btn ghost' type='button' data-scroll='edit'>Edit character</button>" +
+      (a.kind === "base" ? "" : "<button class='btn ghost' type='button' id='cxUseBase'>Use blue robot default</button>") +
+      "</div><p class='ok' id='cxMsg' role='status'>" + BN.esc(msg) + "</p></div></div></section>" +
+      /* my characters: user-made only */
+      "<section class='card' id='my-characters'><div class='card-head'><div><h2>My Characters</h2><p>Only characters you made are stored here. Set one active and that's who you enter as.</p></div>" +
+      (S.customs.length ? "<button class='btn small' type='button' id='cxExport'>Export JSON</button>" : "") + "</div>" +
+      myCharactersHTML() + "</section>" +
+      /* create / edit */
+      "<div class='grid2'><section class='card' id='create'><h2>Create Character</h2><p>Name it, pick a colour, feather on or off. The preview is the real 3D robot — drag to rotate. Saving adds a brand-new character to My Characters; nothing gets overwritten.</p>" +
+      "<label class='field'><span>Character name *</span><input type='text' id='mkName' placeholder='e.g. Nova, Robo Josh, Starling'></label>" +
+      "<h3>Colour</h3>" + swatchesHTML(make.colour, "data-mk-sw") +
+      "<div class='cx-toggle'><div><b>Head feather</b><p>Single Midnight Iridescent feather on top of the head.</p></div><button type='button' class='cx-switch' id='mkFeather' role='switch' aria-checked='" + make.feather + "' aria-label='Head feather'></button></div>" +
+      "<div class='cx-stage cx-preview'>" + BN.viewerHTML({ type: "bot", colour: make.colour, feather: make.feather, sync: "make", anim: "idle" }, "Create character 3D preview") + "</div>" +
+      "<div class='hint' id='mkHint' role='status'></div><div class='row'><button class='btn primary' type='button' id='mkSave'>Save Character</button><button class='btn' type='button' id='mkSaveActive'>Save &amp; Set Active</button></div></section>" +
+      "<section class='card' id='edit'><h2>Edit Character</h2><p>Rename it, change the colour, feather on or off. Every save is a new version — earlier versions stay untouched.</p>" +
+      "<label class='field'><span>Character to edit</span><select id='edSelect'>" + avatars().map(function(x){ return "<option value='" + x.id + "'" + (x.id === editId ? " selected" : "") + ">" + BN.esc(x.name) + (x.kind === "base" ? " (default)" : "") + "</option>"; }).join("") + "</select></label>" +
+      "<label class='field'><span>Name</span><input type='text' id='edName' value='" + BN.esc(ea.name) + "'" + (ea.kind === "base" ? " readonly" : "") + "></label><h3>Colour</h3>" + swatchesHTML(edit.colour, "data-ed-sw") +
+      "<div class='cx-toggle'><div><b>Head feather</b><p>Single Midnight Iridescent feather on top of the head.</p></div><button type='button' class='cx-switch' id='edFeather' role='switch' aria-checked='" + edit.feather + "' aria-label='Head feather' " + (ea.kind === "base" ? "disabled" : "") + "></button></div>" +
+      "<div class='cx-stage cx-preview'>" + BN.viewerHTML({ type: "bot", colour: edit.colour, feather: ea.kind === "base" ? false : edit.feather, sync: "edit", anim: "idle" }, "Edit character 3D preview") + "</div>" +
       "<p class='ok' id='edMsg' role='status'></p><div class='row'><button class='btn primary' type='button' id='edSave'>Save as New Version</button></div>" +
-      "<h3>Version history</h3>"+((ea.versions&&ea.versions.length)?ea.versions.map(function(v,i){ return "<div style='border:1px solid var(--line);background:#0c0c16;border-radius:14px;padding:12px;margin-top:8px'><b style='font-family:Sora,sans-serif'>"+BN.esc(v.label)+"</b><p style='font-size:13px;margin:4px 0'>Colour "+BN.esc(colourName(v.colour))+" · Feather "+(v.feather?"on":"off")+(i===ea.versions.length-1?" · Current":"")+" · "+BN.esc(v.created||"")+"</p></div>"; }).join(""):"<p class='note'>Built-in avatar — your first edit starts its version history.</p>") +
+      "<h3>Version history</h3>" + ((ea.versions && ea.versions.length) ? ea.versions.map(function(v, i){ return "<div style='border:1px solid var(--line);background:#0c0c16;border-radius:14px;padding:12px;margin-top:8px'><b style='font-family:Sora,sans-serif'>" + BN.esc(v.label) + "</b><p style='font-size:13px;margin:4px 0'>Colour " + BN.esc(colourName(v.colour)) + " · Feather " + (v.feather ? "on" : "off") + (i === ea.versions.length - 1 ? " · Current" : "") + " · " + BN.esc(v.created || "") + "</p></div>"; }).join("") : "<p class='note'>" + (ea.kind === "base" ? "The blue robot default — colour is its only customisation." : "Your first edit starts its version history.") + "</p>") +
       "</section></div>" +
-      "<section class='card'><h2>Codex vs Catalogue</h2><div class='grid2'><div><b style='font-family:Sora,sans-serif;font-style:italic;text-transform:uppercase'>Avatar Codex</b><p>Player avatars. Make, store, edit, set active. Who you are.</p></div>" +
-      "<div><b style='font-family:Sora,sans-serif;font-style:italic;text-transform:uppercase'>Catalogue</b><p>Everything else — games, 3D models, textures, sets and packs. Stuff, not people. Featherfoot stays Blacknode's; players don't get him.</p><div class='row'><a class='btn small' href='#/catalog'>Open Catalogue</a><a class='btn small ghost' href='#/hub'>Enter Hub</a></div></div></div></section>" +
-      "</div>";
+      "<section class='card'><h2>Where everything lives</h2><div class='grid2'>" +
+      "<div><b style='font-family:Sora,sans-serif;font-style:italic;text-transform:uppercase'>Play</b><p>Games + Enter Hub. Orb Run, Laser Dash and Town Square.</p><div class='row'><a class='btn small' href='#/play'>Open Play</a></div></div>" +
+      "<div><b style='font-family:Sora,sans-serif;font-style:italic;text-transform:uppercase'>Catalogue</b><p>Stuff: assets plus story characters like Philip and Featherfoot, labelled Story. Not your character.</p><div class='row'><a class='btn small' href='#/catalog'>Open Catalogue</a></div></div>" +
+      "</div></section></div>";
     wire(el);
     BN.mountViewers(el);
   }
   function rerender(el,keepMsg){ if(!keepMsg) msg=""; render(el); }
   function wire(el){
     function $(s){ return BN.$(s,el); }
-    BN.$$("[data-ob-step]",el).forEach(function(b){ b.addEventListener("click",function(){ var n=+b.getAttribute("data-ob-step");
-      if(n===1||accountName()){ ob.step=n; rerender(el,true); } else { var h=$("#obHint"); if(h) h.textContent="Create your account first — username is all it takes."; } }); });
-    var un=$("#obUsername");
-    if(un) un.addEventListener("input",function(){ var h=$("#obHandle"); if(h) h.textContent=(un.value.trim().toLowerCase().replace(/[^a-z0-9._-]/g,"")||"username")+"@blacknode.cx"; });
-    var n1=$("#obNext1");
-    if(n1) n1.addEventListener("click",function(){
-      var u=un.value.trim(), em=$("#obEmail").value.trim(), hint=$("#obHint");
-      if(u.length<2){ hint.textContent="Pick a username first — that becomes username@blacknode.cx."; return; }
-      if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){ hint.textContent="That email doesn't look right — fix it or leave it blank for the prototype."; return; }
-      S.account={username:u.toLowerCase().replace(/[^a-z0-9._-]/g,""),email:em}; save();
-      if(!BN.auth.current()){ try{ BN.auth.signUp(u,em); }catch(e){ try{ BN.auth.signIn(u); }catch(e2){ hint.textContent=e.message; return; } } }
-      ob.step=2; rerender(el,true);
-    });
-    BN.$$("[data-ob-choice]",el).forEach(function(b){ b.addEventListener("click",function(){ ob.choice=b.getAttribute("data-ob-choice"); rerender(el,true); }); });
-    wireSwatches(el,"data-ob-sw",function(c){
-      if(ob.choice==="base"){ S.baseColour=c; save(); BN.syncViewers("av-base",function(v){ v.setColour(c); }); }
-      else if(ob.choice==="philip"){ S.philipColour=c; save(); BN.syncViewers("av-philip",function(v){ v.setColour(c); }); }
-      else { ob.customColour=c; BN.syncViewers("ob-custom",function(v){ v.setColour(c); }); }
-    });
-    var ocn=$("#obCustomName"); if(ocn) ocn.addEventListener("input",function(){ ob.customName=ocn.value; });
-    var of=$("#obFeather"); if(of) of.addEventListener("click",function(){ ob.customFeather=!ob.customFeather; of.setAttribute("aria-checked",String(ob.customFeather)); BN.syncViewers("ob-custom",function(v){ v.setFeather(ob.customFeather); }); });
-    var back=$("#obBack"); if(back) back.addEventListener("click",function(){ ob.step=Math.max(1,ob.step-1); rerender(el,true); });
-    var skip=$("#obSkip"); if(skip) skip.addEventListener("click",function(){ ob.choice="base"; applyOnboard(); ob.step=3; msg="Onboarding done — entering as the forced blue robot."; rerender(el,true); });
-    var n2=$("#obNext2"); if(n2) n2.addEventListener("click",function(){
-      if(ob.choice==="custom"){ var inp=$("#obCustomName"); if(inp) ob.customName=inp.value;
-        if(!ob.customName.trim()){ $("#obHint").textContent="Give your avatar a name, or pick the blue robot / Philip instead."; return; } }
-      applyOnboard(); ob.step=3; msg="Onboarding done — entering as "+BN.codex.label()+"."; rerender(el,true);
-    });
-    var restart=$("#obRestart"); if(restart) restart.addEventListener("click",function(){ ob={step:1,choice:"base",customName:"",customColour:"#ff2e9a",customFeather:true,customId:ob.customId,done:false}; rerender(el,true); });
-    wireSwatches(el,"data-base-sw",function(c){ S.baseColour=c; save(); BN.syncViewers("av-base",function(v){ v.setColour(c); });
-      var m=$("#cxMsg"); if(m) m.textContent="Base robot colour: "+colourName(c)+". That is the whole customisation until a created avatar is active."; });
+    BN.$$("[data-scroll]",el).forEach(function(b){ b.addEventListener("click",function(){
+      var t=document.getElementById(b.getAttribute("data-scroll"));
+      if(t) t.scrollIntoView({behavior:"smooth"}); }); });
+    wireSwatches(el,"data-active-sw",function(c){ S.baseColour=c; save(); BN.syncViewers("av-base",function(v){ v.setColour(c); });
+      var m=$("#cxMsg"); if(m) m.textContent="Blue robot colour: "+colourName(c)+"."; });
     BN.$$("[data-activate]",el).forEach(function(b){ b.addEventListener("click",function(){ S.activeId=b.getAttribute("data-activate"); save();
       msg=find(S.activeId).name+" is active — you now enter the Hub and games as "+find(S.activeId).name+"."; rerender(el,true); window.scrollTo(0,0); }); });
-    BN.$$("[data-use-base]",el).forEach(function(b){ b.addEventListener("click",function(){ S.activeId=null; save(); msg="Back to the forced base avatar — blue robot, pick a colour."; rerender(el,true); }); });
-    var ub=$("#cxUseBase"); if(ub) ub.addEventListener("click",function(){ S.activeId=null; save(); msg="Back to the forced base avatar — blue robot, pick a colour."; rerender(el,true); });
+    var ub=$("#cxUseBase"); if(ub) ub.addEventListener("click",function(){ S.activeId=null; save(); msg="Back to the blue robot default — pick a colour above."; rerender(el,true); window.scrollTo(0,0); });
     BN.$$("[data-edit]",el).forEach(function(b){ b.addEventListener("click",function(){ loadEdit(b.getAttribute("data-edit")); rerender(el,true);
       var ed=$("#edit"); if(ed) ed.scrollIntoView({behavior:"smooth"}); }); });
     var ex=$("#cxExport"); if(ex) ex.addEventListener("click",function(){
-      var data={codex:"Avatar Codex",exported:new Date().toISOString(),account:S.account.username?{username:S.account.username,handle:S.account.username+"@blacknode.cx",prototype:true}:null,
-        enteringAs:BN.codex.label(),baseColour:S.baseColour,avatars:avatars()};
-      var a=document.createElement("a"); a.download="avatar-codex.json";
+      var data={codex:"Your Character",exported:new Date().toISOString(),
+        enteringAs:BN.codex.label(),defaultRobotColour:S.baseColour,myCharacters:S.customs};
+      var a=document.createElement("a"); a.download="my-characters.json";
       a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"})); a.click();
-      var m=$("#cxMsg"); if(m) m.textContent="Avatar JSON exported — that locks in who is active and every stored avatar.";
+      var m=$("#cxMsg"); if(m) m.textContent="Exported — your active character and every character in My Characters.";
     });
-    BN.$$("[data-mk-base]",el).forEach(function(b){ b.addEventListener("click",function(){ make.base=b.getAttribute("data-mk-base");
-      if(make.base==="feathered"){ make.feather=true; make.colour="#b26bff"; } rerender(el,true); }); });
     wireSwatches(el,"data-mk-sw",function(c){ make.colour=c; BN.syncViewers("make",function(v){ v.setColour(c); }); });
     var mf=$("#mkFeather"); if(mf) mf.addEventListener("click",function(){ make.feather=!make.feather; mf.setAttribute("aria-checked",String(make.feather)); BN.syncViewers("make",function(v){ v.setFeather(make.feather); }); });
-    function makeAvatar(setActive){
+    function makeCharacter(setActive){
       var name=$("#mkName").value.trim();
-      if(!name){ $("#mkHint").textContent="Give your avatar a name first."; return; }
-      var a={id:"av-"+Date.now().toString(36),name:name,kind:"created",base:make.base,colour:make.colour,feather:make.feather,
-        blurb:make.base==="feathered"?"Created avatar on the real 3D Philip model, Midnight Iridescent style"+(make.feather?", single head feather":"")+", "+colourName(make.colour)+" tint.":"Created avatar. Robot base in "+colourName(make.colour)+(make.feather?", single head feather":"")+".",
-        chips:["Created avatar",make.base==="feathered"?"Philip model":"Blue robot","3D model",colourName(make.colour)].concat(make.feather?["Head feather"]:[]),
-        versions:[{label:"Version 1 — "+(make.base==="feathered"?"Philip model":"Blue robot")+", "+colourName(make.colour)+(make.feather?", feather on":", feather off"),colour:make.colour,feather:make.feather,created:new Date().toLocaleString()}]};
+      if(!name){ $("#mkHint").textContent="Give your character a name first."; return; }
+      var a={id:"av-"+Date.now().toString(36),name:name,kind:"created",base:"robot",colour:make.colour,feather:make.feather,
+        blurb:"Your character. Robot base in "+colourName(make.colour)+(make.feather?", single head feather":"")+".",
+        chips:["My character","Blue robot","3D model",colourName(make.colour)].concat(make.feather?["Head feather"]:[]),
+        versions:[{label:"Version 1 — Blue robot, "+colourName(make.colour)+(make.feather?", feather on":", feather off"),colour:make.colour,feather:make.feather,created:new Date().toLocaleString()}]};
       S.customs.push(a); if(setActive) S.activeId=a.id; save(); loadEdit(a.id);
-      msg="“"+name+"” saved to the Codex"+(setActive?" and set active — you enter the Hub and games as "+name+".":". Set it active when you want to enter as "+name+".");
-      rerender(el,true);
+      msg="“"+name+"” saved to My Characters"+(setActive?" and set active — you enter the Hub and games as "+name+".":". Set it active when you want to enter as "+name+".");
+      rerender(el,true); window.scrollTo(0,0);
     }
-    var ms=$("#mkSave"); if(ms) ms.addEventListener("click",function(){ makeAvatar(false); });
-    var msa=$("#mkSaveActive"); if(msa) msa.addEventListener("click",function(){ makeAvatar(true); });
-    var es=$("#edSelect"); if(es) es.addEventListener("change",function(){ loadEdit(es.value); rerender(el,true); });
+    var ms=$("#mkSave"); if(ms) ms.addEventListener("click",function(){ makeCharacter(false); });
+    var msa=$("#mkSaveActive"); if(msa) msa.addEventListener("click",function(){ makeCharacter(true); });
+    var es=$("#edSelect"); if(es) es.addEventListener("change",function(){ loadEdit(es.value); rerender(el,true);
+      var ed=$("#edit"); if(ed) ed.scrollIntoView({behavior:"smooth"}); });
     wireSwatches(el,"data-ed-sw",function(c){ edit.colour=c; BN.syncViewers("edit",function(v){ v.setColour(c); }); });
     var ef=$("#edFeather"); if(ef) ef.addEventListener("click",function(){ edit.feather=!edit.feather; ef.setAttribute("aria-checked",String(edit.feather)); BN.syncViewers("edit",function(v){ v.setFeather(edit.feather); }); });
     var esave=$("#edSave"); if(esave) esave.addEventListener("click",function(){
       var a=find(editId), name=$("#edName").value.trim();
       if(!name){ $("#edMsg").textContent="Name cannot be empty."; return; }
       if(a.kind==="base"){ S.baseColour=edit.colour; }
-      else if(a.id==="philip"){ S.philipColour=edit.colour; S.philipFeather=edit.feather; }
       else { a.name=name; a.colour=edit.colour; a.feather=edit.feather;
+        a.blurb="Your character. Robot base in "+colourName(edit.colour)+(edit.feather?", single head feather":"")+".";
+        a.chips=["My character","Blue robot","3D model",colourName(edit.colour)].concat(edit.feather?["Head feather"]:[]);
         a.versions=a.versions||[]; a.versions.push({label:"Version "+(a.versions.length+1)+" — "+name+", "+colourName(edit.colour)+(edit.feather?", feather on":", feather off"),colour:edit.colour,feather:edit.feather,created:new Date().toLocaleString()}); }
       save(); msg="Saved — earlier versions untouched."; rerender(el,true);
     });
   }
-  function loadEdit(id){ var a=find(id)||find("philip"); editId=a.id; edit={colour:a.colour,feather:a.feather}; }
-  BN.register({ id:"codex", route:"codex", alias:["avatar-codex","avatars","onboarding"],
+  function loadEdit(id){ var a=find(id)||find("base"); editId=a.id; edit={colour:a.colour,feather:!!a.feather}; }
+  BN.register({ id:"codex", route:"codex", alias:["avatar-codex","avatars","character","your-character"],
     mount:function(el){ render(el); } });
 })();
 
 /* ===== js/modules/hub.js ===== */
-/* hub.js — Hub entry: Town Square, enter as your active Codex avatar, portals to Orb Run + Laser Dash.
+/* hub.js — Hub entry (from Play): Town Square, enter as your active character, portals to Orb Run + Laser Dash.
    The full Hub world lives in the Blacknode Hub Space preview; this is its entry in the main site. */
 (function(){
   var BN=window.BN;
@@ -1739,24 +1671,24 @@ footer.site{color:var(--muted2);font-size:12.5px;line-height:1.6;padding:16px 0 
     var a=BN.codex.active(), u=BN.auth.current();
     el.innerHTML="<style>"+BN.codexCSS+CSS+"</style><div class='wrap page'>" +
       "<p class='mono'>Hub · Town Square</p><h1 class='page-h'>The <span class='l2'>Hub</span></h1>" +
-      "<p class='lede'>Town Square is where everyone lands — portals to the games, the Codex for who you are, and the Catalogue for everything else. You enter as your active avatar.</p>" +
+      "<p class='lede'>Town Square is where everyone lands — portals to the games below. You enter as your active character from the Codex.</p>" +
       "<section class='hub-plaza'><div class='hub-grid'><div>" +
       "<span class='live-pill'><span class='live-dot'></span>Town Square · Preview</span>" +
       "<h2 style='font-family:Sora,sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;font-size:clamp(28px,6vw,44px);line-height:.95;margin:14px 0 8px'>Entering as<br><span class='grad-text'>"+BN.esc(BN.codex.label())+"</span></h2>" +
       "<p style='color:#e3e3ef;line-height:1.6;max-width:480px'>"+(a.kind==="base"
-        ?"No created avatar is active, so the Hub forces the base avatar: the blue robot from the first game, in your picked colour. Create one in the Codex and you walk in as you."
-        :BN.esc(a.name)+" is your active Codex avatar, so that's who walks into Town Square and every game — not the forced blue robot.")+"</p>" +
-      "<p>"+(u?"<span class='cx-acct'>@"+BN.esc(u.name)+"</span> ":"<span class='cx-acct'>Guest — forced blue robot</span> ")+"<span class='cx-acct'>Active: "+BN.esc(BN.codex.label())+"</span></p>" +
-      "<div class='row'><a class='btn primary' href='#/codex'>"+(a.kind==="base"?"Create / Select Avatar":"Change Avatar in Codex")+"</a><a class='btn ghosty' href='#/catalog'>Catalogue</a></div>" +
-      "</div><div><div class='cx-stage' style='aspect-ratio:4/3'>"+BN.avatarStage(a,"av-"+a.id,a.id==="philip"?"run":"idle")+"</div>" +
-      "<p class='note' style='text-align:center;margin-top:8px'>Your active avatar in 3D — drag to rotate.</p></div></div>" +
+        ?"No character of your own is active, so you walk in as the blue robot default, in your picked colour. Make your own in the Codex and you walk in as you."
+        :BN.esc(a.name)+" is your active character, so that's who walks into Town Square and every game.")+"</p>" +
+      "<p>"+(u?"<span class='cx-acct'>@"+BN.esc(u.name)+"</span> ":"<span class='cx-acct'>Guest — blue robot default</span> ")+"<span class='cx-acct'>Active: "+BN.esc(BN.codex.label())+"</span></p>" +
+      "<div class='row'><a class='btn primary' href='#/codex'>"+(a.kind==="base"?"Create your character — Codex":"Change character — Codex")+"</a><a class='btn ghosty' href='#/play'>Back to Play</a></div>" +
+      "</div><div><div class='cx-stage' style='aspect-ratio:4/3'>"+BN.avatarStage(a,"av-"+a.id)+"</div>" +
+      "<p class='note' style='text-align:center;margin-top:8px'>Your active character in 3D — drag to rotate.</p></div></div>" +
       "<div class='hub-portals'>" +
       "<div class='hub-portal'><span class='chip pv'>Portal · Game</span><b style='margin-top:8px'>Orb Run</b><p>Run, jump and collect all 8 orbs. The starter template, straight from Town Square.</p><div class='row'><button class='btn primary' type='button' data-play='starter'>▶ Enter Portal</button><a class='btn ghost' href='#/make?scene=starter'>Open in Make</a></div></div>" +
       "<div class='hub-portal'><span class='chip pv'>Portal · Game</span><b style='margin-top:8px'>Laser Dash</b><p>Black Feather arena dash — thumbstick, jump and dash through the lasers, collect all 12 shards.</p><div class='row'><button class='btn primary' type='button' data-play='laserDash'>▶ Enter Portal</button><a class='btn ghost' href='#/play'>Game Vault</a></div></div>" +
       "</div></section>" +
-      "<div class='grid2'><section class='card'><span class='chip'>Who you are</span><h2 style='margin-top:8px'>Avatar Codex</h2><p>Onboarding, blue robot base + colour, make / store / edit, set active. Featherfoot is not a player avatar.</p><div class='row'><a class='btn' href='#/codex'>Open Codex</a></div></section>" +
-      "<section class='card'><span class='chip'>Everything else</span><h2 style='margin-top:8px'>Catalogue</h2><p>Games, 3D models, textures, sets and packs — all other assets, free and paid. No user avatars in here.</p><div class='row'><a class='btn' href='#/catalog'>Open Catalogue</a></div></section></div>" +
-      "<section class='card'><div class='card-head'><div><h2>Full Hub World</h2><p>The walkable Town Square world — rigged character, portals in 3D — lives in the <b>Blacknode Hub Space</b> preview. It isn't embedded in this site preview yet; this page is its front door, and your active avatar above is who enters.</p></div><span class='chip pv'>Hub Space preview</span></div>" +
+      "<div class='grid2'><section class='card'><span class='chip'>Your character</span><h2 style='margin-top:8px'>Codex</h2><p>Blue robot by default, or make your own. My Characters holds only characters you made.</p><div class='row'><a class='btn' href='#/codex'>Open Codex</a></div></section>" +
+      "<section class='card'><span class='chip'>Stuff</span><h2 style='margin-top:8px'>Catalogue</h2><p>Assets plus story characters like Philip and Featherfoot, labelled Story. Not your character.</p><div class='row'><a class='btn' href='#/catalog'>Open Catalogue</a></div></section></div>" +
+      "<section class='card'><div class='card-head'><div><h2>Full Hub World</h2><p>The walkable Town Square world — rigged character, portals in 3D — lives in the <b>Blacknode Hub Space</b> preview. It isn't embedded in this site preview yet; this page is its front door, and your active character above is who enters.</p></div><span class='chip pv'>Hub Space preview</span></div>" +
       "<div class='row'><button class='btn primary' type='button' data-play='starter'>▶ Enter Orb Run portal</button><a class='btn ghost' href='#/play'>Play from the Vault</a></div></section>" +
       "</div>";
     el.onclick=function(e){ var b=e.target.closest("[data-play]"); if(b) BN.launchGame(b.dataset.play); };
@@ -1769,9 +1701,9 @@ footer.site{color:var(--muted2);font-size:12.5px;line-height:1.6;padding:16px 0 
 
 <script>
 /* ===== js/modules/catalog.js ===== */
-/* catalog.js — Catalogue: ALL other assets (games, 3D models, textures, sets, packs), free and paid.
-   User/player avatars live in the Avatar Codex — there are no user avatars in the Catalogue,
-   and Featherfoot is a Blacknode asset, not a player avatar. */
+/* catalog.js — Catalogue = stuff only: assets (games, 3D models, textures, sets, packs), free and
+   paid, plus story characters (Philip, Featherfoot, Black Feather) labelled Story.
+   Your own character lives in the Codex — story characters are never selectable there. */
 (function(){
   var BN = window.BN, viewer = null;
   var CSS = ".ct-stage{margin-top:12px;border-radius:18px;border:1px solid var(--line);aspect-ratio:4/5;max-height:62vh;width:100%;position:relative;overflow:hidden;display:grid;place-items:center;background:radial-gradient(60% 42% at 18% 78%,rgba(255,46,154,.30),transparent 70%),radial-gradient(60% 42% at 84% 74%,rgba(0,229,255,.26),transparent 70%),radial-gradient(75% 55% at 50% 26%,rgba(178,107,255,.30),transparent 70%),#040409}" +
@@ -1793,21 +1725,21 @@ footer.site{color:var(--muted2);font-size:12.5px;line-height:1.6;padding:16px 0 
   /* Existing catalogue items (5) + the asset list. Featherfoot appears once, as a paid asset. */
   var ASSETS = [
     { id:"feather-texture", name:"Feather Texture", kind:"Texture", price:"free", thumb:"Feather<br>Texture", desc:"Iridescent feather texture for models and scenes — pink, purple and cyan over black." },
-    { id:"sam-feather", name:"SAM Feather", kind:"3D model", price:"free", thumb:"SAM<br>Feather", desc:"The single feather as a 3D model (GLB). The same feather parented to Philip's head in the Codex.", action:["See it in the Codex","#/codex"] },
+    { id:"sam-feather", name:"SAM Feather", kind:"3D model", price:"free", thumb:"SAM<br>Feather", desc:"The single feather as a 3D model (GLB) — the same style of head feather you can put on your own character in the Codex.", action:["Your character — Codex","#/codex"] },
     { id:"orb-run", name:"Orb Run", kind:"Game", price:"free", thumb:"Orb<br>Run", desc:"Starter template game: run, jump and collect all 8 orbs. Play it, or open it in Make.", play:"starter" },
-    { id:"philip-tposes", name:"Philip T-Poses", kind:"3D model", price:"free", thumb:"Philip<br>T-Poses", desc:"Philip reference poses for rigging and modelling. An asset pack — your playable avatar lives in the Codex." },
-    { id:"philip-no-tail", name:"Philip — No Tail", kind:"3D model", price:"paid", thumb:"Philip<br>No Tail", desc:"The tail-less Philip model, capped and game-ready. Paid asset; set your avatar in the Codex." },
-    { id:"featherfoot", name:"Featherfoot", kind:"3D model", price:"paid", img:"img/featherfoot.webp", desc:"Blacknode's feathered 3D character model. A paid catalogue asset — Featherfoot is not a player avatar.", action:["See Featherfoot in 3D","#/catalog?mode=3d"] },
+    { id:"philip-tposes", name:"Philip T-Poses", kind:"3D model", price:"free", story:true, thumb:"Philip<br>T-Poses", desc:"Story character asset: Philip reference poses for rigging and modelling. Philip is Blacknode's guide/story character — not a character you can pick; yours is in the Codex." },
+    { id:"philip-no-tail", name:"Philip — No Tail", kind:"3D model", price:"paid", story:true, thumb:"Philip<br>No Tail", desc:"Story character asset: the tail-less Philip model, capped and game-ready. A paid model for building with — not your playable character." },
+    { id:"featherfoot", name:"Featherfoot", kind:"3D model", price:"paid", story:true, img:"img/featherfoot.webp", desc:"Story character: Blacknode's feathered 3D character model, a paid catalogue asset. Featherfoot is not a player character — yours is in the Codex.", action:["See Featherfoot in 3D","#/catalog?mode=3d"] },
     { id:"laser-dash", name:"Laser Dash", kind:"Game", price:"free", thumb:"Laser<br>Dash", desc:"Black Feather arena dash: thumbstick, jump and dash through the lasers, collect all 12 shards. Free to play in this preview.", play:"laserDash" },
     { id:"starter-pack", name:"Starter Pack", kind:"Pack", price:"paid", thumb:"Starter<br>Pack", desc:"The bundle to start building: template scene, models, textures and sets in one pack." },
     { id:"set-idle", name:"Midnight Iridescent — Idle", kind:"Set", price:"incl", img:"img/set-idle.webp", desc:"Season 01 Midnight Iridescent set artwork — idle look." },
     { id:"set-wave", name:"Midnight Iridescent — Wave", kind:"Set", price:"incl", img:"img/set-wave.webp", desc:"Season 01 Midnight Iridescent set artwork — wave look." },
     { id:"set-magic", name:"Midnight Iridescent — Magic Moment", kind:"Set", price:"incl", img:"img/set-magic.webp", desc:"Season 01 Midnight Iridescent set artwork — magic moment look." },
-    { id:"black-feather", name:"Black Feather", kind:"Guide", price:"incl", img:"img/black-feather.webp", desc:"The built-in guide. Tap the speech-bubble chat icon in the top bar any time to chat.", action:["Chat with Black Feather","#/chat"] }
+    { id:"black-feather", name:"Black Feather", kind:"Guide", price:"incl", story:true, img:"img/black-feather.webp", desc:"Story character and built-in guide. Tap the speech-bubble chat icon in the top bar any time to chat.", action:["Chat with Black Feather","#/chat"] }
   ];
   BN.catalogueAssets = ASSETS;
   var filter = "all";
-  var FILTERS = [["all","All assets"],["free","Free"],["paid","Paid"],["Game","Games"],["3D model","3D models"],["Texture","Textures"],["Set","Sets"],["Pack","Packs"]];
+  var FILTERS = [["all","All stuff"],["story","Story characters"],["free","Free"],["paid","Paid"],["Game","Games"],["3D model","3D models"],["Texture","Textures"],["Set","Sets"],["Pack","Packs"]];
   function priceChip(a){
     if (a.price === "free") return "<span class='ct-price free'>Free</span>";
     if (a.price === "paid") return "<span class='ct-price paid'>Paid asset</span>";
@@ -1815,7 +1747,7 @@ footer.site{color:var(--muted2);font-size:12.5px;line-height:1.6;padding:16px 0 
   }
   function assetCard(a){
     return "<article class='ct-asset'><div class='thumb'>" + (a.img ? "<img src='" + a.img + "' alt='" + BN.esc(a.name) + "'>" : a.thumb) + "</div>" +
-      "<div class='body'><div class='chips' style='margin:0 0 6px'>" + priceChip(a) + "<span class='chip'>" + BN.esc(a.kind) + "</span></div>" +
+      "<div class='body'><div class='chips' style='margin:0 0 6px'>" + priceChip(a) + (a.story ? "<span class='chip pv'>Story character</span>" : "") + "<span class='chip'>" + BN.esc(a.kind) + "</span></div>" +
       "<h3>" + BN.esc(a.name) + "</h3><p>" + BN.esc(a.desc) + "</p>" +
       "<div class='row' style='margin-top:auto;padding-top:10px'>" +
       (a.play ? "<button class='btn small primary' type='button' data-play='" + a.play + "'>▶ Play</button>" : "") +
@@ -1827,21 +1759,21 @@ footer.site{color:var(--muted2);font-size:12.5px;line-height:1.6;padding:16px 0 
     if (viewer) { viewer.dispose(); viewer = null; }
     var free = ASSETS.filter(function(a){ return a.price === "free"; }).length;
     var paid = ASSETS.filter(function(a){ return a.price === "paid"; }).length;
-    var shown = ASSETS.filter(function(a){ return filter === "all" || a.price === filter || a.kind === filter; });
-    el.innerHTML = "<style>" + CSS + "</style><div class='wrap page'><p class='mono'>Catalogue · All other assets · Season 01 — Midnight Iridescent</p><h1 class='page-h'>The <span class='l2'>Catalogue</span></h1>" +
-      "<p class='lede'>Games, 3D models, textures, sets and packs — everything that isn't a player avatar. Who you are lives in the <a href='#/codex' style='color:var(--cyan)'>Avatar Codex</a>; there are no user avatars in here, and Featherfoot stays Blacknode's.</p>" +
+    var shown = ASSETS.filter(function(a){ return filter === "all" || (filter === "story" ? !!a.story : (a.price === filter || a.kind === filter)); });
+    el.innerHTML = "<style>" + CSS + "</style><div class='wrap page'><p class='mono'>Catalogue · Stuff · Season 01 — Midnight Iridescent</p><h1 class='page-h'>The <span class='l2'>Catalogue</span></h1>" +
+      "<p class='lede'>Stuff only: games, 3D models, textures, sets and packs — plus story characters like Philip and Featherfoot, labelled <b>Story</b>. Your own character lives in the <a href='#/codex' style='color:var(--cyan)'>Codex</a>, never in here.</p>" +
       "<div class='modebar' role='tablist' aria-label='Catalogue view' style='max-width:420px'><button type='button' role='tab' data-mode='assets' class='" + (mode === "3d" ? "" : "sel") + "' aria-selected='" + (mode !== "3d") + "'>Assets</button><button type='button' role='tab' data-mode='3d' class='" + (mode === "3d" ? "sel" : "") + "' aria-selected='" + (mode === "3d") + "' id='ct3d'>Featherfoot 3D</button></div>" +
-      "<div class='stats'><div class='stat'><b>" + ASSETS.length + "</b><span>Assets</span></div><div class='stat'><b>" + free + "</b><span>Free</span></div><div class='stat'><b>" + paid + "</b><span>Paid</span></div></div>" +
+      "<div class='stats'><div class='stat'><b>" + ASSETS.length + "</b><span>Items</span></div><div class='stat'><b>" + free + "</b><span>Free</span></div><div class='stat'><b>" + paid + "</b><span>Paid</span></div></div>" +
       (mode === "3d" ?
-        "<section class='card'><div class='card-head'><div><h2>Featherfoot</h2><p>Drag to orbit, pinch to zoom. A paid Catalogue asset — not a player avatar; your avatar is in the Codex.</p></div><span class='ct-price paid'>Paid asset</span></div><div class='ct-stage' id='ctStage'><div class='ct-status' id='ctStatus' role='status'>Loading…</div></div>" +
-        "<div class='ct-name'><b id='ctName'>Featherfoot</b><span class='mono' id='ctMeta'></span></div><div class='row'><button class='btn' type='button' id='ctSpin' aria-pressed='false'>Auto-spin</button><button class='btn' type='button' id='ctReset'>Reset view</button><a class='btn ghost' href='#/codex'>Your avatar — Codex</a></div></section>"
+        "<section class='card'><div class='card-head'><div><h2>Featherfoot — Story character</h2><p>Drag to orbit, pinch to zoom. A paid Catalogue asset — not your character; yours is in the Codex.</p></div><span class='ct-price paid'>Paid asset</span></div><div class='ct-stage' id='ctStage'><div class='ct-status' id='ctStatus' role='status'>Loading…</div></div>" +
+        "<div class='ct-name'><b id='ctName'>Featherfoot</b><span class='mono' id='ctMeta'></span></div><div class='row'><button class='btn' type='button' id='ctSpin' aria-pressed='false'>Auto-spin</button><button class='btn' type='button' id='ctReset'>Reset view</button><a class='btn ghost' href='#/codex'>Your character — Codex</a></div></section>"
       :
         "<div class='ct-filters' role='group' aria-label='Filter assets'>" + FILTERS.map(function(f){
           return "<button type='button' data-filter='" + f[0] + "' class='" + (filter === f[0] ? "sel" : "") + "' aria-pressed='" + (filter === f[0]) + "'>" + f[1] + "</button>";
         }).join("") + "</div>" +
         "<div class='ct-grid'>" + shown.map(assetCard).join("") + "</div>" +
         (shown.length ? "" : "<section class='card'><p>Nothing in this filter yet.</p></section>") +
-        "<section class='card'><h2>Looking for your avatar?</h2><p>Player avatars aren't catalogue assets. Onboarding, the blue robot base, Philip and your created avatars all live in the Avatar Codex — set one active there and you enter the Hub and games as them.</p><div class='row'><a class='btn primary' href='#/codex'>Open Avatar Codex</a><a class='btn ghost' href='#/hub'>Enter Hub</a></div></section>") +
+        "<section class='card'><h2>Looking for your character?</h2><p>Your character isn't catalogue stuff. The blue robot default and characters you made live in the Codex — set one active there, then enter the Hub from Play.</p><div class='row'><a class='btn primary' href='#/codex'>Your Character — Codex</a><a class='btn ghost' href='#/play'>Play — Games + Hub</a></div></section>") +
       "<p class='ok' id='ctMsg' role='status'></p></div>";
     el.onclick = function(e){
       var m = e.target.closest("[data-mode]"); if (m) { BN.go(m.dataset.mode === "3d" ? "#/catalog?mode=3d" : "#/catalog"); return; }
@@ -1872,8 +1804,8 @@ footer.site{color:var(--muted2);font-size:12.5px;line-height:1.6;padding:16px 0 
 (function(){
   var BN = window.BN;
   var AIS = [
-    { id: "ai-black-feather", name: "Black Feather", role: "Guide · built-in AI", avatar: "black-feather", bio: "The Blacknode guide. Ask about playing, making and hosting games, or where to find a doc page.", made: ["Guest chat", "Members chat"], chat: true },
-    { id: "ai-featherfoot", name: "Featherfoot", role: "AI character · 3D", avatar: "featherfoot", bio: "A feathered character and a paid 3D asset in the Catalogue. Fluffy dark feathers with a pink, purple and teal shimmer. Not a player avatar.", made: ["Catalogue: Featherfoot 3D"], model: true }
+    { id: "ai-black-feather", name: "Black Feather", role: "Story character · Guide", avatar: "black-feather", bio: "The Blacknode guide. Ask about playing, making and hosting games, or where to find a doc page.", made: ["Guest chat", "Members chat"], chat: true },
+    { id: "ai-featherfoot", name: "Featherfoot", role: "Story character · 3D", avatar: "featherfoot", bio: "A story character and a paid 3D asset in the Catalogue. Fluffy dark feathers with a pink, purple and teal shimmer. Not your character — yours is in the Codex.", made: ["Catalogue: Featherfoot 3D"], model: true }
   ];
   function avImg(id, size){ var a = BN.avatar(id); return "<span style='flex:none;width:" + size + "px;height:" + size + "px;border-radius:50%;padding:3px;background:var(--grad);display:inline-flex'><span style='width:100%;height:100%;border-radius:50%;overflow:hidden;background:#05060a;display:block'>" + (a ? "<img src='" + a.src + "' alt='' style='width:100%;height:100%;object-fit:cover;object-position:50% 22%'>" : "") + "</span></span>"; }
   function people(){ return BN.auth.accounts().map(function(u){ return { id: u.id, name: u.name, role: (u.role || "Member") + " · preview account", avatar: u.avatar || "set-idle", bio: u.bio || "", user: true }; }); }
@@ -1892,8 +1824,8 @@ footer.site{color:var(--muted2);font-size:12.5px;line-height:1.6;padding:16px 0 
       "<div class='row' style='justify-content:center'>" + (p.chat ? "<a class='btn primary' href='#/chat'>Chat with Black Feather</a>" : "") + (p.model ? "<a class='btn primary' href='#/catalog?mode=3d'>See in 3D</a>" : "") + "</div></section>" +
       "<section class='card'><h2>" + (p.user ? "Games made" : "Built") + "</h2>" + (made.length ? "<div class='chips'>" + made.map(function(g){ return "<span class='chip'>" + BN.esc(g) + "</span>"; }).join("") + "</div>" : "<p>Nothing yet." + (mine ? " Open Make to start one." : "") + "</p>") + "</section>" +
       (mine ? "<section class='card'><h2>Edit profile</h2><label class='field'><span>Display name</span><input type='text' id='pfName' value='" + BN.esc(p.name) + "'></label><label class='field'><span>Bio</span><textarea id='pfBio' rows='3' maxlength='240'>" + BN.esc(p.bio) + "</textarea></label>" +
-        "<p class='mono' style='margin-top:14px'>Player avatar — Avatar Codex</p><p>Entering the Hub and games as <b>" + BN.esc(BN.codex ? BN.codex.label() : "Base Avatar") + "</b>. Make, store and edit avatars in the Codex; the Catalogue holds all other assets.</p>" +
-        "<div class='row'><button class='btn primary' type='button' id='pfSave'>Save profile</button><a class='btn' href='#/codex'>Open Avatar Codex</a><a class='btn ghost' href='#/hub'>Enter Hub</a></div><p class='ok' id='pfMsg' role='status'></p></section>" : "") + "</div>";
+        "<p class='mono' style='margin-top:14px'>Your character — Codex</p><p>Entering the Hub and games as <b>" + BN.esc(BN.codex ? BN.codex.label() : "Blue Robot (default)") + "</b>. Create and edit your character in the Codex; the Catalogue is stuff and story characters.</p>" +
+        "<div class='row'><button class='btn primary' type='button' id='pfSave'>Save profile</button><a class='btn' href='#/codex'>Your Character — Codex</a><a class='btn ghost' href='#/play'>Play — Games + Hub</a></div><p class='ok' id='pfMsg' role='status'></p></section>" : "") + "</div>";
     if (mine) {
       var av = p.avatar;
       BN.$("#pfSave", el).addEventListener("click", function(){ var n = BN.$("#pfName", el).value.trim(); if (n.length < 2) { BN.$("#pfMsg", el).textContent = "Name needs 2+ characters."; return; } BN.auth.update({ name: n, bio: BN.$("#pfBio", el).value.trim(), avatar: av }); mount(el, BN.parseHash()); BN.$("#pfMsg", el).textContent = "Saved on this device."; });
@@ -1904,7 +1836,7 @@ footer.site{color:var(--muted2);font-size:12.5px;line-height:1.6;padding:16px 0 
     if (!id) return directory(el);
     if (id === "me") {
       var u = BN.auth.current();
-      if (!u) { el.innerHTML = "<div class='wrap page'><section class='card gate'><div class='ring'><span>YOU</span></div><h2>Your profile</h2><p>" + (BN.auth.isGuest() ? "You're browsing as a guest. " : "") + "Create a free preview account, then select your avatar in the Avatar Codex.</p><div class='row' style='justify-content:center'><a class='btn primary' href='#/signin?next=%23%2Fprofiles%2Fme'>Sign in / Create account</a><a class='btn ghost' href='#/profiles'>Browse profiles</a></div></section></div>"; return; }
+      if (!u) { el.innerHTML = "<div class='wrap page'><section class='card gate'><div class='ring'><span>YOU</span></div><h2>Your profile</h2><p>" + (BN.auth.isGuest() ? "You're browsing as a guest. " : "") + "Create a free preview account, then set up your character in the Codex.</p><div class='row' style='justify-content:center'><a class='btn primary' href='#/signin?next=%23%2Fprofiles%2Fme'>Sign in / Create account</a><a class='btn ghost' href='#/profiles'>Browse profiles</a></div></section></div>"; return; }
       return view(el, people().filter(function(p){ return p.id === u.id; })[0], true);
     }
     var p = AIS.concat(people()).filter(function(x){ return x.id === id; })[0];
@@ -1922,12 +1854,12 @@ footer.site{color:var(--muted2);font-size:12.5px;line-height:1.6;padding:16px 0 
 (function(){
   var BN = window.BN;
   var POSTS = [
-    { d: "14 Dec 2026", t: "Avatar Codex, Catalogue and Hub join the main site", b: "Create an account, then onboarding walks you through selecting your avatar: blue robot base plus colour, make your own, or Philip. No avatar means the forced blue robot. The Catalogue now holds all other assets, free and paid, and the Hub Town Square entry has portals to both games.", h: "#/codex", c: "Open Avatar Codex" },
+    { d: "15 Dec 2026", t: "Simpler: Play, Codex, Catalogue", b: "Play is games plus Enter Hub at the top. Codex is your character only — blue robot by default, or make your own; My Characters holds only ones you made. Catalogue is stuff, with story characters like Philip and Featherfoot labelled Story.", h: "#/play", c: "Open Play" },
     { d: "14 Dec 2026", t: "Laser Dash joins Orb Run — 2 games", b: "Black Feather — Laser Dash is in the vault next to Orb Run: dash through the lasers and collect all 12 shards.", h: "#/play", c: "Play both games" },
-    { d: "14 Dec 2026", t: "Catalogue opens with Featherfoot in 3D", b: "The Catalogue is where all other assets live — games, models, textures and sets. Featherfoot is a paid asset you can spin and zoom in 3D; player avatars live in the Codex.", h: "#/catalog?mode=3d", c: "See Featherfoot" },
+    { d: "14 Dec 2026", t: "Catalogue opens with Featherfoot in 3D", b: "The Catalogue is stuff — games, models, textures, sets and story characters. Featherfoot is a paid story-character asset you can spin and zoom in 3D; your character lives in the Codex.", h: "#/catalog?mode=3d", c: "See Featherfoot" },
     { d: "14 Dec 2026", t: "Starter template is live in Play", b: "Orb Run is the first game in the vault. Play it as a demo, or open it in Make as the starting point for your own game.", h: "#/play", c: "Play Orb Run" },
     { d: "14 Dec 2026", t: "Make: entities and parts", b: "The first version of the game maker is up. Games are scenes of entities with parts like Place, Look, Body, Pickup and Behaviour. Scenes save on your device for now.", h: "#/make", c: "Open Make" },
-    { d: "14 Dec 2026", t: "Profiles for people and AIs", b: "Members get a profile and a player avatar from the Avatar Codex. Black Feather and Featherfoot have AI profiles too.", h: "#/profiles", c: "Browse profiles" },
+    { d: "14 Dec 2026", t: "Profiles for people and AIs", b: "Members get a profile and their own character in the Codex. Black Feather and Featherfoot are story characters with profiles too.", h: "#/profiles", c: "Browse profiles" },
     { d: "14 Dec 2026", t: "This is a preview", b: "Accounts are demo accounts saved on your device, and share codes work only where they were made. Real accounts and hosting come later.", h: "#/docs/accounts", c: "Read more" }
   ];
   BN.register({ id: "news", route: "news", mount: function(el){
@@ -1943,12 +1875,12 @@ footer.site{color:var(--muted2);font-size:12.5px;line-height:1.6;padding:16px 0 
 (function(){
   var BN = window.BN;
   var DOCS = {
-    start: ["Getting started", "Blacknode is a simple game maker. <b>Play</b> games in the browser, <b>Make</b> your own from the starter template, and <b>Host</b> them for friends. Create an account and onboarding selects your avatar in the <b>Avatar Codex</b>; the <b>Catalogue</b> holds all other assets, and the <b>Hub</b> Town Square is where you land as your avatar. The bottom bar has five tabs — Home, Play, Codex, Catalogue and Hub. Your Profile is behind your account avatar at the top right (or in the side menu), Settings lives in the side menu, and the speech-bubble icon at the top opens chat with Black Feather."],
-    play: ["Playing games", "Two games are in the vault: <b>Orb Run</b> and <b>Laser Dash</b>. Tap <b>Play</b> and the console boots, then the game runs full screen. You enter as your active Codex avatar — or the forced blue robot if you haven't created one. Tap <b>Exit</b> to come back."],
+    start: ["Getting started", "Blacknode is a simple game maker. <b>Play</b> games in the browser, <b>Make</b> your own from the starter template, and <b>Host</b> them for friends. Three places, no overlap: <b>Play</b> is games plus Enter Hub at the top, <b>Codex</b> is your character only, and <b>Catalogue</b> is stuff plus story characters labelled Story. The bottom bar has five tabs — Home, Play, Codex, Catalogue and Hub. Your Profile is behind your account avatar at the top right (or in the side menu), Settings lives in the side menu, and the speech-bubble icon at the top opens chat with Black Feather."],
+    play: ["Playing games", "<b>Play</b> holds Enter Hub at the top, then two games: <b>Orb Run</b> and <b>Laser Dash</b>. Tap a game and the console boots, then it runs full screen. You enter as your active character — or the blue robot default if you haven't made one. Tap <b>Exit</b> to come back."],
     make: ["Making games: entities and parts", "A game is a <b>scene</b> full of <b>entities</b> — the player, an orb, a platform. An entity does nothing until you attach <b>parts</b>:<br>• <b>Place</b> — position, turn and size<br>• <b>Look</b> — shape, colour, or a Catalogue model<br>• <b>Body</b> — solid, fixed or moving, bounce<br>• <b>Pickup</b> — collected for points<br>• <b>Behaviour</b> — spin, patrol, player control, goal<br><b>Routines</b> run every frame for entities with the right parts. Use <b>Test run</b> to try your scene, then <b>Save</b>. Scenes export as .bn-scene.json files."],
     host: ["Hosting and sharing", "In Host, pick a game and create a <b>share code</b> (like BN-ABC-123) and link. In the preview, codes are saved on your device only; real hosting arrives with real accounts. Hosted games are reviewed before they appear in the Game Vault."],
-    catalog: ["Codex, Catalogue and Hub", "The <b>Avatar Codex</b> is for user avatars: create an account, select your avatar (blue robot base + colour, make your own, or Philip), make / store / edit, set active. No avatar means the forced blue robot in the Hub and games. Featherfoot is not a player avatar.<br>The <b>Catalogue</b> holds all other assets, free and paid: feather texture, SAM feather, Orb Run, Laser Dash (free to play in this preview) and Philip T-poses are free; Philip no-tail, Featherfoot and the starter pack are paid. Switch to <b>Featherfoot 3D</b> to orbit him.<br>The <b>Hub</b> is Town Square: enter as your active avatar, with portals to Orb Run and Laser Dash. The full walkable Hub world lives in the Blacknode Hub Space preview."],
-    accounts: ["Accounts and guest mode", "Choose <b>Continue as guest</b> to look around with no account: Play, Catalogue, Hub as the blue robot, Docs, News, About and the guest chat. Creating an account runs onboarding — select your avatar in the Codex. A free <b>preview account</b> adds the members chat, Make, Host, a profile and a created avatar. Preview accounts have no password and live only on this device. Switch any time from the account button at the top right."]
+    catalog: ["Play, Codex and Catalogue", "<b>Play</b> is games plus the Hub: Enter Hub sits at the top, above Orb Run and Laser Dash.<br><b>Codex</b> is your character only: blue robot by default (pick a colour), or create your own and set it active. My Characters holds only characters you made.<br><b>Catalogue</b> is stuff: assets free and paid, plus story characters like Philip and Featherfoot labelled Story. Story characters are never selectable as your character. Switch to <b>Featherfoot 3D</b> to orbit him."],
+    accounts: ["Accounts and guest mode", "Choose <b>Continue as guest</b> to look around with no account: Play (games + Hub as the blue robot), Catalogue, Docs, News, About and the guest chat. A free <b>preview account</b> adds the members chat, Make, Host, a profile and your own character in the Codex. Preview accounts have no password and live only on this device. Switch any time from the account button at the top right."]
   };
   function docs(el, r){
     var id = r.params[0], d = DOCS[id];
