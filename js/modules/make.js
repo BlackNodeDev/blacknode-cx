@@ -83,7 +83,6 @@
     var last = performance.now();
     (function f(t){
       if (!cv.isConnected) return;
-      if (document.body.classList.contains("game-open")) { last = t; raf = requestAnimationFrame(f); return; }
       var dt = Math.min(.05, (t - last) / 1000); last = t;
       if (test) {
         input.x = (keys.ArrowRight || keys.d ? 1 : 0) - (keys.ArrowLeft || keys.a ? 1 : 0) + test.pad.x;

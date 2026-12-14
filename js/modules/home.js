@@ -49,7 +49,6 @@
     for (var i = 0; i < 60; i++) ps.push({ x: Math.random(), y: Math.random(), r: Math.random() * 1.8 + .5, s: Math.random() * .00045 + .00012, o: Math.random() * 7, co: cols[i % 4] });
     (function loop(){
       if (!c.isConnected) return;
-      if (document.body.classList.contains("game-open")) { spark = requestAnimationFrame(loop); return; }
       x.clearRect(0, 0, W, H);
       ps.forEach(function(p){ p.y -= p.s; if (p.y < -.02) { p.y = 1.02; p.x = Math.random(); } p.o += .03; x.globalAlpha = .35 + Math.abs(Math.sin(p.o)) * .65; x.fillStyle = p.co; x.beginPath(); x.arc(p.x * W, p.y * H, p.r, 0, 7); x.fill(); });
       x.globalAlpha = 1; spark = requestAnimationFrame(loop);

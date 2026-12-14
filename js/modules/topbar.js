@@ -3,7 +3,6 @@
   var BN = window.BN;
   var INDEX = [
     { t: "Orb Run — starter template", k: "Game", h: "#/play", w: "game demo starter template orbs 3d play" },
-    { t: "Laser Dash — Black Feather", k: "Game", h: "#/play", w: "game laser dash shards philip phillip black feather bots 3d play" },
     { t: "Featherfoot (3D)", k: "Catalog", h: "#/catalog?mode=3d", w: "featherfoot 3d model avatar catalog" },
     { t: "Midnight Iridescent sets", k: "Catalog", h: "#/catalog", w: "avatar set idle wave magic midnight iridescent catalog" },
     { t: "Black Feather", k: "Profile", h: "#/profiles/ai-black-feather", w: "black feather guide assistant ai profile chat" },

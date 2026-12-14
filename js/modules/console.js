@@ -1,16 +1,9 @@
 /* console.js — the console that plays games: a short procedural boot screen, then the game full screen in an iframe · lineage: Eve Black (Grok Bot) · 14 Dec 2026 */
 (function(){
   var BN = window.BN;
-  /* The game list lives in games/games.json (one entry per game folder). Orb Run is built in so the console always has something to launch. */
   BN.games = {
     starter: { id: "starter", title: "Orb Run", sub: "Starter template", src: "games/starter/index.html", by: "Blacknode", desc: "A small 3D platformer: run, jump and collect all 8 orbs. It's also the starter template you can open in Make." }
   };
-  BN.gameList = [BN.games.starter];
-  BN.gamesReady = fetch("games/games.json").then(function(r){ return r.json(); }).then(function(m){
-    var list = (m.games || []).map(function(g){ g.src = g.path; return g; });
-    if (list.length) { BN.gameList = list; list.forEach(function(g){ BN.games[g.id] = g; }); }
-    BN.emit("games", list);
-  }).catch(function(e){ console.warn("games.json", e); });
   /* Procedural boot: lines are built from the game and device, so each boot reads a little differently. */
   function bootLines(g){
     var mem = (navigator.deviceMemory || 4) * 1024, cores = navigator.hardwareConcurrency || 4;
@@ -53,8 +46,7 @@
     root.innerHTML = "<div class='gl' role='dialog' aria-modal='true' aria-label='" + BN.esc(g.title) + "'><div class='gl-bar'><b>▶ " + BN.esc(g.title) + " · " + BN.esc(g.sub) + "</b><button class='btn small' type='button' id='glFull'>Full screen</button><button class='btn small' type='button' id='glExit'>Exit</button></div><div style='position:relative;flex:1;display:flex'><div id='glStage' style='flex:1;display:flex'></div></div></div>";
     var gl = root.firstChild, stage = document.getElementById("glStage");
     document.documentElement.style.overflow = "hidden";
-    document.body.classList.add("game-open"); /* pauses the page underneath: home sparkles, make loop, CSS animations */
-    function exit(){ root.innerHTML = ""; document.documentElement.style.overflow = ""; document.body.classList.remove("game-open"); document.removeEventListener("keydown", esc); }
+    function exit(){ root.innerHTML = ""; document.documentElement.style.overflow = ""; document.removeEventListener("keydown", esc); }
     function esc(e){ if (e.key === "Escape") exit(); }
     document.addEventListener("keydown", esc);
     document.getElementById("glExit").addEventListener("click", exit);
