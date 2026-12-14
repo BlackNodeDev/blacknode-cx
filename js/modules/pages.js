@@ -23,7 +23,7 @@
   function settings(el){
     var s = BN.settings(), m = BN.auth.mode(), u = BN.auth.current();
     el.innerHTML = "<div class='wrap page' style='max-width:760px'><p class='mono'>Company</p><h1 class='page-h'>Set<span class='l2'>tings</span></h1>" +
-      "<section class='card'><h2>Account</h2><p>" + (m === "member" ? "Signed in as <b>" + BN.esc(u.name) + "</b> (preview account)." : m === "guest" ? "Guest mode — remembered on this device." : "Not signed in.") + "</p><div class='row'>" +
+      "<section class='card'><h2>Account</h2><p>" + (m === "member" ? "Signed in as <b>" + BN.esc(u.name) + "</b> (preview account)." : m === "guest" ? "Guest mode — lasts until you close this tab." : "Not signed in.") + "</p><div class='row'>" +
       (m === "member" ? "<a class='btn' href='#/profiles/me'>Profile</a><button class='btn ghost' type='button' id='stOut'>Sign out</button>" : "<a class='btn primary' href='#/signin'>Sign in / Create account</a>" + (m === "guest" ? "" : "<button class='btn ghost' type='button' id='stGuest'>Continue as guest</button>")) + "</div></section>" +
       "<section class='card'><h2>Display</h2><label class='field' style='display:flex;gap:12px;align-items:center'><input type='checkbox' id='stCalm' style='width:26px;height:26px;accent-color:var(--purple)'" + (s.calm ? " checked" : "") + "><span style='margin:0'>Calm mode — stop the ticker and sparkles</span></label>" +
       "<label class='field' style='display:flex;gap:12px;align-items:center'><input type='checkbox' id='stBoot' style='width:26px;height:26px;accent-color:var(--purple)'" + (s.skipBoot ? " checked" : "") + "><span style='margin:0'>Skip the home boot-up</span></label><p class='note'>Saved on this device.</p></section>" +

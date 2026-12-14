@@ -1,0 +1,45 @@
+{
+  "_lineage": "Eve Black (Grok Bot) · 14 Dec 2026",
+  "_note": "The game list. The Play page, the console and search build from this file. Every game is its own folder under /games and runs on the shared engine in /engine. To add a game: add a folder, then add an entry here.",
+  "engine": {
+    "path": "engine/",
+    "three": "engine/three.bundle.js",
+    "runtime": "engine/bn-engine.js",
+    "version": "0.1.0"
+  },
+  "games": [
+    {
+      "id": "starter",
+      "title": "Orb Run",
+      "sub": "Starter template",
+      "chip": "Starter template",
+      "tags": "3D · touch + keys",
+      "blurb": "Run, jump and collect all 8 orbs",
+      "desc": "A small 3D platformer: run, jump and collect all 8 orbs. It's also the starter template you can open in Make.",
+      "by": "Blacknode",
+      "note": "plays offline once loaded",
+      "path": "games/starter/index.html",
+      "thumb": "games/starter/thumb.webp",
+      "art": "Orb<br>Run",
+      "download": null,
+      "make": true
+    },
+    {
+      "id": "laser-dash",
+      "title": "Laser Dash",
+      "sub": "Black Feather",
+      "chip": "New · Black Feather",
+      "tags": "3D · touch + keys",
+      "blurb": "12 laser shards in 90 seconds",
+      "desc": "Philip dashes round a black arena glowing pink, purple and cyan. Grab 12 laser shards in 90 seconds, jump to the high ones, and dash through the void bots to stun them.",
+      "by": "Black Feather",
+      "note": "plays offline too: download the file",
+      "path": "games/laser-dash/index.html",
+      "thumb": "games/laser-dash/thumb.webp",
+      "art": "Laser<br>Dash",
+      "download": "games/laser-dash/laser-dash-offline.html",
+      "downloadName": "black-feather-laser-dash.html",
+      "make": false
+    }
+  ]
+}

@@ -25,12 +25,22 @@
   ];
   BN.avatar = function(id){ for (var i = 0; i < BN.avatars.length; i++) if (BN.avatars[i].id === id) return BN.avatars[i]; return null; };
 
+  /* Guest mode lasts for this browser tab only (sessionStorage), so coming back to the site shows the normal welcome choice.
+     Members stay signed in on this device as before. Old "remembered guest" flags saved by earlier versions are cleared. */
+  try { localStorage.removeItem("bnx_guest"); } catch (e) {}
+  function guestFlag(v){
+    try {
+      if (v === undefined) return sessionStorage.getItem("bnx_guest") === "1";
+      if (v) sessionStorage.setItem("bnx_guest", "1"); else sessionStorage.removeItem("bnx_guest");
+    } catch (e) { return false; }
+  }
+
   /* Preview accounts: member, guest, or not chosen yet. */
   BN.auth = {
     accounts: function(){ return BN.store.get("accounts", []); },
     save: function(list){ BN.store.set("accounts", list); },
     current: function(){ var id = BN.store.get("session", null); if (!id) return null; var l = this.accounts(); for (var i = 0; i < l.length; i++) if (l[i].id === id) return l[i]; return null; },
-    isGuest: function(){ return !this.current() && BN.store.get("guest", false) === true; },
+    isGuest: function(){ return !this.current() && guestFlag(); },
     mode: function(){ return this.current() ? "member" : (this.isGuest() ? "guest" : "none"); },
     signUp: function(name, email){
       name = String(name || "").trim();
@@ -52,9 +62,9 @@
       this._start(u); return u;
     },
     update: function(patch){ var u = this.current(); if (!u) return null; var l = this.accounts(); for (var i = 0; i < l.length; i++) if (l[i].id === u.id) { for (var k in patch) l[i][k] = patch[k]; u = l[i]; } this.save(l); BN.emit("auth", this.mode()); return u; },
-    guest: function(){ BN.store.del("session"); BN.store.set("guest", true); BN.emit("auth", "guest"); },
-    signOut: function(){ BN.store.del("session"); BN.store.del("guest"); BN.emit("auth", "none"); },
-    _start: function(u){ BN.store.set("session", u.id); BN.store.del("guest"); BN.emit("auth", "member"); }
+    guest: function(){ BN.store.del("session"); guestFlag(true); BN.emit("auth", "guest"); },
+    signOut: function(){ BN.store.del("session"); guestFlag(false); BN.emit("auth", "none"); },
+    _start: function(u){ BN.store.set("session", u.id); guestFlag(false); BN.emit("auth", "member"); }
   };
   BN.settings = function(){ return BN.store.get("settings", { calm: false, skipBoot: false }); };
   BN.applySettings = function(){ document.body.classList.toggle("calm", !!BN.settings().calm || window.matchMedia("(prefers-reduced-motion: reduce)").matches); };
