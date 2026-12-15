@@ -411,6 +411,7 @@ footer.site{color:var(--muted2);font-size:12.5px;line-height:1.6;padding:16px 0 
     { t: "Black Feather — Laser Dash", k: "Game", h: "#/play", w: "game laser dash black feather shards arena 3d play new" },
     { t: "Codex — Your Character", k: "Codex", h: "#/codex", w: "codex your character create edit my characters blue robot make own player avatar" },
     { t: "Enter Hub — Town Square", k: "Play", h: "#/hub", w: "play hub town square portals enter your character games" },
+    { t: "BNES — Black Node Entertainment System", k: "Play", h: "bnes/", w: "bnes entertainment system console boot hub featherfoot play" },
     { t: "Featherfoot (3D)", k: "Catalogue", h: "#/catalog?mode=3d", w: "featherfoot 3d model catalogue asset paid story character" },
     { t: "Vanta (3D)", k: "Catalogue", h: "#/catalog?mode=3d&model=vanta", w: "vanta moth white feather antennae wings 3d model catalogue story character rigged animated animation idle walk run jump fall attack" },
     { t: "Philip (3D)", k: "Catalogue", h: "#/catalog?mode=3d&model=philip", w: "philip 3d model catalogue story character rigged animated animation idle walk run jump fall attack" },
@@ -484,7 +485,7 @@ footer.site{color:var(--muted2);font-size:12.5px;line-height:1.6;padding:16px 0 
   var BN = window.BN;
   var SECTIONS = [
     { label: "Start here", items: [["Home", "#/home", "⌂"], ["Chat", "#/chat", "✦"]] },
-    { label: "Play and learn", items: [["Play — Games + Hub", "#/play", "▶"], ["Codex — Your Character", "#/codex", "◉"], ["Catalogue — Stuff", "#/catalog", "▦"], ["Make", "#/make", "✎"], ["Host", "#/host", "⇪"], ["Docs", "#/docs", "≡"]] },
+    { label: "Play and learn", items: [["Play — Games + Hub", "#/play", "▶"], ["BNES — Entertainment System", "bnes/", "◎"], ["Codex — Your Character", "#/codex", "◉"], ["Catalogue — Stuff", "#/catalog", "▦"], ["Make", "#/make", "✎"], ["Host", "#/host", "⇪"], ["Docs", "#/docs", "≡"]] },
     { label: "Company", items: [["Profile", "#/profiles/me", "◉"], ["About / Contact", "#/about", "i"], ["Settings", "#/settings", "⚙"]] }
   ];
   function open(on){
@@ -979,6 +980,8 @@ footer.site{color:var(--muted2);font-size:12.5px;line-height:1.6;padding:16px 0 
     el.innerHTML = "<div class='wrap page'><p class='mono'>Play · Games + Hub</p><h1 class='page-h'>Play <span class='l2'>games + Hub</span></h1><p class='lede'>Enter the Hub, or pick a game below. Games boot like a console, then run full screen. No downloads.</p>" +
       "<section class='card'><div class='card-head'><div><span class='chip pv'>Hub · Town Square</span><h2 style='margin-top:8px'>Enter Hub</h2><p>Walk into Town Square as <b>" + BN.esc(who) + "</b>, with portals to Orb Run and Laser Dash.</p></div><span class='chip'>Your character</span></div>" +
       "<div class='row'><a class='btn primary' href='#/hub'>◎ Enter Hub</a><a class='btn ghost' href='#/codex'>Change character</a></div></section>" +
+      "<section class='card'><div class='card-head'><div><span class='chip pv'>BNES · Console</span><h2 style='margin-top:8px'>BNES — Black Node Entertainment System</h2><p>Power on the console, boot Season 01 Genesis, then play the Hub as Featherfoot.</p></div><span class='chip'>New</span></div>" +
+      "<div class='row'><a class='btn primary' href='bnes/'>⏻ Power on BNES</a></div></section>" +
       "<p class='mono' style='margin:20px 0 2px'>Games</p>" +
       (code ? "<section class='card'><h2>Share code " + BN.esc(code) + "</h2><p>" + (hit ? "“" + BN.esc(hit.title) + "” was hosted on this device. In the preview, shared games open the starter player." : "That code isn't on this device. In the preview, share codes only work on the device that made them.") + "</p>" + (hit ? "<div class='row'><button class='btn primary' type='button' data-play='starter'>▶ Play</button></div>" : "") + "</section>" : "") +
       "<section class='card'><div class='card-head'><div><span class='chip pv'>Starter template</span><h2 style='margin-top:8px'>" + BN.esc(g.title) + "</h2></div><span class='chip'>3D · touch + keys</span></div>" +
