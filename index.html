@@ -1294,11 +1294,8 @@ footer.site{color:var(--muted2);font-size:12.5px;line-height:1.6;padding:16px 0 
     var bodyMat=new THREE.MeshStandardMaterial({color:new THREE.Color(colour),roughness:0.32,metalness:0.25});
     var darkMat=new THREE.MeshStandardMaterial({color:0x0b1220,roughness:0.18,metalness:0.7});
     var accentMat=new THREE.MeshStandardMaterial({color:0xff2d78,emissive:0xff2d78,emissiveIntensity:0.5,roughness:0.35});
-    var whiteMat=new THREE.MeshStandardMaterial({color:0xf1f5f9,roughness:0.4,metalness:0.1});
     function add(geo,mat,x,y,z){ var m=new THREE.Mesh(geo,mat); m.position.set(x,y,z); g.add(m); return m; }
     add(new THREE.CylinderGeometry(0.45,0.38,0.9,20),bodyMat,0,0.78,0);
-    var belly=add(new THREE.SphereGeometry(0.4,20,16),whiteMat,0,0.76,0.2); belly.scale.set(0.82,1.05,0.55);
-    add(new THREE.SphereGeometry(0.11,12,12),accentMat,0,0.94,0.44);
     var head=new THREE.Group(); head.position.set(0,1.36,0); head.name="Head"; g.add(head);
     function hadd(geo,mat,x,y,z){ var m=new THREE.Mesh(geo,mat); m.position.set(x,y,z); head.add(m); return m; }
     hadd(new THREE.SphereGeometry(0.44,24,20),bodyMat,0,0,0);
