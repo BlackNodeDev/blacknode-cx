@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>BNES Characters — Model Roster</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Manrope:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--pink:#ff2e9a;--purple:#b26bff;--cyan:#00e5ff;--card:#0d0d12;--line:#262633;--text:#f5f5fa;--dim:#a7a7ba}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;color:var(--text);font-family:Manrope,system-ui,sans-serif;padding:14px 14px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-width:980px;margin:0 auto}
+.grad{background:linear-gradient(90deg,var(--pink),var(--purple),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font-family:Sora,sans-serif;font-size:30px;font-weight:800;letter-spacing:.02em}
+.sub{color:var(--dim);font-size:14px;margin:4px 0 14px;line-height:1.5}
+#stage{position:relative;height:min(58vh,560px);min-height:340px;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#17131f 0%,#050507 60%);touch-action:none;cursor:grab}
+#stage:active{cursor:grabbing}
+#stage canvas{display:block;width:100%;height:100%}
+#status{position:absolute;top:12px;left:12px;right:12px;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.08em;color:var(--cyan);pointer-events:none;text-shadow:0 1px 6px #000;word-break:break-all}
+#counter{position:absolute;bottom:12px;right:14px;font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--dim);pointer-events:none}
+#hint{position:absolute;bottom:12px;left:14px;font-size:12px;color:var(--dim);pointer-events:none}
+#fbxCard{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px}
+#fbxCard .big{font-family:Sora,sans-serif;font-size:44px;font-weight:800}
+#fbxCard p{color:var(--dim);max-width:420px;font-size:14px;line-height:1.5}
+.nav{display:flex;gap:10px;margin:12px 0}
+button{font-family:Manrope,sans-serif;font-weight:800;font-size:15px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--text);padding:12px 16px;min-height:48px;cursor:pointer}
+button:active{transform:scale(.98)}
+.nav button{flex:1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px}
+.badge{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.06em;padding:4px 9px;border-radius:999px;border:1px solid var(--purple);color:var(--purple);margin-bottom:8px}
+.badge.use{border-color:var(--cyan);color:var(--cyan)}
+.badge.warn{border-color:var(--pink);color:var(--pink)}
+#mName{font-family:Sora,sans-serif;font-size:23px;font-weight:800;line-height:1.2}
+#mNote{color:var(--dim);font-size:14.5px;line-height:1.55;margin:7px 0 10px}
+#mMeta{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--dim);word-break:break-all;line-height:1.7}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.actions a{flex:1;min-width:150px;text-align:center;text-decoration:none;font-weight:800;font-size:15px;border-radius:14px;padding:13px 16px;min-height:48px;background:linear-gradient(90deg,var(--pink),var(--purple));color:#fff}
+.rename{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.rename input{flex:2;min-width:180px;background:#000;border:1px solid var(--line);border-radius:14px;color:var(--text);font-family:Manrope,sans-serif;font-size:15px;padding:12px 14px;min-height:48px}
+.rename button{flex:1;min-width:120px}
+.small{color:var(--dim);font-size:12.5px;margin-top:8px;line-height:1.5;white-space:pre-wrap}
+h2{font-family:Sora,sans-serif;font-size:19px;margin:22px 0 10px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tile{text-align:left;padding:13px;border-radius:20px;min-height:104px;display:flex;flex-direction:column;gap:5px}
+.tile .n{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--cyan)}
+.tile .t{font-size:14.5px;line-height:1.3}
+.tile .f{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--dim);margin-top:auto}
+.tile.on{border-color:var(--pink);box-shadow:0 0 0 1px var(--pink) inset}
+@media(max-width:520px){#grid{grid-template-columns:1fr 1fr}h1{font-size:26px}#stage{height:52vh}}
+</style>
+</head>
+<body>
+<p style="margin-bottom:10px"><a href="./" style="color:#fff;font-weight:800;text-decoration:none">← Back to BNES</a></p>
+<h1>CHARACTERS <span class="grad">ROSTER</span></h1>
+<p class="sub">All 11 Blacknode character models, one at a time. Tap a card to load it in 3D — drag to turn it around.</p>
+
+<div id="stage">
+  <div id="status">LOADING…</div>
+  <div id="fbxCard">
+    <div class="big grad">FBX</div>
+    <p id="fbxText"></p>
+    <button id="fbxJump" type="button">View the glTF version instead</button>
+  </div>
+  <div id="hint">Drag to rotate · pinch to zoom</div>
+  <div id="counter"></div>
+</div>
+
+<div class="nav">
+  <button id="prev" type="button">← Prev</button>
+  <button id="reset" type="button">Reset view</button>
+  <button id="next" type="button">Next →</button>
+</div>
+
+<div class="card">
+  <span class="badge" id="mBadge"></span>
+  <div id="mName"></div>
+  <p id="mNote"></p>
+  <div id="mMeta"></div>
+</div>
+
+<h2>All 11 — tap to jump</h2>
+<div id="grid"></div>
+
+<script src="three.min.js"></script>
+<script>
+var MODELS=[
+{name:"Philip — new model, no tail",badge:"USE THIS ONE",cls:"use",note:"The current Philip. Tail cut off clean, ready to use.",format:"GLB",size:"0.9 MB web copy",orig:"philip-new-model-no-tail.glb",view:{type:"glb",src:"models/01-philip-no-tail.glb.b64"}},
+{name:"Philip — new model, with tail (original)",badge:"ORIGINAL",cls:"",note:"Philip's new model exactly as it arrived, tail and all.",format:"GLB",size:"0.9 MB web copy",orig:"philip-with-tail.glb",view:{type:"glb",src:"models/02-philip-with-tail.glb.b64"}},
+{name:"Philip — glTF version",badge:"GLTF",cls:"",note:"The same Philip new model in glTF form, shown here as a web copy.",format:"glTF",size:"0.9 MB web copy",orig:"philip-gltf",view:{type:"glb",src:"models/03-philip-gltf.glb.b64"}},
+{name:"Featherfoot? — FBX",badge:"UNCONFIRMED",cls:"warn",note:"Thought to be Featherfoot — not confirmed yet. FBX does not render in a browser viewer; view the glTF version instead.",format:"FBX",size:"—",orig:"featherfoot.fbx",view:{type:"none"}},
+{name:"Featherfoot? — glTF version",badge:"UNCONFIRMED",cls:"warn",note:"Thought to be Featherfoot, same character as the FBX — still unconfirmed.",format:"glTF",size:"1.1 MB web copy",orig:"featherfoot-gltf",view:{type:"glb",src:"models/05-featherfoot-gltf.glb.b64"}},
+{name:"The spare — unassigned",badge:"UNASSIGNED",cls:"warn",note:"A character model not yet assigned a name or role.",format:"GLB",size:"1.1 MB web copy",orig:"spare.glb",view:{type:"glb",src:"models/06-spare.glb.b64"}},
+{name:"Black Feather — original base",badge:"BASE",cls:"",note:"The original Black Feather model — the base the others were cut from.",format:"GLB",size:"0.8 MB web copy",orig:"black-feather-base.glb",view:{type:"glb",src:"models/07-black-feather-base.glb.b64"}},
+{name:"Black Feather — no tail, hole capped",badge:"OLD VERSION",cls:"",note:"Older Black Feather with the tail removed and the hole capped shut.",format:"GLB",size:"0.7 MB web copy",orig:"black-feather-no-tail-closed.glb",view:{type:"glb",src:"models/08-black-feather-no-tail-closed.glb.b64"}},
+{name:"Black Feather — no tail, first cut",badge:"SUPERSEDED",cls:"warn",note:"The very first tail cut, kept for the record.",format:"GLB",size:"0.7 MB web copy",orig:"black-feather-no-tail.glb",view:{type:"glb",src:"models/09-black-feather-no-tail-hole.glb.b64"}},
+{name:"SAM feather — mesh only",badge:"FEATHER ONLY",cls:"",note:"Just the feather, pulled out by SAM 3D. No character attached.",format:"GLB",size:"0.2 MB web copy",orig:"sam-feather.glb",view:{type:"glb",src:"models/10-sam-feather.glb.b64"}},
+{name:"SAM feather — splat",badge:"GAUSSIAN SPLAT",cls:"",note:"The same SAM feather as a Gaussian splat point cloud.",format:"PLY splat",size:"336 KB",orig:"sam-feather.ply",view:{type:"ply",src:"models/11-sam-feather-splat.ply.b64"}}
+];
+var idx=0, cache={}, loadToken=0;
+var stage=document.getElementById('stage'),statusEl=document.getElementById('status');
+var scene,camera,renderer,holder,yaw=0.5,pitch=0.18,dist=4.6;
+function setStatus(t){statusEl.textContent=t;}
+function initThree(){
+  scene=new THREE.Scene();
+  camera=new THREE.PerspectiveCamera(42,1,0.1,100);
+  renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  if(THREE.SRGBColorSpace!==undefined)renderer.outputColorSpace=THREE.SRGBColorSpace;
+  stage.insertBefore(renderer.domElement,stage.firstChild);
+  scene.add(new THREE.HemisphereLight(0xffffff,0x1a1a2e,1.15));
+  var key=new THREE.DirectionalLight(0xffffff,2.2);key.position.set(3,5,4);scene.add(key);
+  var pink=new THREE.PointLight(0xff2e9a,14,20);pink.position.set(-4,2,-3);scene.add(pink);
+  var cyan=new THREE.PointLight(0x00e5ff,12,20);cyan.position.set(4,-1,-3);scene.add(cyan);
+  var grid=new THREE.GridHelper(6,24,0xb26bff,0x2a2a3a);grid.position.y=-1.25;
+  if(grid.material){grid.material.transparent=true;grid.material.opacity=0.35;}
+  scene.add(grid);
+  holder=new THREE.Group();scene.add(holder);
+  resize();window.addEventListener('resize',resize);
+  (function loop(){requestAnimationFrame(loop);applyCam();renderer.render(scene,camera);})();
+}
+function resize(){var w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();}
+function applyCam(){
+  pitch=Math.max(-1.2,Math.min(1.2,pitch));dist=Math.max(2.2,Math.min(9,dist));
+  camera.position.set(Math.sin(yaw)*Math.cos(pitch)*dist,Math.sin(pitch)*dist,Math.cos(yaw)*Math.cos(pitch)*dist);
+  camera.lookAt(0,0,0);
+}
+function resetView(){yaw=0.5;pitch=0.18;dist=4.6;}
+function fitObject(obj){
+  var box=new THREE.Box3().setFromObject(obj),size=new THREE.Vector3(),center=new THREE.Vector3();
+  box.getSize(size);box.getCenter(center);
+  var maxDim=Math.max(size.x,size.y,size.z)||1,s=2.3/maxDim;
+  var wrap=new THREE.Group();obj.position.sub(center);wrap.add(obj);wrap.scale.setScalar(s);
+  return wrap;
+}
+function showObject(obj){
+  while(holder.children.length)holder.remove(holder.children[0]);
+  holder.add(obj);resetView();
+}
+function fetchB64(src){return fetch(src).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text();}).then(function(t){var bin=atob(t.replace(/\s/g,''));var bytes=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return bytes.buffer;});}
+function loadPLY(src,cb,err){
+  fetchB64(src).then(function(buf){
+    var bytes=new Uint8Array(buf);
+    var head=new TextDecoder().decode(bytes.slice(0,1024));
+    var end=head.indexOf('end_header');if(end<0)throw new Error('bad PLY header');
+    var start=end+10;while(start<buf.byteLength&&(bytes[start]===10||bytes[start]===13))start++;
+    var m=head.match(/element vertex (\d+)/),n=m?parseInt(m[1],10):0;
+    var stride=Math.floor((buf.byteLength-start)/n);
+    var dv=new DataView(buf),pos=new Float32Array(n*3),col=new Float32Array(n*3),C=0.28209479177387814;
+    for(var i=0;i<n;i++){var o=start+i*stride;
+      pos[i*3]=dv.getFloat32(o,true);pos[i*3+1]=dv.getFloat32(o+4,true);pos[i*3+2]=dv.getFloat32(o+8,true);
+      col[i*3]=Math.max(0,Math.min(1,0.5+C*dv.getFloat32(o+24,true)));
+      col[i*3+1]=Math.max(0,Math.min(1,0.5+C*dv.getFloat32(o+28,true)));
+      col[i*3+2]=Math.max(0,Math.min(1,0.5+C*dv.getFloat32(o+32,true)));
+    }
+    var geo=new THREE.BufferGeometry();
+    geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+    geo.setAttribute('color',new THREE.BufferAttribute(col,3));
+    cb(new THREE.Points(geo,new THREE.PointsMaterial({size:0.035,vertexColors:true,sizeAttenuation:true})));
+  }).catch(err);
+}
+function select(i){
+  idx=(i+MODELS.length)%MODELS.length;
+  var m=MODELS[idx],token=++loadToken;
+  document.getElementById('mBadge').textContent=m.badge;
+  document.getElementById('mBadge').className='badge '+m.cls;
+  document.getElementById('mName').textContent=m.name;
+  document.getElementById('mNote').textContent=m.note;
+  document.getElementById('mMeta').textContent=m.format+' · '+m.size;
+  document.getElementById('counter').textContent=(idx+1)+' / '+MODELS.length;
+  var tiles=document.querySelectorAll('.tile');
+  for(var t=0;t<tiles.length;t++)tiles[t].classList.toggle('on',t===idx);
+  var fbx=document.getElementById('fbxCard');
+  if(m.view.type==='none'){
+    fbx.style.display='flex';
+    document.getElementById('fbxText').textContent=m.format+' · '+m.size+' · '+m.orig+' — FBX files don’t render in a browser viewer. View the glTF version thought to be the same character.';
+    while(holder.children.length)holder.remove(holder.children[0]);
+    setStatus('DOWNLOAD-ONLY FORMAT · '+m.format);
+    return;
+  }
+  fbx.style.display='none';
+  if(cache[idx]){showObject(cache[idx]);setStatus('LOADED · '+m.orig);return;}
+  setStatus('LOADING… '+m.orig);
+  var done=function(obj){if(token!==loadToken)return;var fitted=fitObject(obj);cache[idx]=fitted;showObject(fitted);setStatus('LOADED · '+m.orig);};
+  var fail=function(e){if(token!==loadToken)return;setStatus('FAILED TO LOAD — try again');};
+  if(m.view.type==='ply'){loadPLY(m.view.src,done,fail);}
+  else{
+    fetchB64(m.view.src).then(function(buf){new THREE.GLTFLoader().parse(buf,'',function(g){done(g.scene||g);},fail);}).catch(fail);
+  }
+}
+var gridEl=document.getElementById('grid');
+MODELS.forEach(function(m,i){
+  var b=document.createElement('button');b.type='button';b.className='tile';
+  b.innerHTML='<span class="n">'+String(i+1).padStart(2,'0')+'</span><span class="t"></span><span class="f">'+m.format+' · '+m.size+'</span>';
+  b.querySelector('.t').textContent=m.name;
+  b.addEventListener('click',function(){select(i);window.scrollTo({top:0,behavior:'smooth'});});
+  gridEl.appendChild(b);
+});
+document.getElementById('prev').addEventListener('click',function(){select(idx-1);});
+document.getElementById('next').addEventListener('click',function(){select(idx+1);});
+document.getElementById('reset').addEventListener('click',resetView);
+document.getElementById('fbxJump').addEventListener('click',function(){select(4);});
+document.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')select(idx-1);if(e.key==='ArrowRight')select(idx+1);});
+
+
+/* drag rotate + pinch zoom — model sits still otherwise, no auto-spin */
+var pointers={},lastPinch=0;
+stage.addEventListener('pointerdown',function(e){pointers[e.pointerId]={x:e.clientX,y:e.clientY};try{stage.setPointerCapture(e.pointerId);}catch(err){}});
+stage.addEventListener('pointermove',function(e){
+  if(!pointers[e.pointerId])return;
+  var prev=pointers[e.pointerId];pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+  var ids=Object.keys(pointers);
+  if(ids.length===1){yaw-=(e.clientX-prev.x)*0.008;pitch+=(e.clientY-prev.y)*0.006;}
+  else if(ids.length===2){
+    var a=pointers[ids[0]],b=pointers[ids[1]],d=Math.hypot(a.x-b.x,a.y-b.y);
+    if(lastPinch)dist*=lastPinch/d;lastPinch=d;
+  }
+});
+function endPointer(e){delete pointers[e.pointerId];if(Object.keys(pointers).length<2)lastPinch=0;}
+stage.addEventListener('pointerup',endPointer);stage.addEventListener('pointercancel',endPointer);
+stage.addEventListener('wheel',function(e){e.preventDefault();dist*=e.deltaY>0?1.08:0.93;},{passive:false});
+if(typeof THREE==='undefined'||!THREE.GLTFLoader){setStatus('3D VIEWER FAILED TO LOAD');}
+else{initThree();}
+select(0);
+</script>
+</body>
+</html>
