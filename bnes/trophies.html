@@ -1,0 +1,151 @@
+<!doctype html>
+<!-- Blacknode BNES Trophies · lineage: Philip Black - Blackfeather, 16 Dec 2026.
+     Equip saves to localStorage bnx_loadout on this device. Public, anonymous, no account. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Trophies — BNES</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:ital,wght@0,700;0,800;1,800&family=Manrope:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#ff2e9a;--purple:#b26bff;--cyan:#00e5ff;--line:rgba(255,255,255,.14);--muted:#a8a8b8;
+--grad:linear-gradient(90deg,#ff2e9a,#b26bff,#00e5ff)}
+*{box-sizing:border-box}html,body{margin:0;background:#000;color:#fff;font-family:Manrope,system-ui,sans-serif}
+#wallpaper{position:fixed;inset:0;z-index:0;background-size:cover;background-position:50% 30%;opacity:.5}
+#wallpaper::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.55),#000 88%)}
+main{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:28px 16px calc(36px + env(safe-area-inset-bottom))}
+.mono{font-family:"JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;font-size:11px;color:var(--cyan)}
+h1{font-family:Sora,sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;font-size:clamp(38px,9vw,64px);line-height:.95;margin:8px 0}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{color:#ddddef;line-height:1.6;max-width:560px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
+.card{background:rgba(10,10,15,.88);border:1px solid var(--line);border-radius:20px;padding:16px}
+.card img.badge{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;border:1px solid var(--line)}
+.card img.wall{width:100%;aspect-ratio:9/16;max-height:420px;object-fit:cover;border-radius:14px;border:1px solid var(--line)}
+.card h2{font-family:Sora,sans-serif;font-style:italic;text-transform:uppercase;margin:12px 0 4px;font-size:20px}
+.card p{color:var(--muted);line-height:1.55;font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+button,a.btn{border:1px solid var(--line);background:#0b0b14;color:#fff;border-radius:999px;padding:11px 16px;font-weight:800;font-size:14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+button[aria-pressed="true"]{background:#fff;color:#000;border-color:#fff}
+#msg{color:#2ee6a8;font-weight:700;min-height:22px}
+nav.row{margin-top:22px}
+</style>
+</head>
+<body>
+<div id="wallpaper" aria-hidden="true"></div>
+<main>
+  <p class="mono">BNES · Season 01 — Genesis</p>
+  <h1><span class="grad">Trophies</span></h1>
+  <p class="lede">Equip a trophy, the feather wallpaper and your accessories. Everything saves on this device — Philip wears the feather fan and ring in the Hub.</p>
+  <p id="msg" role="status"></p>
+  <div class="grid">
+    <section class="card">
+      <img class="badge" data-b64="../assets/trophy-genesis.webp.b64" alt="Genesis trophy badge">
+      <h2>Genesis</h2><p>Season 01 — Genesis trophy.</p>
+      <div class="row"><button type="button" data-trophy="genesis" aria-pressed="false">Equip</button></div>
+    </section>
+    <section class="card">
+      <img class="badge" data-b64="../assets/trophy-philip.webp.b64" alt="Philip trophy badge">
+      <h2>Philip</h2><p>Philip Black — Blackfeather trophy.</p>
+      <div class="row"><button type="button" data-trophy="philip" aria-pressed="false">Equip</button></div>
+    </section>
+    <section class="card">
+      <img class="wall" data-b64="../assets/feather-wallpaper.webp.b64" alt="Feather wallpaper">
+      <h2>Feather Wallpaper</h2><p>Backdrop for your Profile and Codex stage.</p>
+      <div class="row"><button type="button" id="wallpaperBtn" aria-pressed="false">Equip wallpaper</button></div>
+    </section>
+    <section class="card">
+      <p class="mono">Accessories</p>
+      <h2>Feather fan &amp; ring</h2>
+      <p>Tips-up feathers and the big laser ring behind — Philip only, in the Hub. Your Codex character can wear them too.</p>
+      <p class="mono" style="color:#fff">Feathers</p>
+      <div class="row" role="group" aria-label="Feather count">
+        <button type="button" data-feathers="0" aria-pressed="false">0</button>
+        <button type="button" data-feathers="1" aria-pressed="false">1</button>
+        <button type="button" data-feathers="2" aria-pressed="false">2</button>
+        <button type="button" data-feathers="3" aria-pressed="false">3</button>
+      </div>
+      <div class="row"><button type="button" id="ringBtn" aria-pressed="false">Laser ring behind</button></div>
+    </section>
+  </div>
+  <nav class="row" aria-label="Blacknode">
+    <a class="btn" href="hub.html">Hub — Featherfoot / Philip</a>
+    <a class="btn" href="./">BNES home</a>
+    <a class="btn" href="../#/codex">Codex — Your Character</a>
+    <a class="btn" href="../#/catalog">Catalogue</a>
+    <a class="btn" href="../#/profiles/me">Profile</a>
+  </nav>
+</main>
+<script>
+(function(){
+  'use strict';
+  function loadout(){
+    var d={featherCount:1,ringBehind:false,trophy:null,wallpaper:false};
+    try{ var v=JSON.parse(localStorage.getItem('bnx_loadout')||'null');
+      if(v&&typeof v==='object'){
+        d.featherCount=Math.max(0,Math.min(3,Math.round(Number(v.featherCount!=null?v.featherCount:(v.feather?1:0)))||0));
+        d.ringBehind=!!v.ringBehind;
+        d.trophy=(v.trophy==='genesis'||v.trophy==='philip')?v.trophy:null;
+        d.wallpaper=!!v.wallpaper;
+      } }catch(e){}
+    return d;
+  }
+  function save(patch){
+    var d=loadout(); for(var k in patch) d[k]=patch[k];
+    try{ localStorage.setItem('bnx_loadout',JSON.stringify(d)); }catch(e){}
+    paint(); return d;
+  }
+  var msg=document.getElementById('msg');
+  function paint(){
+    var lo=loadout();
+    document.querySelectorAll('[data-trophy]').forEach(function(b){
+      var on=lo.trophy===b.getAttribute('data-trophy');
+      b.setAttribute('aria-pressed',String(on)); b.textContent=on?'Equipped':'Equip';
+    });
+    document.querySelectorAll('[data-feathers]').forEach(function(b){
+      b.setAttribute('aria-pressed',String(Number(b.getAttribute('data-feathers'))===lo.featherCount));
+    });
+    var ring=document.getElementById('ringBtn');
+    ring.setAttribute('aria-pressed',String(lo.ringBehind));
+    ring.textContent=lo.ringBehind?'Ring behind — on':'Laser ring behind';
+    var wall=document.getElementById('wallpaperBtn');
+    wall.setAttribute('aria-pressed',String(lo.wallpaper));
+    wall.textContent=lo.wallpaper?'Wallpaper equipped':'Equip wallpaper';
+  }
+  document.querySelectorAll('[data-trophy]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var id=b.getAttribute('data-trophy'), lo=loadout();
+      save({trophy:lo.trophy===id?null:id});
+      msg.textContent=loadout().trophy?('Equipped — saved on this device.'):'Trophy unequipped.';
+    });
+  });
+  document.querySelectorAll('[data-feathers]').forEach(function(b){
+    b.addEventListener('click',function(){
+      save({featherCount:Number(b.getAttribute('data-feathers'))});
+      msg.textContent='Feathers equipped — saved on this device. Philip wears them in the Hub.';
+    });
+  });
+  document.getElementById('ringBtn').addEventListener('click',function(){
+    save({ringBehind:!loadout().ringBehind});
+    msg.textContent='Ring '+(loadout().ringBehind?'equipped':'off')+' — saved on this device.';
+  });
+  document.getElementById('wallpaperBtn').addEventListener('click',function(){
+    save({wallpaper:!loadout().wallpaper});
+    msg.textContent='Wallpaper '+(loadout().wallpaper?'equipped':'off')+' — saved on this device.';
+  });
+  function b64img(path){ return fetch(path).then(function(r){ if(!r.ok) throw new Error(path+' '+r.status); return r.text(); })
+    .then(function(t){ return 'data:image/webp;base64,'+t.replace(/\s/g,''); }); }
+  document.querySelectorAll('img[data-b64]').forEach(function(img){
+    b64img(img.getAttribute('data-b64')).then(function(src){ img.src=src; }).catch(function(){ img.alt+=' (failed to load)'; });
+  });
+  b64img('../assets/feather-wallpaper.webp.b64').then(function(src){
+    document.getElementById('wallpaper').style.backgroundImage='url('+src+')';
+  }).catch(function(){});
+  paint();
+})();
+</script>
+</body>
+</html>
