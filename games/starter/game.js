@@ -231,14 +231,9 @@ var World={
     var bodyMat=new THREE.MeshStandardMaterial({color:CONFIG.colors.playerBody,roughness:0.32,metalness:0.25});
     var darkMat=new THREE.MeshStandardMaterial({color:CONFIG.colors.playerVisor,roughness:0.18,metalness:0.7});
     var accentMat=new THREE.MeshStandardMaterial({color:CONFIG.colors.playerAccent,emissive:CONFIG.colors.playerAccent,emissiveIntensity:0.5,roughness:0.35});
-    var whiteMat=new THREE.MeshStandardMaterial({color:0xf1f5f9,roughness:0.4,metalness:0.1});
 
     var torso=new THREE.Mesh(new THREE.CylinderGeometry(0.45,0.38,0.9,20),bodyMat);
     torso.position.y=0.78;torso.castShadow=true;this.player.add(torso);
-    var belly=new THREE.Mesh(new THREE.SphereGeometry(0.4,20,16),whiteMat);
-    belly.scale.set(0.82,1.05,0.55);belly.position.set(0,0.76,0.2);this.player.add(belly);
-    var chestLight=new THREE.Mesh(new THREE.SphereGeometry(0.11,12,12),accentMat);
-    chestLight.position.set(0,0.94,0.44);this.player.add(chestLight);
 
     var head=new THREE.Mesh(new THREE.SphereGeometry(0.44,24,20),bodyMat);
     head.position.y=1.36;head.castShadow=true;this.player.add(head);
