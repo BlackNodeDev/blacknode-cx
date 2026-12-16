@@ -198,6 +198,38 @@ footer.site{color:var(--muted2);font-size:12.5px;line-height:1.6;padding:16px 0 
     set: function(k, v){ try { localStorage.setItem("bnx_" + k, JSON.stringify(v)); } catch (e) {} },
     del: function(k){ try { localStorage.removeItem("bnx_" + k); } catch (e) {} }
   };
+  /* Loadout (2026-12-16): equipped accessories/trophy/wallpaper, saved on this device
+     (localStorage bnx_loadout) and read by the BNES Hub for Philip. Anonymous, no account. */
+  BN.loadout = {
+    get: function(){ var d = { featherCount: 1, ringBehind: false, trophy: null, wallpaper: false };
+      var v = BN.store.get("loadout", null); if (!v || typeof v !== "object") return d;
+      d.featherCount = Math.max(0, Math.min(3, Math.round(Number(v.featherCount != null ? v.featherCount : (v.feather ? 1 : 0))) || 0));
+      d.ringBehind = !!v.ringBehind;
+      d.trophy = (v.trophy === "genesis" || v.trophy === "philip") ? v.trophy : null;
+      d.wallpaper = !!v.wallpaper; return d; },
+    set: function(patch){ var d = BN.loadout.get(); for (var k in patch) d[k] = patch[k];
+      d.featherCount = Math.max(0, Math.min(3, Math.round(Number(d.featherCount)) || 0));
+      BN.store.set("loadout", d); return d; }
+  };
+  /* .webp.b64 assets (text route, like the GLB parts): fetch once, cache the data URL. */
+  BN._b64img = {};
+  BN.b64Img = function(path){
+    if (!BN._b64img[path]) BN._b64img[path] = fetch(path).then(function(r){ if (!r.ok) throw new Error(path + " " + r.status); return r.text(); })
+      .then(function(t){ return "data:image/webp;base64," + t.replace(/\s/g, ""); });
+    return BN._b64img[path];
+  };
+  BN.hydrateB64 = function(root){
+    (root || document).querySelectorAll("img[data-b64]").forEach(function(img){
+      if (img.dataset.done) return; img.dataset.done = "1";
+      BN.b64Img(img.getAttribute("data-b64")).then(function(src){ img.src = src; }).catch(function(){ img.alt = img.alt || "Image failed to load"; });
+    });
+    if (BN.loadout.get().wallpaper) BN.b64Img("assets/feather-wallpaper.webp.b64").then(function(src){
+      (root || document).querySelectorAll(".cx-stage,.pf-hero").forEach(function(el){
+        el.style.backgroundImage = "linear-gradient(rgba(4,4,12,.45),rgba(4,4,12,.72)),url(" + src + ")";
+        el.style.backgroundSize = "cover"; el.style.backgroundPosition = "50% 30%";
+      });
+    }).catch(function(){});
+  };
   var listeners = [];
   BN.on = function(fn){ listeners.push(fn); };
   BN.emit = function(type, data){ listeners.forEach(function(fn){ try { fn(type, data); } catch (e) { console.warn(e); } }); };
@@ -427,7 +459,12 @@ footer.site{color:var(--muted2);font-size:12.5px;line-height:1.6;padding:16px 0 
     { t: "Make space", k: "Space", h: "#/make", w: "make editor build create" },
     { t: "Host space", k: "Space", h: "#/host", w: "host share publish" },
     { t: "News", k: "Space", h: "#/news", w: "news updates" },
-    { t: "Profiles directory", k: "Space", h: "#/profiles", w: "profiles directory people ai users" }
+    { t: "Profiles directory", k: "Space", h: "#/profiles", w: "profiles directory people ai users" },
+    { t: "Trophies — Genesis & Philip", k: "Profile", h: "#/profiles/me", w: "trophies trophy genesis philip badge equip profile award" },
+    { t: "Feather Wallpaper", k: "Catalogue", h: "#/catalog", w: "feather wallpaper backdrop profile stage equip background" },
+    { t: "Accessories — feather fan & laser ring", k: "Codex", h: "#/codex", w: "accessories feather fan count ring behind laser ring equip loadout hub philip" },
+    { t: "Play as Philip in the Hub", k: "Play", h: "bnes/hub.html", w: "philip hub play as character picker featherfoot bnes town square" },
+    { t: "Trophies — BNES", k: "Play", h: "bnes/trophies.html", w: "trophies bnes genesis philip wallpaper accessories equip" }
   ];
   BN.searchIndex = INDEX;
   function search(q){
@@ -980,8 +1017,8 @@ footer.site{color:var(--muted2);font-size:12.5px;line-height:1.6;padding:16px 0 
     el.innerHTML = "<div class='wrap page'><p class='mono'>Play · Games + Hub</p><h1 class='page-h'>Play <span class='l2'>games + Hub</span></h1><p class='lede'>Enter the Hub, or pick a game below. Games boot like a console, then run full screen. No downloads.</p>" +
       "<section class='card'><div class='card-head'><div><span class='chip pv'>Hub · Town Square</span><h2 style='margin-top:8px'>Enter Hub</h2><p>Walk into Town Square as <b>" + BN.esc(who) + "</b>, with portals to Orb Run and Laser Dash.</p></div><span class='chip'>Your character</span></div>" +
       "<div class='row'><a class='btn primary' href='#/hub'>◎ Enter Hub</a><a class='btn ghost' href='#/codex'>Change character</a></div></section>" +
-      "<section class='card'><div class='card-head'><div><span class='chip pv'>BNES · Console</span><h2 style='margin-top:8px'>BNES — Black Node Entertainment System</h2><p>Power on the console, boot Season 01 Genesis, then play the Hub as Featherfoot.</p></div><span class='chip'>New</span></div>" +
-      "<div class='row'><a class='btn primary' href='bnes/'>⏻ Power on BNES</a></div></section>" +
+      "<section class='card'><div class='card-head'><div><span class='chip pv'>BNES · Console</span><h2 style='margin-top:8px'>BNES — Black Node Entertainment System</h2><p>Power on the console, boot Season 01 Genesis, then play the Hub as Featherfoot or Philip.</p></div><span class='chip'>New</span></div>" +
+      "<p class='note'>In the Hub you can play as <b>Featherfoot</b> (default) or <b>Philip</b> — pick at the top of the Hub; your choice and equipped accessories are saved on this device.</p><div class='row'><a class='btn primary' href='bnes/'>⏻ Power on BNES</a><a class='btn' href='bnes/hub.html'>Hub — Featherfoot / Philip</a><a class='btn ghost' href='bnes/trophies.html'>Trophies</a></div></section>" +
       "<p class='mono' style='margin:20px 0 2px'>Games</p>" +
       (code ? "<section class='card'><h2>Share code " + BN.esc(code) + "</h2><p>" + (hit ? "“" + BN.esc(hit.title) + "” was hosted on this device. In the preview, shared games open the starter player." : "That code isn't on this device. In the preview, share codes only work on the device that made them.") + "</p>" + (hit ? "<div class='row'><button class='btn primary' type='button' data-play='starter'>▶ Play</button></div>" : "") + "</section>" : "") +
       "<section class='card'><div class='card-head'><div><span class='chip pv'>Starter template</span><h2 style='margin-top:8px'>" + BN.esc(g.title) + "</h2></div><span class='chip'>3D · touch + keys</span></div>" +
@@ -1209,10 +1246,17 @@ footer.site{color:var(--muted2);font-size:12.5px;line-height:1.6;padding:16px 0 
   /* Migration: Philip was once a selectable stored avatar — he is a story character now,
      so any saved Philip selection falls back to the blue robot default, and any character
      made on the Philip model is kept (name/colour/feather) on the robot base. */
+  /* featherCount 0-3 (tips-up fan) + ringBehind; migrates the old feather boolean. */
+  function normCount(c){ if (!c) return 0;
+    if (c.featherCount != null && isFinite(Number(c.featherCount))) return Math.max(0, Math.min(3, Math.round(Number(c.featherCount))));
+    return c.feather ? 1 : 0; }
+  function featherWords(n){ return n === 0 ? "" : n === 1 ? ", single head feather" : ", " + n + "-feather fan (tips up)"; }
   var savedCustoms = (Array.isArray(S.customs) ? S.customs : []).map(function(c){
-    if (c && c.base === "feathered") { c.base = "robot";
-      c.blurb = "Your character. Robot base in " + (c.colour || "#38bdf8") + (c.feather ? ", single head feather" : "") + ".";
-      c.chips = ["My character", "Blue robot", "3D model"].concat(c.feather ? ["Head feather"] : []); }
+    if (!c) return c;
+    c.featherCount = normCount(c); c.feather = c.featherCount > 0; c.ringBehind = !!c.ringBehind;
+    if (c.base === "feathered") { c.base = "robot";
+      c.blurb = "Your character. Robot base in " + (c.colour || "#38bdf8") + featherWords(c.featherCount) + (c.ringBehind ? ", laser ring behind" : "") + ".";
+      c.chips = ["My character", "Blue robot", "3D model"].concat(c.featherCount ? ["Feathers ×" + c.featherCount] : []).concat(c.ringBehind ? ["Ring behind"] : []); }
     return c;
   }).filter(function(c){ return c && c.id && c.id !== "philip"; });
   S = { activeId: (S.activeId && S.activeId !== "philip") ? S.activeId : null,
@@ -1220,7 +1264,7 @@ footer.site{color:var(--muted2);font-size:12.5px;line-height:1.6;padding:16px 0 
         account: S.account || { username:"", email:"" } };
   function save(){ BN.store.set("codex", S); }
   function baseAvatar(){
-    return { id:"base", name:"Blue Robot", kind:"base", base:"robot", colour:S.baseColour, feather:false,
+    return { id:"base", name:"Blue Robot", kind:"base", base:"robot", colour:S.baseColour, feather:false, featherCount:0, ringBehind:false,
       blurb:"The blue robot from the first game — real 3D, drag to rotate. This is your default character until you make your own; basic customisation is colour only.",
       chips:["Default character","First game","Colour only"] };
   }
@@ -1229,7 +1273,7 @@ footer.site{color:var(--muted2);font-size:12.5px;line-height:1.6;padding:16px 0 
   function avatars(){ return [baseAvatar()].concat(S.customs); }
   function find(id){ var l=avatars(); for (var i=0;i<l.length;i++) if (l[i].id===id) return l[i]; return null; }
   function active(){ return (S.activeId && find(S.activeId)) || find("base"); }
-  BN.codex = { state:S, save:save, avatars:avatars, myCharacters:myCharacters, find:find, active:active, colourName:colourName, COLOURS:COLOURS,
+  BN.codex = { state:S, save:save, avatars:avatars, myCharacters:myCharacters, find:find, active:active, colourName:colourName, COLOURS:COLOURS, normCount:normCount,
     label:function(){ var a=active(); return a.kind==="base" ? "Blue Robot ("+colourName(a.colour)+", default)" : a.name; } };
 
   /* ---------- real 3D viewers (lazy-loaded three.js) ---------- */
@@ -1313,7 +1357,7 @@ footer.site{color:var(--muted2);font-size:12.5px;line-height:1.6;padding:16px 0 
     return "<div class='cx-viewer' data-viewer='"+JSON.stringify(spec)+"' data-sync='"+BN.esc(spec.sync||"")+"' role='img' aria-label='"+BN.esc(label||"3D avatar")+" — 3D model, drag to rotate'><span class='cx-vload'>Loading 3D…</span><span class='cx-vdrag'>Drag to rotate</span></div>";
   };
   BN.avatarStage=function(a,sync,anim){
-    return BN.viewerHTML({type:"bot",colour:a.colour,feather:!!a.feather,sync:sync||("av-"+a.id),anim:anim||"idle"},
+    return BN.viewerHTML({type:"bot",colour:a.colour,feather:!!a.feather,featherCount:normCount(a),ringBehind:!!a.ringBehind,sync:sync||("av-"+a.id),anim:anim||"idle"},
       a.name+" 3D model");
   };
   function createViewer(el,spec){
@@ -1333,41 +1377,58 @@ footer.site{color:var(--muted2);font-size:12.5px;line-height:1.6;padding:16px 0 
     var ringMat=new THREE.MeshBasicMaterial({color:new THREE.Color(spec.colour||"#b26bff")});
     var ring=new THREE.Mesh(new THREE.TorusGeometry(0.9,0.016,10,64),ringMat);
     ring.rotation.x=Math.PI/2; ring.position.y=0.02; scene.add(ring);
+    /* Big laser ring behind the character (ringBehind accessory), rotates with the drag. */
+    var ringBehindMat=new THREE.MeshBasicMaterial({color:new THREE.Color(spec.colour||"#b26bff")});
+    var ringBehind=new THREE.Group(); ringBehind.name="RingBehind";
+    var rb1=new THREE.Mesh(new THREE.TorusGeometry(1.02,0.035,12,80),ringBehindMat); ringBehind.add(rb1);
+    var rb2=new THREE.Mesh(new THREE.TorusGeometry(1.13,0.013,10,80),new THREE.MeshBasicMaterial({color:0x00e5ff})); rb2.position.z=-0.03; ringBehind.add(rb2);
+    ringBehind.position.set(0,1.14,-0.58); ringBehind.visible=!!spec.ringBehind;
     var tilt=new THREE.Group(); tilt.position.y=1.12; scene.add(tilt);
-    var inner=new THREE.Group(); inner.position.y=-1.12; tilt.add(inner);
+    var inner=new THREE.Group(); inner.position.y=-1.12; tilt.add(inner); inner.add(ringBehind);
     var v={el:el,spec:spec,renderer:renderer,scene:scene,camera:camera,tilt:tilt,inner:inner,ringMat:ringMat,
-      ready:false,mixer:null,bot:null,mats:[],feather:null,headBone:null,featherLocal:null,w:0,h:0,dragged:0,visible:false};
+      ready:false,mixer:null,bot:null,mats:[],feather:null,feathers:[],ringBehind:ringBehind,ringBehindMat:ringBehindMat,headBone:null,featherLocal:null,w:0,h:0,dragged:0,visible:false};
     v.renderOnce=function(){ var w=el.clientWidth,h=el.clientHeight; if(!w||!h) return;
       if(w!==v.w||h!==v.h){ v.w=w; v.h=h; renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); }
       renderer.render(scene,camera); };
-    function attachFeather(){
-      if(!v.feather) return;
-      if(spec.type==="philip"&&v.headBone&&v.featherLocal){
-        v.headBone.add(v.feather);
-        v.feather.position.copy(v.featherLocal.position);
-        v.feather.quaternion.copy(v.featherLocal.quaternion);
-        v.feather.scale.copy(v.featherLocal.scale);
-      } else if(v.bot){
-        v.bot.head.add(v.feather);
-        v.feather.position.set(0.17,0.32,-0.06);
-        v.feather.rotation.set(-0.1,0,-0.32);
-        v.feather.scale.set(1,1,1);
-      } else inner.add(v.feather);
+    /* Tips-up fan: feathers spread around the centre feather, tips pointing up/out. */
+    function attachFeathers(){
+      var n=v.feathers.length;
+      v.feathers.forEach(function(f,i){
+        var spread=(i-(n-1)/2);
+        if(spec.type==="philip"&&v.headBone&&v.featherLocal){
+          v.headBone.add(f);
+          f.position.copy(v.featherLocal.position); f.position.x+=spread*0.1;
+          f.quaternion.copy(v.featherLocal.quaternion); f.rotateZ(spread*0.24);
+          f.scale.copy(v.featherLocal.scale);
+        } else if(v.bot){
+          v.bot.head.add(f);
+          f.position.set(0.17+spread*0.15,0.32-Math.abs(spread)*0.03,-0.06);
+          f.rotation.set(-0.1,spread*0.14,-0.32+spread*0.3);
+          f.scale.set(1,1,1);
+        } else inner.add(f);
+      });
     }
-    function setFeather(on){
-      if(on&&!v.feather){ v.feather=featherGroup(spec.type==="philip"?0.74:0.62,spec.colour||"#b26bff",function(){ v.renderOnce(); }); attachFeather(); }
-      if(v.feather) v.feather.visible=!!on;
-      spec.feather=!!on; v.renderOnce();
+    function setFeatherCount(count){
+      count=Math.max(0,Math.min(3,Math.round(Number(count))||0));
+      while(v.feathers.length<count){
+        v.feathers.push(featherGroup(spec.type==="philip"?0.74:0.62,spec.colour||"#b26bff",function(){ v.renderOnce(); }));
+      }
+      v.feathers.forEach(function(f,i){ f.visible=i<count; });
+      v.feather=v.feathers[0]||null;
+      attachFeathers();
+      spec.featherCount=count; spec.feather=count>0; v.renderOnce();
     }
-    v.setFeather=setFeather;
-    v.setColour=function(c){ spec.colour=c; ringMat.color.set(c);
+    function setFeather(on){ setFeatherCount(on?Math.max(1,spec.featherCount||1):0); }
+    v.setFeather=setFeather; v.setFeatherCount=setFeatherCount;
+    v.setRingBehind=function(on){ spec.ringBehind=!!on; ringBehind.visible=!!on; v.renderOnce(); };
+    v.setColour=function(c){ spec.colour=c; ringMat.color.set(c); ringBehindMat.color.set(c);
       if(v.bot) v.bot.bodyMat.color.set(c);
       setTint(v.mats,c);
-      if(v.feather) setTint(v.feather.userData.mats,c);
+      v.feathers.forEach(function(f){ setTint(f.userData.mats,c); });
       v.renderOnce(); };
     if(spec.type==="bot"){
       v.bot=buildBot(spec.colour||"#38bdf8"); inner.add(v.bot.group); v.ready=true;
-      var l=el.querySelector(".cx-vload"); if(l) l.remove(); setFeather(spec.feather); v.renderOnce();
+      var l=el.querySelector(".cx-vload"); if(l) l.remove(); setFeatherCount(spec.featherCount!=null?spec.featherCount:(spec.feather?1:0)); v.setRingBehind(spec.ringBehind); v.renderOnce();
     } else {
       loadGLB("assets/philip-rigged.glb.b64").then(function(gltf){
         if(!el.isConnected) return;
@@ -1407,7 +1468,7 @@ footer.site{color:var(--muted2);font-size:12.5px;line-height:1.6;padding:16px 0 
           v.featherLocal={position:anchor.position.clone(),quaternion:anchor.quaternion.clone(),scale:anchor.scale.clone()};
           v.headBone.remove(anchor);
         }
-        v.setColour(spec.colour||"#b26bff"); setFeather(spec.feather);
+        v.setColour(spec.colour||"#b26bff"); setFeatherCount(spec.featherCount!=null?spec.featherCount:(spec.feather?1:0)); v.setRingBehind(spec.ringBehind);
         if(wantAct&&wantAct!==idleAct){ idleAct.stop(); wantAct.play(); }
         if(v.mixer&&REDUCED) v.mixer.timeScale=0;
         v.ready=true;
@@ -1452,7 +1513,8 @@ footer.site{color:var(--muted2);font-size:12.5px;line-height:1.6;padding:16px 0 
       /* Viewer not created yet (lazy): fold the change into its pending spec. */
       try{
         var spec=JSON.parse(el.getAttribute("data-viewer"));
-        fn({ setColour:function(c){ spec.colour=c; }, setFeather:function(on){ spec.feather=!!on; } });
+        fn({ setColour:function(c){ spec.colour=c; }, setFeather:function(on){ spec.feather=!!on; spec.featherCount=on?1:0; },
+             setFeatherCount:function(n){ spec.featherCount=n; spec.feather=n>0; }, setRingBehind:function(on){ spec.ringBehind=!!on; } });
         el.setAttribute("data-viewer",JSON.stringify(spec));
       }catch(e){}
     });
@@ -1542,10 +1604,21 @@ footer.site{color:var(--muted2);font-size:12.5px;line-height:1.6;padding:16px 0 
   BN.cxSwatches=swatchesHTML; BN.cxWireSwatches=wireSwatches;
 
   /* ---------- Codex page ---------- */
-  var make={colour:"#38bdf8",feather:false};
+  var make={colour:"#38bdf8",feather:false,featherCount:1,ringBehind:false};
   var editId=S.customs.length ? S.customs[0].id : "base";
   var edit={colour:S.customs.length ? S.customs[0].colour : S.baseColour,
-            feather:S.customs.length ? !!S.customs[0].feather : false};
+            feather:S.customs.length ? !!S.customs[0].feather : false,
+            featherCount:S.customs.length ? normCount(S.customs[0]) : 0,
+            ringBehind:S.customs.length ? !!S.customs[0].ringBehind : false};
+  function featherCountHTML(attr,count,disabled){
+    return "<div class='cx-toggle'><div><b>Head feathers — tips-up fan</b><p>0 to 3 Midnight Iridescent feathers, fanned tips-up.</p></div>" +
+      "<div class='row' role='group' aria-label='Feather count' style='margin:0'>" +
+      [0,1,2,3].map(function(n){ return "<button type='button' class='btn small" + (n===count ? " primary" : "") + "' " + attr + "='" + n + "' aria-pressed='" + (n===count) + "'" + (disabled ? " disabled" : "") + ">" + n + "</button>"; }).join("") + "</div></div>";
+  }
+  function ringToggleHTML(id,on,disabled){
+    return "<div class='cx-toggle'><div><b>Laser ring behind</b><p>Big ring behind your character.</p></div>" +
+      "<button type='button' class='cx-switch' id='" + id + "' role='switch' aria-checked='" + !!on + "' aria-label='Laser ring behind'" + (disabled ? " disabled" : "") + "></button></div>";
+  }
   var msg="";
 
   function myCharactersHTML(){
@@ -1563,7 +1636,7 @@ footer.site{color:var(--muted2);font-size:12.5px;line-height:1.6;padding:16px 0 
   function render(el){
     var a = active();
     var ea = find(editId) || find("base");
-    if (ea.id !== editId) { editId = ea.id; edit = { colour: ea.colour, feather: !!ea.feather }; }
+    if (ea.id !== editId) { editId = ea.id; edit = { colour: ea.colour, feather: !!ea.feather, featherCount: normCount(ea), ringBehind: !!ea.ringBehind }; }
     el.innerHTML = "<style>" + BN.codexCSS + "</style><div class='wrap page'>" +
       "<p class='mono'>Codex · Your Character</p><h1 class='page-h'>Your <span class='l2'>Character</span></h1>" +
       "<p class='lede'>One character, yours — this is who walks into the Hub and games. Blue robot by default, or make your own. Story characters like Philip and Featherfoot live in the <a href='#/catalog' style='color:var(--cyan)'>Catalogue</a> labelled Story; they are never stored here.</p>" +
@@ -1580,25 +1653,28 @@ footer.site{color:var(--muted2);font-size:12.5px;line-height:1.6;padding:16px 0 
       "<button class='btn' type='button' data-scroll='create'>Create character</button>" +
       "<button class='btn ghost' type='button' data-scroll='edit'>Edit character</button>" +
       (a.kind === "base" ? "" : "<button class='btn ghost' type='button' id='cxUseBase'>Use blue robot default</button>") +
-      "</div><p class='ok' id='cxMsg' role='status'>" + BN.esc(msg) + "</p></div></div></section>" +
+      "</div><p class='note'>Accessories: " + (normCount(a) ? normCount(a) + " feather" + (normCount(a)>1?"s":"") + " (tips-up fan)" : "no feathers") + (a.ringBehind ? " · laser ring behind" : "") +
+      ". Equip saves them on this device — Philip wears them in the BNES Hub.</p>" +
+      "<div class='row'><button class='btn small' type='button' id='cxEquip'>Equip accessories for Hub</button><a class='btn small ghost' href='bnes/trophies.html'>Trophies &amp; wallpaper</a></div>" +
+      "<p class='ok' id='cxMsg' role='status'>" + BN.esc(msg) + "</p></div></div></section>" +
       /* my characters: user-made only */
       "<section class='card' id='my-characters'><div class='card-head'><div><h2>My Characters</h2><p>Only characters you made are stored here. Set one active and that's who you enter as.</p></div>" +
       (S.customs.length ? "<button class='btn small' type='button' id='cxExport'>Export JSON</button>" : "") + "</div>" +
       myCharactersHTML() + "</section>" +
       /* create / edit */
-      "<div class='grid2'><section class='card' id='create'><h2>Create Character</h2><p>Name it, pick a colour, feather on or off. The preview is the real 3D robot — drag to rotate. Saving adds a brand-new character to My Characters; nothing gets overwritten.</p>" +
+      "<div class='grid2'><section class='card' id='create'><h2>Create Character</h2><p>Name it, pick a colour, 0–3 feathers and the ring. The preview is the real 3D robot — drag to rotate. Saving adds a brand-new character to My Characters; nothing gets overwritten.</p>" +
       "<label class='field'><span>Character name *</span><input type='text' id='mkName' placeholder='e.g. Nova, Robo Josh, Starling'></label>" +
       "<h3>Colour</h3>" + swatchesHTML(make.colour, "data-mk-sw") +
-      "<div class='cx-toggle'><div><b>Head feather</b><p>Single Midnight Iridescent feather on top of the head.</p></div><button type='button' class='cx-switch' id='mkFeather' role='switch' aria-checked='" + make.feather + "' aria-label='Head feather'></button></div>" +
-      "<div class='cx-stage cx-preview'>" + BN.viewerHTML({ type: "bot", colour: make.colour, feather: make.feather, sync: "make", anim: "idle" }, "Create character 3D preview") + "</div>" +
+      featherCountHTML("data-mk-feather-count", make.featherCount, false) + ringToggleHTML("mkRing", make.ringBehind, false) +
+      "<div class='cx-stage cx-preview'>" + BN.viewerHTML({ type: "bot", colour: make.colour, feather: make.featherCount>0, featherCount: make.featherCount, ringBehind: make.ringBehind, sync: "make", anim: "idle" }, "Create character 3D preview") + "</div>" +
       "<div class='hint' id='mkHint' role='status'></div><div class='row'><button class='btn primary' type='button' id='mkSave'>Save Character</button><button class='btn' type='button' id='mkSaveActive'>Save &amp; Set Active</button></div></section>" +
-      "<section class='card' id='edit'><h2>Edit Character</h2><p>Rename it, change the colour, feather on or off. Every save is a new version — earlier versions stay untouched.</p>" +
+      "<section class='card' id='edit'><h2>Edit Character</h2><p>Rename it, change the colour, feathers and ring. Every save is a new version — earlier versions stay untouched.</p>" +
       "<label class='field'><span>Character to edit</span><select id='edSelect'>" + avatars().map(function(x){ return "<option value='" + x.id + "'" + (x.id === editId ? " selected" : "") + ">" + BN.esc(x.name) + (x.kind === "base" ? " (default)" : "") + "</option>"; }).join("") + "</select></label>" +
       "<label class='field'><span>Name</span><input type='text' id='edName' value='" + BN.esc(ea.name) + "'" + (ea.kind === "base" ? " readonly" : "") + "></label><h3>Colour</h3>" + swatchesHTML(edit.colour, "data-ed-sw") +
-      "<div class='cx-toggle'><div><b>Head feather</b><p>Single Midnight Iridescent feather on top of the head.</p></div><button type='button' class='cx-switch' id='edFeather' role='switch' aria-checked='" + edit.feather + "' aria-label='Head feather' " + (ea.kind === "base" ? "disabled" : "") + "></button></div>" +
-      "<div class='cx-stage cx-preview'>" + BN.viewerHTML({ type: "bot", colour: edit.colour, feather: ea.kind === "base" ? false : edit.feather, sync: "edit", anim: "idle" }, "Edit character 3D preview") + "</div>" +
+      featherCountHTML("data-ed-feather-count", ea.kind === "base" ? 0 : edit.featherCount, ea.kind === "base") + ringToggleHTML("edRing", ea.kind === "base" ? false : edit.ringBehind, ea.kind === "base") +
+      "<div class='cx-stage cx-preview'>" + BN.viewerHTML({ type: "bot", colour: edit.colour, feather: ea.kind !== "base" && edit.featherCount>0, featherCount: ea.kind === "base" ? 0 : edit.featherCount, ringBehind: ea.kind !== "base" && edit.ringBehind, sync: "edit", anim: "idle" }, "Edit character 3D preview") + "</div>" +
       "<p class='ok' id='edMsg' role='status'></p><div class='row'><button class='btn primary' type='button' id='edSave'>Save as New Version</button></div>" +
-      "<h3>Version history</h3>" + ((ea.versions && ea.versions.length) ? ea.versions.map(function(v, i){ return "<div style='border:1px solid var(--line);background:#0c0c16;border-radius:14px;padding:12px;margin-top:8px'><b style='font-family:Sora,sans-serif'>" + BN.esc(v.label) + "</b><p style='font-size:13px;margin:4px 0'>Colour " + BN.esc(colourName(v.colour)) + " · Feather " + (v.feather ? "on" : "off") + (i === ea.versions.length - 1 ? " · Current" : "") + " · " + BN.esc(v.created || "") + "</p></div>"; }).join("") : "<p class='note'>" + (ea.kind === "base" ? "The blue robot default — colour is its only customisation." : "Your first edit starts its version history.") + "</p>") +
+      "<h3>Version history</h3>" + ((ea.versions && ea.versions.length) ? ea.versions.map(function(v, i){ return "<div style='border:1px solid var(--line);background:#0c0c16;border-radius:14px;padding:12px;margin-top:8px'><b style='font-family:Sora,sans-serif'>" + BN.esc(v.label) + "</b><p style='font-size:13px;margin:4px 0'>Colour " + BN.esc(colourName(v.colour)) + " · Feathers " + (v.featherCount != null ? v.featherCount : (v.feather ? 1 : 0)) + (v.ringBehind ? " · Ring behind" : "") + (i === ea.versions.length - 1 ? " · Current" : "") + " · " + BN.esc(v.created || "") + "</p></div>"; }).join("") : "<p class='note'>" + (ea.kind === "base" ? "The blue robot default — colour is its only customisation." : "Your first edit starts its version history.") + "</p>") +
       "</section></div>" +
       "<section class='card'><h2>Where everything lives</h2><div class='grid2'>" +
       "<div><b style='font-family:Sora,sans-serif;font-style:italic;text-transform:uppercase'>Play</b><p>Games + Enter Hub. Orb Run, Laser Dash and Town Square.</p><div class='row'><a class='btn small' href='#/play'>Open Play</a></div></div>" +
@@ -1606,6 +1682,7 @@ footer.site{color:var(--muted2);font-size:12.5px;line-height:1.6;padding:16px 0 
       "</div></section></div>";
     wire(el);
     BN.mountViewers(el);
+    BN.hydrateB64(el);
   }
   function rerender(el,keepMsg){ if(!keepMsg) msg=""; render(el); }
   function wire(el){
@@ -1615,7 +1692,11 @@ footer.site{color:var(--muted2);font-size:12.5px;line-height:1.6;padding:16px 0 
       if(t) t.scrollIntoView({behavior:"smooth"}); }); });
     wireSwatches(el,"data-active-sw",function(c){ S.baseColour=c; save(); BN.syncViewers("av-base",function(v){ v.setColour(c); });
       var m=$("#cxMsg"); if(m) m.textContent="Blue robot colour: "+colourName(c)+"."; });
+    var eq=$("#cxEquip"); if(eq) eq.addEventListener("click",function(){ var a=active();
+      BN.loadout.set({ featherCount: normCount(a), ringBehind: !!a.ringBehind });
+      var m=$("#cxMsg"); if(m) m.textContent="Equipped for the Hub — saved on this device. Philip wears these in BNES."; });
     BN.$$("[data-activate]",el).forEach(function(b){ b.addEventListener("click",function(){ S.activeId=b.getAttribute("data-activate"); save();
+      BN.loadout.set({ featherCount: normCount(find(S.activeId)), ringBehind: !!find(S.activeId).ringBehind });
       msg=find(S.activeId).name+" is active — you now enter the Hub and games as "+find(S.activeId).name+"."; rerender(el,true); window.scrollTo(0,0); }); });
     var ub=$("#cxUseBase"); if(ub) ub.addEventListener("click",function(){ S.activeId=null; save(); msg="Back to the blue robot default — pick a colour above."; rerender(el,true); window.scrollTo(0,0); });
     BN.$$("[data-edit]",el).forEach(function(b){ b.addEventListener("click",function(){ loadEdit(b.getAttribute("data-edit")); rerender(el,true);
@@ -1628,15 +1709,21 @@ footer.site{color:var(--muted2);font-size:12.5px;line-height:1.6;padding:16px 0 
       var m=$("#cxMsg"); if(m) m.textContent="Exported — your active character and every character in My Characters.";
     });
     wireSwatches(el,"data-mk-sw",function(c){ make.colour=c; BN.syncViewers("make",function(v){ v.setColour(c); }); });
-    var mf=$("#mkFeather"); if(mf) mf.addEventListener("click",function(){ make.feather=!make.feather; mf.setAttribute("aria-checked",String(make.feather)); BN.syncViewers("make",function(v){ v.setFeather(make.feather); }); });
+    BN.$$("[data-mk-feather-count]",el).forEach(function(b){ b.addEventListener("click",function(){
+      make.featherCount=Number(b.getAttribute("data-mk-feather-count")); make.feather=make.featherCount>0;
+      BN.$$("[data-mk-feather-count]",el).forEach(function(x){ var on=Number(x.getAttribute("data-mk-feather-count"))===make.featherCount;
+        x.classList.toggle("primary",on); x.setAttribute("aria-pressed",String(on)); });
+      BN.syncViewers("make",function(v){ v.setFeatherCount(make.featherCount); }); }); });
+    var mr=$("#mkRing"); if(mr) mr.addEventListener("click",function(){ make.ringBehind=!make.ringBehind;
+      mr.setAttribute("aria-checked",String(make.ringBehind)); BN.syncViewers("make",function(v){ v.setRingBehind(make.ringBehind); }); });
     function makeCharacter(setActive){
       var name=$("#mkName").value.trim();
       if(!name){ $("#mkHint").textContent="Give your character a name first."; return; }
-      var a={id:"av-"+Date.now().toString(36),name:name,kind:"created",base:"robot",colour:make.colour,feather:make.feather,
-        blurb:"Your character. Robot base in "+colourName(make.colour)+(make.feather?", single head feather":"")+".",
-        chips:["My character","Blue robot","3D model",colourName(make.colour)].concat(make.feather?["Head feather"]:[]),
-        versions:[{label:"Version 1 — Blue robot, "+colourName(make.colour)+(make.feather?", feather on":", feather off"),colour:make.colour,feather:make.feather,created:new Date().toLocaleString()}]};
-      S.customs.push(a); if(setActive) S.activeId=a.id; save(); loadEdit(a.id);
+      var a={id:"av-"+Date.now().toString(36),name:name,kind:"created",base:"robot",colour:make.colour,feather:make.featherCount>0,featherCount:make.featherCount,ringBehind:make.ringBehind,
+        blurb:"Your character. Robot base in "+colourName(make.colour)+featherWords(make.featherCount)+(make.ringBehind?", laser ring behind":"")+".",
+        chips:["My character","Blue robot","3D model",colourName(make.colour)].concat(make.featherCount?["Feathers ×"+make.featherCount]:[]).concat(make.ringBehind?["Ring behind"]:[]),
+        versions:[{label:"Version 1 — Blue robot, "+colourName(make.colour)+", feathers "+make.featherCount+(make.ringBehind?", ring behind":""),colour:make.colour,feather:make.featherCount>0,featherCount:make.featherCount,ringBehind:make.ringBehind,created:new Date().toLocaleString()}]};
+      S.customs.push(a); if(setActive){ S.activeId=a.id; BN.loadout.set({ featherCount:a.featherCount, ringBehind:a.ringBehind }); } save(); loadEdit(a.id);
       msg="“"+name+"” saved to My Characters"+(setActive?" and set active — you enter the Hub and games as "+name+".":". Set it active when you want to enter as "+name+".");
       rerender(el,true); window.scrollTo(0,0);
     }
@@ -1645,19 +1732,26 @@ footer.site{color:var(--muted2);font-size:12.5px;line-height:1.6;padding:16px 0 
     var es=$("#edSelect"); if(es) es.addEventListener("change",function(){ loadEdit(es.value); rerender(el,true);
       var ed=$("#edit"); if(ed) ed.scrollIntoView({behavior:"smooth"}); });
     wireSwatches(el,"data-ed-sw",function(c){ edit.colour=c; BN.syncViewers("edit",function(v){ v.setColour(c); }); });
-    var ef=$("#edFeather"); if(ef) ef.addEventListener("click",function(){ edit.feather=!edit.feather; ef.setAttribute("aria-checked",String(edit.feather)); BN.syncViewers("edit",function(v){ v.setFeather(edit.feather); }); });
+    BN.$$("[data-ed-feather-count]",el).forEach(function(b){ b.addEventListener("click",function(){
+      edit.featherCount=Number(b.getAttribute("data-ed-feather-count")); edit.feather=edit.featherCount>0;
+      BN.$$("[data-ed-feather-count]",el).forEach(function(x){ var on=Number(x.getAttribute("data-ed-feather-count"))===edit.featherCount;
+        x.classList.toggle("primary",on); x.setAttribute("aria-pressed",String(on)); });
+      BN.syncViewers("edit",function(v){ v.setFeatherCount(edit.featherCount); }); }); });
+    var er=$("#edRing"); if(er) er.addEventListener("click",function(){ edit.ringBehind=!edit.ringBehind;
+      er.setAttribute("aria-checked",String(edit.ringBehind)); BN.syncViewers("edit",function(v){ v.setRingBehind(edit.ringBehind); }); });
     var esave=$("#edSave"); if(esave) esave.addEventListener("click",function(){
       var a=find(editId), name=$("#edName").value.trim();
       if(!name){ $("#edMsg").textContent="Name cannot be empty."; return; }
       if(a.kind==="base"){ S.baseColour=edit.colour; }
-      else { a.name=name; a.colour=edit.colour; a.feather=edit.feather;
-        a.blurb="Your character. Robot base in "+colourName(edit.colour)+(edit.feather?", single head feather":"")+".";
-        a.chips=["My character","Blue robot","3D model",colourName(edit.colour)].concat(edit.feather?["Head feather"]:[]);
-        a.versions=a.versions||[]; a.versions.push({label:"Version "+(a.versions.length+1)+" — "+name+", "+colourName(edit.colour)+(edit.feather?", feather on":", feather off"),colour:edit.colour,feather:edit.feather,created:new Date().toLocaleString()}); }
+      else { a.name=name; a.colour=edit.colour; a.feather=edit.featherCount>0; a.featherCount=edit.featherCount; a.ringBehind=edit.ringBehind;
+        a.blurb="Your character. Robot base in "+colourName(edit.colour)+featherWords(edit.featherCount)+(edit.ringBehind?", laser ring behind":"")+".";
+        a.chips=["My character","Blue robot","3D model",colourName(edit.colour)].concat(edit.featherCount?["Feathers ×"+edit.featherCount]:[]).concat(edit.ringBehind?["Ring behind"]:[]);
+        a.versions=a.versions||[]; a.versions.push({label:"Version "+(a.versions.length+1)+" — "+name+", "+colourName(edit.colour)+", feathers "+edit.featherCount+(edit.ringBehind?", ring behind":""),colour:edit.colour,feather:edit.featherCount>0,featherCount:edit.featherCount,ringBehind:edit.ringBehind,created:new Date().toLocaleString()}); }
+        if (S.activeId===a.id) BN.loadout.set({ featherCount:edit.featherCount, ringBehind:edit.ringBehind });
       save(); msg="Saved — earlier versions untouched."; rerender(el,true);
     });
   }
-  function loadEdit(id){ var a=find(id)||find("base"); editId=a.id; edit={colour:a.colour,feather:!!a.feather}; }
+  function loadEdit(id){ var a=find(id)||find("base"); editId=a.id; edit={colour:a.colour,feather:!!a.feather,featherCount:normCount(a),ringBehind:!!a.ringBehind}; }
   BN.register({ id:"codex", route:"codex", alias:["avatar-codex","avatars","character","your-character"],
     mount:function(el){ render(el); } });
 })();
@@ -1751,18 +1845,21 @@ footer.site{color:var(--muted2);font-size:12.5px;line-height:1.6;padding:16px 0 
     { id:"set-idle", name:"Midnight Iridescent — Idle", kind:"Set", price:"incl", img:"img/set-idle.webp", desc:"Season 01 Midnight Iridescent set artwork — idle look." },
     { id:"set-wave", name:"Midnight Iridescent — Wave", kind:"Set", price:"incl", img:"img/set-wave.webp", desc:"Season 01 Midnight Iridescent set artwork — wave look." },
     { id:"set-magic", name:"Midnight Iridescent — Magic Moment", kind:"Set", price:"incl", img:"img/set-magic.webp", desc:"Season 01 Midnight Iridescent set artwork — magic moment look." },
-    { id:"black-feather", name:"Black Feather", kind:"Guide", price:"incl", story:true, img:"img/black-feather.webp", desc:"Story character and built-in guide. Tap the speech-bubble chat icon in the top bar any time to chat.", action:["Chat with Black Feather","#/chat"] }
+    { id:"black-feather", name:"Black Feather", kind:"Guide", price:"incl", story:true, img:"img/black-feather.webp", desc:"Story character and built-in guide. Tap the speech-bubble chat icon in the top bar any time to chat.", action:["Chat with Black Feather","#/chat"] },
+    { id:"trophy-genesis", name:"Genesis Trophy", kind:"Trophy", price:"free", b64:"assets/trophy-genesis.webp.b64", desc:"Season 01 Genesis trophy badge. Equip it on your Profile — saved on this device.", action:["Equip on Profile","#/profiles/me"] },
+    { id:"trophy-philip", name:"Philip Trophy", kind:"Trophy", price:"free", b64:"assets/trophy-philip.webp.b64", desc:"Philip trophy badge. Equip it on your Profile — saved on this device.", action:["Equip on Profile","#/profiles/me"] },
+    { id:"feather-wallpaper", name:"Feather Wallpaper", kind:"Wallpaper", price:"free", b64:"assets/feather-wallpaper.webp.b64", desc:"Midnight feather wallpaper. Equip it as your Profile and Codex stage backdrop — saved on this device.", action:["Equip on Profile","#/profiles/me"] }
   ];
   BN.catalogueAssets = ASSETS;
   var filter = "all";
-  var FILTERS = [["all","All stuff"],["story","Story characters"],["free","Free"],["paid","Paid"],["Game","Games"],["3D model","3D models"],["Texture","Textures"],["Set","Sets"],["Pack","Packs"]];
+  var FILTERS = [["all","All stuff"],["story","Story characters"],["free","Free"],["paid","Paid"],["Game","Games"],["3D model","3D models"],["Texture","Textures"],["Set","Sets"],["Pack","Packs"],["Trophy","Trophies"],["Wallpaper","Wallpaper"]];
   function priceChip(a){
     if (a.price === "free") return "<span class='ct-price free'>Free</span>";
     if (a.price === "paid") return "<span class='ct-price paid'>Paid asset</span>";
     return "<span class='ct-price incl'>Season 01</span>";
   }
   function assetCard(a){
-    return "<article class='ct-asset'><div class='thumb'>" + (a.img ? "<img src='" + a.img + "' alt='" + BN.esc(a.name) + "'>" : a.thumb) + "</div>" +
+    return "<article class='ct-asset'><div class='thumb'>" + (a.b64 ? "<img data-b64='" + a.b64 + "' alt='" + BN.esc(a.name) + "'>" : a.img ? "<img src='" + a.img + "' alt='" + BN.esc(a.name) + "'>" : a.thumb) + "</div>" +
       "<div class='body'><div class='chips' style='margin:0 0 6px'>" + priceChip(a) + (a.story ? "<span class='chip pv'>Story character</span>" : "") + "<span class='chip'>" + BN.esc(a.kind) + "</span></div>" +
       "<h3>" + BN.esc(a.name) + "</h3><p>" + BN.esc(a.desc) + "</p>" +
       "<div class='row' style='margin-top:auto;padding-top:10px'>" +
@@ -1812,6 +1909,7 @@ footer.site{color:var(--muted2);font-size:12.5px;line-height:1.6;padding:16px 0 
         (shown.length ? "" : "<section class='card'><p>Nothing in this filter yet.</p></section>") +
         "<section class='card'><h2>Looking for your character?</h2><p>Your character isn't catalogue stuff. The blue robot default and characters you made live in the Codex — set one active there, then enter the Hub from Play.</p><div class='row'><a class='btn primary' href='#/codex'>Your Character — Codex</a><a class='btn ghost' href='#/play'>Play — Games + Hub</a></div></section>") +
       "<p class='ok' id='ctMsg' role='status'></p></div>";
+    BN.hydrateB64(el);
     el.onclick = function(e){
       var m = e.target.closest("[data-mode]"); if (m) { BN.go(m.dataset.mode === "3d" ? "#/catalog?mode=3d" + (m.dataset.model && m.dataset.model !== "featherfoot" ? "&model=" + m.dataset.model : "") : "#/catalog"); return; }
       var f = e.target.closest("[data-filter]"); if (f) { filter = f.dataset.filter; render(el, "assets"); return; }
@@ -1889,16 +1987,45 @@ footer.site{color:var(--muted2);font-size:12.5px;line-height:1.6;padding:16px 0 
       "<h2 class='mono' style='margin-top:20px'>AIs</h2>" + AIS.map(card).join("") +
       "<h2 class='mono' style='margin-top:20px'>People on this device</h2>" + (ppl.length ? ppl.map(card).join("") : "<section class='card'><p>No preview accounts on this device yet.</p><div class='row'><a class='btn primary' href='#/signin?next=%23%2Fprofiles%2Fme'>Create your profile</a></div></section>") + "</div>";
   }
+  function trophiesHTML(){
+    var lo = BN.loadout.get();
+    function badge(id, name, b64, blurb){
+      var on = lo.trophy === id;
+      return "<article style='flex:1;min-width:150px;border:1px solid var(--line);border-radius:18px;padding:14px;background:rgba(8,8,16,.72);text-align:center'>" +
+        "<img data-b64='" + b64 + "' alt='" + name + " trophy badge' style='width:min(180px,100%);aspect-ratio:1;object-fit:cover;border-radius:14px'>" +
+        "<h3 style='margin:10px 0 4px'>" + name + "</h3><p style='font-size:13px'>" + blurb + "</p>" +
+        "<div class='row' style='justify-content:center'><button class='btn small" + (on ? " primary" : "") + "' type='button' data-equip-trophy='" + id + "' aria-pressed='" + on + "'>" + (on ? "Equipped" : "Equip") + "</button></div></article>";
+    }
+    return "<section class='card'><span class='chip pv'>Trophies</span><h2 style='margin-top:8px'>Trophies</h2>" +
+      "<p>Equip a trophy and the feather wallpaper — saved on this device (localStorage), no account needed. Philip wears your equipped feather fan and ring in the BNES Hub.</p>" +
+      "<div style='display:flex;gap:12px;flex-wrap:wrap'>" +
+      badge("genesis", "Genesis", "assets/trophy-genesis.webp.b64", "Season 01 — Genesis.") +
+      badge("philip", "Philip", "assets/trophy-philip.webp.b64", "Philip Black — Blackfeather.") +
+      "</div><div style='display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;align-items:center'>" +
+      "<img data-b64='assets/feather-wallpaper.webp.b64' alt='Feather wallpaper' style='width:84px;aspect-ratio:9/16;object-fit:cover;border-radius:12px;border:1px solid var(--line)'>" +
+      "<div style='flex:1;min-width:180px'><b>Feather Wallpaper</b><p style='font-size:13px'>Backdrop for this profile and your Codex stage.</p>" +
+      "<div class='row'><button class='btn small" + (lo.wallpaper ? " primary" : "") + "' type='button' id='pfWallpaper' aria-pressed='" + lo.wallpaper + "'>" + (lo.wallpaper ? "Wallpaper equipped" : "Equip wallpaper") + "</button>" +
+      "<a class='btn small ghost' href='bnes/trophies.html'>BNES Trophies</a><a class='btn small ghost' href='bnes/hub.html'>Hub — play as Philip</a></div></div></div>" +
+      "<p class='ok' id='pfTrophyMsg' role='status'></p></section>";
+  }
   function view(el, p, mine){
     var made = p.user ? games(p.id) : p.made;
     el.innerHTML = "<div class='wrap page' style='max-width:820px'><p class='mono'><a href='#/profiles' style='color:inherit'>Profiles</a> · " + (p.user ? "Person" : "AI") + "</p>" +
-      "<section class='card' style='text-align:center;padding-top:28px'>" + avImg(p.avatar, 120) + "<h1 class='page-h' style='font-size:clamp(30px,8vw,48px);margin-top:14px'>" + BN.esc(p.name) + "</h1><p class='mono'>" + BN.esc(p.role) + "</p><p style='max-width:520px;margin:10px auto'>" + (BN.esc(p.bio) || "<i>No bio yet.</i>") + "</p>" +
+      "<section class='card pf-hero' style='text-align:center;padding-top:28px'>" + avImg(p.avatar, 120) + "<h1 class='page-h' style='font-size:clamp(30px,8vw,48px);margin-top:14px'>" + BN.esc(p.name) + "</h1><p class='mono'>" + BN.esc(p.role) + "</p><p style='max-width:520px;margin:10px auto'>" + (BN.esc(p.bio) || "<i>No bio yet.</i>") + "</p>" +
       "<div class='row' style='justify-content:center'>" + (p.chat ? "<a class='btn primary' href='#/chat'>Chat with Black Feather</a>" : "") + (p.model ? "<a class='btn primary' href='#/catalog?mode=3d'>See in 3D</a>" : "") + "</div></section>" +
       "<section class='card'><h2>" + (p.user ? "Games made" : "Built") + "</h2>" + (made.length ? "<div class='chips'>" + made.map(function(g){ return "<span class='chip'>" + BN.esc(g) + "</span>"; }).join("") + "</div>" : "<p>Nothing yet." + (mine ? " Open Make to start one." : "") + "</p>") + "</section>" +
+      (mine ? trophiesHTML() : "") +
       (mine ? "<section class='card'><h2>Edit profile</h2><label class='field'><span>Display name</span><input type='text' id='pfName' value='" + BN.esc(p.name) + "'></label><label class='field'><span>Bio</span><textarea id='pfBio' rows='3' maxlength='240'>" + BN.esc(p.bio) + "</textarea></label>" +
         "<p class='mono' style='margin-top:14px'>Your character — Codex</p><p>Entering the Hub and games as <b>" + BN.esc(BN.codex ? BN.codex.label() : "Blue Robot (default)") + "</b>. Create and edit your character in the Codex; the Catalogue is stuff and story characters.</p>" +
         "<div class='row'><button class='btn primary' type='button' id='pfSave'>Save profile</button><a class='btn' href='#/codex'>Your Character — Codex</a><a class='btn ghost' href='#/play'>Play — Games + Hub</a></div><p class='ok' id='pfMsg' role='status'></p></section>" : "") + "</div>";
+    BN.hydrateB64(el);
     if (mine) {
+      BN.$$("[data-equip-trophy]", el).forEach(function(b){ b.addEventListener("click", function(){
+        var id = b.getAttribute("data-equip-trophy"), lo = BN.loadout.get();
+        BN.loadout.set({ trophy: lo.trophy === id ? null : id }); mount(el, BN.parseHash());
+      }); });
+      var wp = BN.$("#pfWallpaper", el);
+      if (wp) wp.addEventListener("click", function(){ BN.loadout.set({ wallpaper: !BN.loadout.get().wallpaper }); mount(el, BN.parseHash()); });
       var av = p.avatar;
       BN.$("#pfSave", el).addEventListener("click", function(){ var n = BN.$("#pfName", el).value.trim(); if (n.length < 2) { BN.$("#pfMsg", el).textContent = "Name needs 2+ characters."; return; } BN.auth.update({ name: n, bio: BN.$("#pfBio", el).value.trim(), avatar: av }); mount(el, BN.parseHash()); BN.$("#pfMsg", el).textContent = "Saved on this device."; });
     }
