@@ -174,8 +174,15 @@ h2{margin:0 0 12px;font-size:clamp(30px,7.6vw,46px);line-height:1.05;letter-spac
 
 /* enquiry */
 .enquiry{display:grid;gap:26px}
-.soon{display:inline-flex;align-items:center;gap:9px;background:var(--amber-soft);border:1px solid #f0d9a8;color:var(--amber-d);font-weight:800;font-size:14.5px;border-radius:999px;padding:10px 16px}
-.soon::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--amber)}
+.soon{display:inline-flex;align-items:center;gap:9px;background:var(--amber-soft);border:1px solid #f0d9a8;color:var(--amber-d);font-weight:800;font-size:14.5px;border-radius:999px;padding:10px 16px;text-decoration:none;min-height:48px;word-break:break-all}
+.soon::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--amber)}
+.soon:hover{border-color:var(--amber)}
+.form-status{display:none;border-radius:14px;padding:15px;font-size:15px;font-weight:600}
+.form-status.show{display:grid;gap:12px}
+.form-status.ok{background:#e9f4ec;border:1px solid #bcdcc4;color:#1d5c33}
+.form-status.err{background:#fdf0ec;border:1px solid #f0c4b4;color:#7a2e16}
+.form-status p{margin:0}
+button[disabled]{opacity:.65;cursor:wait}
 form.enq{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:grid;gap:14px}
 form.enq label{font-weight:800;font-size:14.5px;display:grid;gap:7px}
 form.enq input,form.enq select,form.enq textarea{width:100%;min-height:52px;border:1.5px solid #d8d8d0;border-radius:12px;padding:12px 14px;background:#fff;color:var(--ink);font-weight:500}
@@ -541,10 +548,11 @@ footer{background:var(--ink);color:#aeb6bf;padding:34px 0 calc(34px + max(env(sa
       <p class="mono kicker">Start a chat</p>
       <h2>Got a business that deserves a better website?</h2>
       <p class="sub">Face-to-face chats in Mackay and surrounds. Tell us a bit about what you need below and we'll take it from there.</p>
-      <span class="soon">Contact details coming soon</span>
+      <a class="soon" href="mailto:hello@blacknode.cx">hello@blacknode.cx</a>
     </div>
     <form class="enq" id="enqForm">
       <label>Your name<input name="name" autocomplete="name" placeholder="e.g. Sam" required></label>
+      <label>Your email<input name="email" type="email" autocomplete="email" placeholder="e.g. sam@example.com" required></label>
       <label>Business name<input name="business" placeholder="e.g. Sam's Plumbing"></label>
       <label>What do you need?
         <select name="need">
@@ -556,12 +564,9 @@ footer{background:var(--ink);color:#aeb6bf;padding:34px 0 calc(34px + max(env(sa
         </select>
       </label>
       <label>Anything else?<textarea name="message" placeholder="What does your business do, and what should the site do for you?"></textarea></label>
-      <button class="btn btn-dark" type="submit" style="width:100%">Prepare my enquiry</button>
-      <p class="form-honest">Contact details are coming soon, so this form doesn't send yet — it prepares a note you can copy and keep ready.</p>
-      <div class="note-out" id="noteOut">
-        <pre id="noteText"></pre>
-        <button class="btn btn-amber" type="button" id="copyBtn" style="min-height:50px">Copy enquiry</button>
-      </div>
+      <button class="btn btn-dark" type="submit" id="sendBtn" style="width:100%">Send enquiry</button>
+      <p class="form-honest">Sends straight to <a href="mailto:hello@blacknode.cx">hello@blacknode.cx</a>. Prefer your own mail app? <a id="mailtoAlt" href="mailto:hello@blacknode.cx">Email us instead</a>.</p>
+      <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
     </form>
   </div>
 </section>
@@ -569,7 +574,7 @@ footer{background:var(--ink);color:#aeb6bf;padding:34px 0 calc(34px + max(env(sa
 
 <footer>
   <div class="wrap foot-in">
-    <span><b>BlackNode Creative Solutions</b> · Mobile-first websites for small businesses · Mackay &amp; surrounds</span>
+    <span><b>BlackNode Creative Solutions</b> · Mobile-first websites for small businesses · Mackay &amp; surrounds · <a href="mailto:hello@blacknode.cx">hello@blacknode.cx</a></span>
     <a href="/play/" target="_blank" rel="noopener">BlackNode game world →</a>
   </div>
 </footer>
@@ -762,26 +767,64 @@ footer{background:var(--ink);color:#aeb6bf;padding:34px 0 calc(34px + max(env(sa
     done.classList.add("show");
   });
 
-  /* enquiry note */
-  document.getElementById("enqForm").addEventListener("submit", function(e){
-    e.preventDefault();
-    var f = new FormData(e.target);
+  /* enquiry form -> hello@blacknode.cx via FormSubmit (static hosting) */
+  var enqForm = document.getElementById("enqForm");
+  function enquiryText(f){
     var lines = ["Hi BlackNode Creative Solutions,", "",
       "I'm " + (f.get("name") || "") + (f.get("business") ? " from " + f.get("business") : "") + ".",
       "I'm after: " + f.get("need") + "."];
     if (f.get("message")) lines.push("", f.get("message"));
-    lines.push("", "Happy to chat face-to-face in Mackay.");
-    document.getElementById("noteText").textContent = lines.join("\n");
-    var out = document.getElementById("noteOut");
-    out.classList.add("show");
-    out.scrollIntoView({behavior: reduced ? "auto" : "smooth", block: "nearest"});
-  });
-  document.getElementById("copyBtn").addEventListener("click", function(){
-    var btn = this, text = document.getElementById("noteText").textContent;
-    function ok(){ btn.textContent = "Copied ✓"; setTimeout(function(){ btn.textContent = "Copy enquiry"; }, 2000); }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(ok, function(){ btn.textContent = "Select the text above to copy"; });
-    } else { btn.textContent = "Select the text above to copy"; }
+    lines.push("", "Reply to: " + (f.get("email") || ""), "Happy to chat face-to-face in Mackay.");
+    return lines.join("\n");
+  }
+  function mailtoHref(f){
+    var subject = "Website enquiry" + (f.get("business") ? " — " + f.get("business") : "") + " (" + f.get("need") + ")";
+    return "mailto:hello@blacknode.cx?subject=" + encodeURIComponent(subject) +
+      "&body=" + encodeURIComponent(enquiryText(f));
+  }
+  function refreshMailto(){
+    var alt = document.getElementById("mailtoAlt");
+    if (alt) alt.href = mailtoHref(new FormData(enqForm));
+  }
+  enqForm.addEventListener("input", refreshMailto);
+  refreshMailto();
+  enqForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    if (!enqForm.reportValidity()) return;
+    var f = new FormData(enqForm);
+    var btn = document.getElementById("sendBtn");
+    var status = document.getElementById("formStatus");
+    btn.disabled = true; btn.textContent = "Sending…";
+    status.className = "form-status"; status.innerHTML = "";
+    fetch("https://formsubmit.co/ajax/hello@blacknode.cx", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({
+        name: f.get("name"), email: f.get("email"),
+        business: f.get("business") || "", need: f.get("need"),
+        message: enquiryText(f),
+        _subject: "Website enquiry — " + (f.get("business") || f.get("name")),
+        _template: "table"
+      })
+    }).then(function(res){
+      if (!res.ok) throw new Error("send failed");
+      return res.json().catch(function(){ return {}; });
+    }).then(function(){
+      status.className = "form-status show ok";
+      status.innerHTML = "<p>✓ Thanks — your enquiry is on its way to hello@blacknode.cx. We'll reply to your email soon.</p>";
+      enqForm.reset(); refreshMailto();
+    }).catch(function(){
+      status.className = "form-status show err";
+      var p = document.createElement("p");
+      p.textContent = "Sorry, that didn't send. You can email us directly instead — your details are prefilled:";
+      var a = document.createElement("a");
+      a.className = "btn btn-amber"; a.style.minHeight = "50px";
+      a.href = mailtoHref(f); a.textContent = "Open my mail app to hello@blacknode.cx";
+      status.appendChild(p); status.appendChild(a);
+    }).then(function(){
+      btn.disabled = false; btn.textContent = "Send enquiry";
+      status.scrollIntoView({behavior: reduced ? "auto" : "smooth", block: "nearest"});
+    });
   });
 })();
 </script>
